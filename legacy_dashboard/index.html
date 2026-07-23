@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pakistan IDSR Epidemiological Surveillance & Response Dashboard</title>
+  
+  <!-- Leaflet CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-theme="light">
+
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon">🏥</div>
+      <div class="brand-text">
+        <h1>PAKISTAN IDSR SURVEILLANCE</h1>
+        <p>Integrated Disease Surveillance & Response System (2021–2026)</p>
+      </div>
+    </div>
+
+    <!-- Data Source Slider -->
+    <div class="source-slider-container">
+      <span class="source-label" id="source-label">Data Source: NIH</span>
+      <div class="source-slider-wrapper">
+        <input type="range" id="source-slider" min="0" max="9" value="0" step="1" />
+        <div class="source-names" id="source-names" style="display: flex; justify-content: space-between; font-size: 8px; color: var(--text-muted); font-weight: 700; margin-top: 2px;">
+          <span>NIH</span>
+          <span>WHO</span>
+          <span>KPK</span>
+          <span>HRS15</span>
+          <span>HRS18</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <div class="header-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Total Cases (Period)</span>
+          <span class="stat-value highlight" id="stat-total-cases">--</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Active Districts</span>
+          <span class="stat-value" id="stat-districts">126</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Reporting Provinces</span>
+          <span class="stat-value" id="stat-provinces">7</span>
+        </div>
+      </div>
+
+      <button class="btn-theme-toggle" id="btn-theme-toggle" title="Toggle Light / Dark Mode">
+        <span id="theme-icon">🌙</span> <span id="theme-text">Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Control & Filter Bar -->
+  <section class="control-bar">
+    
+    <!-- Timeline & Playback -->
+    <div class="timeline-section">
+      <div class="playback-controls">
+        <button class="btn-icon" id="btn-play" title="Play / Pause Timeline">▶</button>
+        <button class="btn-speed" id="btn-speed" title="Playback Speed">1x Speed</button>
+      </div>
+      <div class="slider-wrapper">
+        <div class="timeline-info">
+          <div class="timeline-title">
+            <span>Epidemiological Timeline</span>
+            <span class="badge-live">LIVE DATASET</span>
+          </div>
+          <div id="timeline-badge" style="font-weight: 700; color: var(--accent-blue);">Loading...</div>
+        </div>
+        <input type="range" id="timeline-slider" min="0" max="100" value="100" />
+      </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="filters-section">
+      
+      <!-- Spatial Granularity Toggle -->
+      <div class="toggle-group">
+        <button class="toggle-btn" data-level="province">
+          <span>🏛️ Province Level</span>
+        </button>
+        <button class="toggle-btn active" data-level="district">
+          <span>📍 District Level</span>
+        </button>
+      </div>
+
+      <!-- Multi-Disease Selector Dropdown -->
+      <div class="dropdown-container">
+        <div class="dropdown-btn" id="disease-dropdown-btn">
+          <span id="dropdown-btn-text">3 Diseases Selected</span>
+          <span>▼</span>
+        </div>
+        <div class="dropdown-menu" id="disease-dropdown-menu">
+          <div class="dropdown-header">
+            <span>Priority Diseases</span>
+            <div>
+              <button class="btn-link" id="btn-select-all">All</button> |
+              <button class="btn-link" id="btn-clear-all">Reset</button>
+            </div>
+          </div>
+          <div id="disease-list-checkboxes" style="display: flex; flex-direction: column; gap: 4px;">
+            <!-- populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Province Zoom/Filter -->
+      <select id="province-filter" class="dropdown-btn" style="min-width: 170px; outline: none; border: 1px solid var(--border-glass);">
+        <option value="ALL">All Pakistan</option>
+      </select>
+
+    </div>
+  </section>
+
+  <!-- Main Content Grid -->
+  <main class="main-content">
+    
+    <!-- Left Map View -->
+    <div class="map-container">
+      <div id="map"></div>
+
+      <!-- Map Legend -->
+      <div class="map-legend">
+        <div class="legend-title">
+          <span>Per-Capita Rate</span>
+          <span style="color: var(--accent-blue)">Cases / 100k Pop</span>
+        </div>
+        <div class="legend-gradient"></div>
+        <div class="legend-labels">
+          <span>Low</span>
+          <span>Moderate</span>
+          <span>High</span>
+          <span>Outbreak</span>
+        </div>
+      </div>
+
+      <!-- Floating Hover Tooltip -->
+      <div class="hover-tooltip" id="hover-tooltip"></div>
+    </div>
+
+    <!-- Right Sidebar / Regional Analytics Drawer -->
+    <aside class="sidebar" id="analytics-panel">
+      <div class="sidebar-header">
+        <div class="region-title">
+          <div>
+            <h2 id="sidebar-region-title">National Overview</h2>
+            <div class="region-subtitle" id="sidebar-region-subtitle">Aggregated surveillance across 7 Provinces & 126 Districts</div>
+          </div>
+        </div>
+        <div>
+          <span class="region-badge" id="sidebar-region-badge">All Pakistan</span>
+          <button class="btn-reset" id="btn-reset-region" style="display: none; margin-top: 8px;">✕ Reset View</button>
+        </div>
+      </div>
+
+      <div class="sidebar-content">
+        
+        <!-- Historical Trend Line Chart -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📈 Epidemiological Trajectory (2021–2026)</div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="trend-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Disease Breakdown Bar Chart -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🦠 Priority Disease Breakdown</div>
+            <div class="card-subtitle">Active Week Distribution</div>
+          </div>
+          <div class="chart-wrapper-sm">
+            <canvas id="breakdown-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Detailed Disease Case Counts List -->
+        <div class="card" style="flex: 1; display: flex; flex-direction: column;">
+          <div class="card-header">
+            <div class="card-title">📋 Detailed Case Surveillance</div>
+          </div>
+          <div class="disease-list" id="sidebar-disease-list">
+            <!-- populated dynamically -->
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Application Scripts -->
+  <script src="js/dataManager.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
