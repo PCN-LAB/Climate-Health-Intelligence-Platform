@@ -1,0 +1,186 @@
+reported_label,canonical_category,category_kind,skos_predicate,doid_id,doid_label,confirmation_status,notes
+Malaria,Malaria,Disease,exactMatch,DOID:12365,malaria,suspected,verified OLS4 2026-08-17
+Susp Malaria,Malaria,Disease,exactMatch,DOID:12365,malaria,suspected,PITB-DSS bulletin header variant
+OPD-Susp Malaria,Malaria,Disease,exactMatch,DOID:12365,malaria,suspected,PITB-DSS bulletin header variant
+2 Susp Malaria,Malaria,Disease,exactMatch,DOID:12365,malaria,suspected,PITB-DSS numbered-row variant
+Dengue,Dengue,Disease,exactMatch,DOID:12205,dengue disease,suspected,verified OLS4 2026-08-17
+Dengue Fever,Dengue,Disease,exactMatch,DOID:12205,dengue disease,suspected,
+Dengue fever,Dengue,Disease,exactMatch,DOID:12205,dengue disease,suspected,case variant
+Susp dengue fever,Dengue,Disease,exactMatch,DOID:12205,dengue disease,suspected,PITB-DSS bulletin header variant
+3 Susp dengue fever,Dengue,Disease,exactMatch,DOID:12205,dengue disease,suspected,PITB-DSS numbered-row variant
+Suspected Dengue Fever,Dengue,Disease,exactMatch,DOID:12205,dengue disease,suspected,
+Typhoid,Typhoid,Disease,exactMatch,DOID:13258,typhoid fever,suspected,verified OLS4 2026-08-17
+Typhoid Fever,Typhoid,Disease,exactMatch,DOID:13258,typhoid fever,suspected,
+Enteric / Typhoid Fever,Typhoid,Disease,exactMatch,DOID:13258,typhoid fever,suspected,PITB-DSS label
+Susp Enteric / Typhoid Fever,Typhoid,Disease,exactMatch,DOID:13258,typhoid fever,suspected,PITB-DSS label
+28 Susp Enteric / Typhoid Fever,Typhoid,Disease,exactMatch,DOID:13258,typhoid fever,suspected,PITB-DSS numbered-row variant
+Measles,Measles,Disease,exactMatch,DOID:8622,measles,suspected,verified OLS4 2026-08-17
+Suspected Measles,Measles,Disease,exactMatch,DOID:8622,measles,suspected,
+suspected Measles,Measles,Disease,exactMatch,DOID:8622,measles,suspected,lowercase variant observed
+Susp Measles,Measles,Disease,exactMatch,DOID:8622,measles,suspected,
+12 Susp Measles,Measles,Disease,exactMatch,DOID:8622,measles,suspected,PITB-DSS numbered-row variant
+Measles Confirm Cases,Measles,Disease,exactMatch,DOID:8622,measles,suspected,column name says Confirm but bulletin-wide disclaimer is suspected; flagged for domain-partner review
+Diphtheria,Diphtheria,Disease,exactMatch,DOID:11405,diphtheria,suspected,verified OLS4 2026-08-17
+Susp diphtheria,Diphtheria,Disease,exactMatch,DOID:11405,diphtheria,suspected,
+15 Susp diphtheria,Diphtheria,Disease,exactMatch,DOID:11405,diphtheria,suspected,PITB-DSS numbered-row variant
+Pertussis,Pertussis,Disease,exactMatch,DOID:1116,pertussis,suspected,verified OLS4 2026-08-17
+Susp pertussis,Pertussis,Disease,exactMatch,DOID:1116,pertussis,suspected,
+Suspected Pertusis,Pertussis,Disease,exactMatch,DOID:1116,pertussis,suspected,misspelling observed in source (Pertusis)
+Susp Pertusis,Pertussis,Disease,exactMatch,DOID:1116,pertussis,suspected,misspelling observed in source
+18 Susp pertussis,Pertussis,Disease,exactMatch,DOID:1116,pertussis,suspected,PITB-DSS numbered-row variant
+Mumps,Mumps,Disease,exactMatch,DOID:10264,mumps,suspected,verified OLS4 2026-08-17
+mumps,Mumps,Disease,exactMatch,DOID:10264,mumps,suspected,lowercase variant observed
+Susp Mumps,Mumps,Disease,exactMatch,DOID:10264,mumps,suspected,
+14 Susp Mumps,Mumps,Disease,exactMatch,DOID:10264,mumps,suspected,PITB-DSS numbered-row variant
+CCHF,CCHF,Disease,exactMatch,DOID:12287,Crimean-Congo hemorrhagic fever,suspected,verified OLS4 2026-08-17
+Viral Hemorrhagic Fever (CCHF),CCHF,Disease,exactMatch,DOID:12287,Crimean-Congo hemorrhagic fever,suspected,
+Susp Viral Hemorrhagic Fever (CCHF),CCHF,Disease,exactMatch,DOID:12287,Crimean-Congo hemorrhagic fever,suspected,
+10 Susp Viral Hemorrhagic Fever (CCHF),CCHF,Disease,exactMatch,DOID:12287,Crimean-Congo hemorrhagic fever,suspected,PITB-DSS numbered-row variant
+Chikungunya,Chikungunya,Disease,exactMatch,DOID:0050012,chikungunya,suspected,verified OLS4 2026-08-17
+OPD-Chikungunya,Chikungunya,Disease,exactMatch,DOID:0050012,chikungunya,suspected,
+OPD Chikungunya,Chikungunya,Disease,exactMatch,DOID:0050012,chikungunya,suspected,spacing variant
+Leishmaniasis,Cutaneous Leishmaniasis,Disease,exactMatch,DOID:9111,cutaneous leishmaniasis,suspected,IDSR reports only the cutaneous form for Pakistan; general leishmaniasis DOID:9065 kept as skos:broadMatch in the TTL
+Cutaneous Leishmaniasis,Cutaneous Leishmaniasis,Disease,exactMatch,DOID:9111,cutaneous leishmaniasis,suspected,verified OLS4 2026-08-17
+Susp Cutaneous Leishmaniasis,Cutaneous Leishmaniasis,Disease,exactMatch,DOID:9111,cutaneous leishmaniasis,suspected,
+25 Susp Cutaneous Leishmaniasis,Cutaneous Leishmaniasis,Disease,exactMatch,DOID:9111,cutaneous leishmaniasis,suspected,PITB-DSS numbered-row variant
+OPD-Cutaneous Leishmaniasis,Cutaneous Leishmaniasis,Disease,exactMatch,DOID:9111,cutaneous leishmaniasis,suspected,
+Brucellosis,Brucellosis,Disease,exactMatch,DOID:11077,brucellosis,suspected,verified OLS4 2026-08-17
+Susp Brucellosis,Brucellosis,Disease,exactMatch,DOID:11077,brucellosis,suspected,
+Rabies,Rabies,Disease,exactMatch,DOID:11260,rabies,suspected,verified OLS4 2026-08-17
+Mpox,Mpox,Disease,exactMatch,DOID:3292,mpox,suspected,verified OLS4 2026-08-17
+Monkeypox,Mpox,Disease,exactMatch,DOID:3292,mpox,suspected,DOID label itself carries monkeypox as an exact synonym
+Meningitis,Meningitis,Disease,exactMatch,DOID:9471,meningitis,suspected,verified OLS4 2026-08-17
+Suspected Meningitis,Meningitis,Disease,exactMatch,DOID:9471,meningitis,suspected,
+Suspected Meningits,Meningitis,Disease,exactMatch,DOID:9471,meningitis,suspected,misspelling observed in source (Meningits)
+Susp Meningitis,Meningitis,Disease,exactMatch,DOID:9471,meningitis,suspected,
+6 Susp Meningitis,Meningitis,Disease,exactMatch,DOID:9471,meningitis,suspected,PITB-DSS numbered-row variant
+N. Meningitis,Meningitis,Disease,exactMatch,DOID:9471,meningitis,suspected,ambiguous abbreviation - may mean Naegleria Meningitis or generic meningitis; disambiguate at extraction time against column context
+Naegleria Meningitis,Naegleria Meningitis (PAM),Disease,exactMatch,DOID:0050242,primary amebic meningoencephalitis,suspected,verified OLS4 2026-08-17; distinct etiology from generic meningitis - do not collapse into Meningitis category
+Pneumonia,Pneumonia,Disease,exactMatch,DOID:552,pneumonia,suspected,verified OLS4 2026-08-17
+Susp Pneumonia,Pneumonia,Disease,exactMatch,DOID:552,pneumonia,suspected,
+23 Susp Pneumonia,Pneumonia,Disease,exactMatch,DOID:552,pneumonia,suspected,PITB-DSS numbered-row variant
+OPD-Pneumonia,Pneumonia,Disease,exactMatch,DOID:552,pneumonia,suspected,
+OPD Pneumonia,Pneumonia,Disease,exactMatch,DOID:552,pneumonia,suspected,spacing variant
+Pneumonia <5 years,Pneumonia,Disease,exactMatch,DOID:552,pneumonia,suspected,carries an age restriction not represented in DOID; keep age band as a separate pipeline column
+Pneumonia >5 years,Pneumonia,Disease,exactMatch,DOID:552,pneumonia,suspected,carries an age restriction not represented in DOID
+Pneumonia (SARI),Pneumonia,Disease,exactMatch,DOID:552,pneumonia,suspected,co-labeled with SARI in one PITB table; treat as Pneumonia column unless source table clarifies otherwise
+Neonatal Tetanus,Neonatal Tetanus,Disease,exactMatch,DOID:13521,tetanus neonatorum,suspected,verified OLS4 2026-08-17
+Neonatal tetanus,Neonatal Tetanus,Disease,exactMatch,DOID:13521,tetanus neonatorum,suspected,case variant
+Susp Neonatal Tetanus,Neonatal Tetanus,Disease,exactMatch,DOID:13521,tetanus neonatorum,suspected,
+17 Susp Neonatal Tetanus,Neonatal Tetanus,Disease,exactMatch,DOID:13521,tetanus neonatorum,suspected,PITB-DSS numbered-row variant
+Suspected Neonatal Tetanus,Neonatal Tetanus,Disease,exactMatch,DOID:13521,tetanus neonatorum,suspected,
+Suspected Nenonatal Tetanus,Neonatal Tetanus,Disease,exactMatch,DOID:13521,tetanus neonatorum,suspected,misspelling observed in source (Nenonatal)
+Anthrax,Anthrax,Disease,exactMatch,DOID:7427,anthrax disease,suspected,verified OLS4 2026-08-17
+Suspected Anthrax,Anthrax,Disease,exactMatch,DOID:7427,anthrax disease,suspected,
+TB,Tuberculosis,Disease,exactMatch,DOID:399,tuberculosis,suspected,verified OLS4 2026-08-17
+Tuberculosis,Tuberculosis,Disease,exactMatch,DOID:399,tuberculosis,suspected,
+Presumptive TB,Tuberculosis,Disease,exactMatch,DOID:399,tuberculosis,suspected,presumptive aligns with bulletin-wide suspected status
+Cough >2 Wks (Presumptive TB),Tuberculosis,Disease,exactMatch,DOID:399,tuberculosis,suspected,PITB-DSS full label
+TB suspects,Tuberculosis,Disease,exactMatch,DOID:399,tuberculosis,suspected,
+Pulmonary Tuberculosis,Tuberculosis,Disease,broadMatch,DOID:399,tuberculosis,suspected,site-specific subtype exists in DOID (not separately verified in this pass); mapped broadly to general TB
+Extra Pulmonary Tuberculosis,Tuberculosis,Disease,broadMatch,DOID:399,tuberculosis,suspected,site-specific subtype exists in DOID (not separately verified in this pass); mapped broadly to general TB
+Nipah,Nipah,Disease,exactMatch,DOID:0050192,Nipah virus encephalitis,suspected,verified OLS4 2026-08-17
+Nipah Virus,Nipah,Disease,exactMatch,DOID:0050192,Nipah virus encephalitis,suspected,
+Zika,Zika,Disease,exactMatch,DOID:0060478,Zika fever,suspected,verified OLS4 2026-08-17
+Zika Virus,Zika,Disease,exactMatch,DOID:0060478,Zika fever,suspected,
+COVID,COVID-19,Disease,exactMatch,DOID:0080600,COVID-19,suspected,verified OLS4 2026-08-17
+COVID-19,COVID-19,Disease,exactMatch,DOID:0080600,COVID-19,suspected,
+Covid-19,COVID-19,Disease,exactMatch,DOID:0080600,COVID-19,suspected,case variant
+Covid-19 Positive,COVID-19,Disease,exactMatch,DOID:0080600,COVID-19,confirmed,"Positive implies lab-confirmed, breaks from the bulletin-wide suspected default - flag for domain-partner review"
+Hepatitis A,Hepatitis A,Disease,exactMatch,DOID:12549,hepatitis A,suspected,verified OLS4 2026-08-17
+Viral Hepatitis A,Hepatitis A,Disease,exactMatch,DOID:12549,hepatitis A,suspected,
+Susp Viral Hepatitis A,Hepatitis A,Disease,exactMatch,DOID:12549,hepatitis A,suspected,
+Susp Hepatitis A,Hepatitis A,Disease,exactMatch,DOID:12549,hepatitis A,suspected,
+IPD-Viral Hepatitis A,Hepatitis A,Disease,exactMatch,DOID:12549,hepatitis A,suspected,DHIS in-patient-department prefix
+Hepatitis B,Hepatitis B,Disease,exactMatch,DOID:2043,hepatitis B,suspected,verified OLS4 2026-08-17
+Viral Hepatitis B,Hepatitis B,Disease,exactMatch,DOID:2043,hepatitis B,suspected,
+Susp Hepatitis B,Hepatitis B,Disease,exactMatch,DOID:2043,hepatitis B,suspected,
+Hepatitis B Suspects,Hepatitis B,Disease,exactMatch,DOID:2043,hepatitis B,suspected,
+Hepatitis B +ve,Hepatitis B,Disease,exactMatch,DOID:2043,hepatitis B,confirmed,"+ve implies lab-confirmed, breaks from bulletin-wide suspected default - flag for domain-partner review"
+Hepatitis C,Hepatitis C,Disease,exactMatch,DOID:1883,hepatitis C,suspected,verified OLS4 2026-08-17
+Viral Hepatitis C,Hepatitis C,Disease,exactMatch,DOID:1883,hepatitis C,suspected,
+Susp Hepatitis C,Hepatitis C,Disease,exactMatch,DOID:1883,hepatitis C,suspected,
+Hepatitis C Suspects,Hepatitis C,Disease,exactMatch,DOID:1883,hepatitis C,suspected,
+Hepatitis C +ve,Hepatitis C,Disease,exactMatch,DOID:1883,hepatitis C,confirmed,+ve implies lab-confirmed - flag for domain-partner review
+Susp Hepatitis D,Hepatitis D,Disease,exactMatch,DOID:2047,hepatitis D,suspected,"verified OLS4 2026-08-17; not separately counted in F-D word-frequency list but present as its own PITB-DSS column and as a member of the VH(B,C&D) composite"
+OPD-Susp Hepatitis D,Hepatitis D,Disease,exactMatch,DOID:2047,hepatitis D,suspected,
+Hepatitis E,Hepatitis E,Disease,exactMatch,DOID:4411,hepatitis E,suspected,verified OLS4 2026-08-17
+Viral Hepatitis E,Hepatitis E,Disease,exactMatch,DOID:4411,hepatitis E,suspected,
+Susp Viral Hepatitis E,Hepatitis E,Disease,exactMatch,DOID:4411,hepatitis E,suspected,
+Susp Hepatitis E,Hepatitis E,Disease,exactMatch,DOID:4411,hepatitis E,suspected,
+Influenza,Influenza,Disease,exactMatch,DOID:8469,influenza,suspected,verified OLS4 2026-08-17
+Influenza A,Influenza,Disease,narrowMatch,DOID:8469,influenza,suspected,subtype-specific column; DOID has no dedicated influenza-A class verified in this pass
+Influenza A Positive,Influenza,Disease,narrowMatch,DOID:8469,influenza,confirmed,Positive implies lab-confirmed
+Influenza B,Influenza,Disease,narrowMatch,DOID:8469,influenza,suspected,subtype-specific column
+Influenza B Positive,Influenza,Disease,narrowMatch,DOID:8469,influenza,confirmed,Positive implies lab-confirmed
+Seasonal Influenza H1N1,Influenza,Disease,narrowMatch,DOID:8469,influenza,suspected,subtype-specific column
+Polio,Poliomyelitis,Disease,exactMatch,DOID:4953,poliomyelitis,suspected,verified OLS4 2026-08-17
+Poliomyelitis,Poliomyelitis,Disease,exactMatch,DOID:4953,poliomyelitis,suspected,
+TOTAL POLIO CASES,Poliomyelitis,Disease,exactMatch,DOID:4953,poliomyelitis,suspected,
+"VH (B,C&D)",Viral Hepatitis B/C/D (composite),Composite,narrowMatch,DOID:2043 + DOID:1883 + DOID:2047,hepatitis B + hepatitis C + hepatitis D,suspected,composite bin - keep as reported per v1 section 3.2 / 01 OQ-4; do not split unless a domain partner requests it
+"VH (B, C & D)",Viral Hepatitis B/C/D (composite),Composite,narrowMatch,DOID:2043 + DOID:1883 + DOID:2047,hepatitis B + hepatitis C + hepatitis D,suspected,composite bin - keep as reported per v1 section 3.2 / 01 OQ-4; do not split unless a domain partner requests it
+"VH(B,C&D)",Viral Hepatitis B/C/D (composite),Composite,narrowMatch,DOID:2043 + DOID:1883 + DOID:2047,hepatitis B + hepatitis C + hepatitis D,suspected,composite bin - keep as reported per v1 section 3.2 / 01 OQ-4; do not split unless a domain partner requests it
+"VH (B, C&D)",Viral Hepatitis B/C/D (composite),Composite,narrowMatch,DOID:2043 + DOID:1883 + DOID:2047,hepatitis B + hepatitis C + hepatitis D,suspected,composite bin - keep as reported per v1 section 3.2 / 01 OQ-4; do not split unless a domain partner requests it
+"VH (B,C & D)",Viral Hepatitis B/C/D (composite),Composite,narrowMatch,DOID:2043 + DOID:1883 + DOID:2047,hepatitis B + hepatitis C + hepatitis D,suspected,composite bin - keep as reported per v1 section 3.2 / 01 OQ-4; do not split unless a domain partner requests it
+AVH (A&E),Acute Viral Hepatitis A/E (composite),Composite,narrowMatch,DOID:12549 + DOID:4411,hepatitis A + hepatitis E,suspected,composite bin - keep as reported
+AVH (A & E),Acute Viral Hepatitis A/E (composite),Composite,narrowMatch,DOID:12549 + DOID:4411,hepatitis A + hepatitis E,suspected,composite bin - keep as reported
+AVH(A&E),Acute Viral Hepatitis A/E (composite),Composite,narrowMatch,DOID:12549 + DOID:4411,hepatitis A + hepatitis E,suspected,composite bin - keep as reported
+AVH,Acute Viral Hepatitis A/E (composite),Composite,narrowMatch,DOID:12549 + DOID:4411,hepatitis A + hepatitis E,suspected,"bare abbreviation, context-dependent - disambiguate against VH at extraction time"
+AWD,AWD (Acute Watery Diarrhoea / Suspected Cholera),Syndromic,narrowMatch,DOID:1498,cholera,suspected,verified OLS4 2026-08-17; cholera is one cause of AWD - never exactMatch
+AWD (S. Cholera),AWD (Acute Watery Diarrhoea / Suspected Cholera),Syndromic,narrowMatch,DOID:1498,cholera,suspected,
+AWD (S.Cholera),AWD (Acute Watery Diarrhoea / Suspected Cholera),Syndromic,narrowMatch,DOID:1498,cholera,suspected,spacing variant
+Acute Watery Diarrhea,AWD (Acute Watery Diarrhoea / Suspected Cholera),Syndromic,narrowMatch,DOID:1498,cholera,suspected,
+Acute Watery Diarrhoea,AWD (Acute Watery Diarrhoea / Suspected Cholera),Syndromic,narrowMatch,DOID:1498,cholera,suspected,British spelling variant
+AWD/Susp Cholera,AWD (Acute Watery Diarrhoea / Suspected Cholera),Syndromic,narrowMatch,DOID:1498,cholera,suspected,
+AWD / Susp Cholera,AWD (Acute Watery Diarrhoea / Suspected Cholera),Syndromic,narrowMatch,DOID:1498,cholera,suspected,spacing variant
+AWD / Suspected Cholera,AWD (Acute Watery Diarrhoea / Suspected Cholera),Syndromic,narrowMatch,DOID:1498,cholera,suspected,
+Acute Watery Diarrhea/Susp Cholera,AWD (Acute Watery Diarrhoea / Suspected Cholera),Syndromic,narrowMatch,DOID:1498,cholera,suspected,PITB-DSS full label
+29 AWD/Susp Cholera,AWD (Acute Watery Diarrhoea / Suspected Cholera),Syndromic,narrowMatch,DOID:1498,cholera,suspected,PITB-DSS numbered-row variant
+S. Cholera,AWD (Acute Watery Diarrhoea / Suspected Cholera),Syndromic,narrowMatch,DOID:1498,cholera,suspected,abbreviated column header fragment
+S.Cholera,AWD (Acute Watery Diarrhoea / Suspected Cholera),Syndromic,narrowMatch,DOID:1498,cholera,suspected,spacing variant
+Cholera,AWD (Acute Watery Diarrhoea / Suspected Cholera),Syndromic,narrowMatch,DOID:1498,cholera,suspected,bare Cholera observed as a column header fragment inside AWD tables; NOT a lab-confirmed-cholera column - do not silently exactMatch
+AD (Non-Cholera),AD (Non-Cholera),Syndromic,relatedMatch,DOID:13250,diarrhea,suspected,verified OLS4 2026-08-17; explicitly excludes cholera by its own label
+AD (Non Cholera),AD (Non-Cholera),Syndromic,relatedMatch,DOID:13250,diarrhea,suspected,spacing variant
+AD Non-Cholera),AD (Non-Cholera),Syndromic,relatedMatch,DOID:13250,diarrhea,suspected,truncated header observed in source (missing opening paren)
+Non-Cholera,AD (Non-Cholera),Syndromic,relatedMatch,DOID:13250,diarrhea,suspected,bare column-header fragment
+B. Diarrhea,AD (Non-Cholera),Syndromic,relatedMatch,DOID:13250,diarrhea,suspected,B. here means Bloody; kept in this bin pending domain-partner review - may deserve its own dysentery-specific category
+B.Diarrhea,AD (Non-Cholera),Syndromic,relatedMatch,DOID:13250,diarrhea,suspected,spacing variant
+Bloody Diarrhea/Dysentery,AD (Non-Cholera),Syndromic,relatedMatch,DOID:13250,diarrhea,suspected,see B. Diarrhea note
+Bloody Diarrhoea,AD (Non-Cholera),Syndromic,relatedMatch,DOID:13250,diarrhea,suspected,British spelling variant
+Diarrhea/Gastroenteritis,AD (Non-Cholera),Syndromic,relatedMatch,DOID:13250,diarrhea,suspected,DHIS label
+Acute diarrhoea,AD (Non-Cholera),Syndromic,relatedMatch,DOID:13250,diarrhea,suspected,
+Acute Diarrhoea,AD (Non-Cholera),Syndromic,relatedMatch,DOID:13250,diarrhea,suspected,case variant
+ILI,ILI (Influenza-Like Illness),Syndromic,relatedMatch,DOID:8469,influenza,suspected,verified OLS4 2026-08-17; no DOID equivalent exists for ILI itself (0 OLS4 results) - relatedMatch to nearest disease
+ILI (Cases),ILI (Influenza-Like Illness),Syndromic,relatedMatch,DOID:8469,influenza,suspected,
+ILI Cases,ILI (Influenza-Like Illness),Syndromic,relatedMatch,DOID:8469,influenza,suspected,
+Influenza-Like Illness (ILI) / Flu,ILI (Influenza-Like Illness),Syndromic,relatedMatch,DOID:8469,influenza,suspected,
+Suspected Cases ILI,ILI (Influenza-Like Illness),Syndromic,relatedMatch,DOID:8469,influenza,suspected,
+Suspected ILI Cases,ILI (Influenza-Like Illness),Syndromic,relatedMatch,DOID:8469,influenza,suspected,
+Susp Seasonal Influenza ILI,ILI (Influenza-Like Illness),Syndromic,relatedMatch,DOID:8469,influenza,suspected,
+OPD-Seasonal Influenza ILI,ILI (Influenza-Like Illness),Syndromic,relatedMatch,DOID:8469,influenza,suspected,
+Seasonal Influenza ILI,ILI (Influenza-Like Illness),Syndromic,relatedMatch,DOID:8469,influenza,suspected,
+Seasonal Influenza I L I,ILI (Influenza-Like Illness),Syndromic,relatedMatch,DOID:8469,influenza,suspected,OCR/spacing artifact (I L I)
+4 Susp Seasonal Influenza ILI,ILI (Influenza-Like Illness),Syndromic,relatedMatch,DOID:8469,influenza,suspected,PITB-DSS numbered-row variant
+SARI,SARI (Severe Acute Respiratory Infection/Illness),Syndromic,relatedMatch,DOID:8469,influenza,suspected,CAUTION: SARI is NOT SARS (DOID:2945). SARI is a generic syndrome; SARS is a specific coronavirus disease - see v2 doc SARI trap note
+Sari,SARI (Severe Acute Respiratory Infection/Illness),Syndromic,relatedMatch,DOID:8469,influenza,suspected,case variant
+Susp SARI,SARI (Severe Acute Respiratory Infection/Illness),Syndromic,relatedMatch,DOID:8469,influenza,suspected,
+Suspected SARI,SARI (Severe Acute Respiratory Infection/Illness),Syndromic,relatedMatch,DOID:8469,influenza,suspected,
+Out of SARI,SARI (Severe Acute Respiratory Infection/Illness),Syndromic,relatedMatch,DOID:8469,influenza,suspected,"denominator/ratio column, not a raw case count - verify semantics before joining as a case count"
+Pneumonia (SARI),SARI (Severe Acute Respiratory Infection/Illness),Syndromic,relatedMatch,DOID:8469,influenza,suspected,ambiguous co-label with Pneumonia in source; disambiguate by column context at extraction time
+AFP,AFP (Acute Flaccid Paralysis),Syndromic,narrowMatch,DOID:4953,poliomyelitis,suspected,verified OLS4 2026-08-17; polio is one cause of AFP - never exactMatch
+Acute Flaccid Paralysis,AFP (Acute Flaccid Paralysis),Syndromic,narrowMatch,DOID:4953,poliomyelitis,suspected,
+Acu Flaccid Paralysis (AFP),AFP (Acute Flaccid Paralysis),Syndromic,narrowMatch,DOID:4953,poliomyelitis,suspected,truncated Acu observed in source
+Susp Acute Flaccid Paralysis AFP,AFP (Acute Flaccid Paralysis),Syndromic,narrowMatch,DOID:4953,poliomyelitis,suspected,
+13 Susp Acute Flaccid Paralysis AFP,AFP (Acute Flaccid Paralysis),Syndromic,narrowMatch,DOID:4953,poliomyelitis,suspected,PITB-DSS numbered-row variant
+PAFP,AFP (Acute Flaccid Paralysis),Syndromic,narrowMatch,DOID:4953,poliomyelitis,suspected,abbreviation observed in DHIS (Paralytic AFP)
+Total PAFP,AFP (Acute Flaccid Paralysis),Syndromic,narrowMatch,DOID:4953,poliomyelitis,suspected,
+FP-Total PAFP,AFP (Acute Flaccid Paralysis),Syndromic,narrowMatch,DOID:4953,poliomyelitis,suspected,
+ALRI <5 years,ALRI < 5 years,Syndromic,relatedMatch,DOID:552,pneumonia,suspected,"age-restricted syndromic category; age band not represented in DOID, keep as a separate pipeline attribute"
+ALRI < 5 years,ALRI < 5 years,Syndromic,relatedMatch,DOID:552,pneumonia,suspected,spacing variant
+ALRI <5 Years,ALRI < 5 years,Syndromic,relatedMatch,DOID:552,pneumonia,suspected,case variant
+ALRI < 5 years Cases,ALRI < 5 years,Syndromic,relatedMatch,DOID:552,pneumonia,suspected,
+Dog Bite,Dog Bite,Exposure,relatedMatch,DOID:11260,rabies,,"verified OLS4 2026-08-17; exposure event, not an illness - confirmation_status intentionally blank"
+Dog bite,Dog Bite,Exposure,relatedMatch,DOID:11260,rabies,,case variant
+OPD-Dog bite,Dog Bite,Exposure,relatedMatch,DOID:11260,rabies,,
+Snake bite,Snake Bite,Exposure,,,,,"no DOID mapping exists (0 OLS4 results for snake bite/snakebite/envenomation); not in F-D's frequency census but observed directly in PITB-DSS headers, included for pipeline completeness"
+OPD-Snake bite,Snake Bite,Exposure,,,,,see Snake bite note
