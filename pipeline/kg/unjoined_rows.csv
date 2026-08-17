@@ -1,0 +1,79 @@
+panel,reason,key,row_count
+disease,district_unmatched,Outside Punjab,303
+disease,district_unmatched,SURAB,190
+disease,district_unmatched,Sindh Labs,50
+disease,district_unmatched,N-Feroze,21
+disease,district_unmatched,Hydera-bad,21
+disease,district_unmatched,[province]Baloch.,20
+disease,district_unmatched,Kech(Turbat),20
+disease,district_unmatched,Cases,18
+disease,district_unmatched,[province]Province,14
+disease,district_unmatched,[province]District,14
+disease,district_unmatched,[province]Health Facility,14
+disease,district_unmatched,[province]No. of cases,14
+disease,district_unmatched,SW (L),11
+disease,district_unmatched,SW(U),11
+disease,district_unmatched,Sindh Private TCH,10
+disease,district_unmatched,Outside...,2
+disease,category_unmapped,SARI [col 1],74
+disease,category_unmapped,SARI [col 2],74
+disease,category_unmapped,AWD (S.Chol era),72
+disease,category_unmapped,B. Diarrhea [col 1],66
+disease,category_unmapped,B. Diarrhea [col 2],66
+disease,category_unmapped,Susp HIV/ AIDS,66
+disease,category_unmapped,Rabies/ Dog bite,59
+disease,category_unmapped,Suspected HIV/AIDS (PHC+SHC),44
+disease,category_unmapped,Suspected Infulenza H1N1,44
+disease,category_unmapped,Suspected Viral Hemorrhagic Fever,44
+disease,category_unmapped,B. Diarr hea,40
+disease,category_unmapped,B. Diarrhe a,38
+disease,category_unmapped,B. Diar rhea,37
+disease,category_unmapped,Dog Bite [col 1],37
+disease,category_unmapped,Dog Bite [col 2],37
+disease,category_unmapped,Typhoid [col 1],36
+disease,category_unmapped,Typhoid [col 2],36
+disease,category_unmapped,UTI OPD-Worm Infestations,36
+disease,category_unmapped,ntery,36
+disease,category_unmapped,ACUTE FLACCID PARALYSIS | No. of Cases,36
+disease,category_unmapped,MALARIA | No. of Cases,36
+disease,category_unmapped,SCABIES (SUSPECTED) | Total Cases,36
+disease,category_unmapped,Suspected Diptheria,35
+disease,category_unmapped,Measels,33
+disease,category_unmapped,SuspEnteric / Typhoid Fever,31
+disease,category_unmapped,Infections OPD-Silicosis,31
+disease,category_unmapped,AD (Non- Cholera) [col 1],30
+disease,category_unmapped,AD (Non- Cholera) [col 2],30
+disease,category_unmapped,(Non- Cholera),29
+disease,category_unmapped,5 years,29
+disease,category_unmapped,DF,23
+disease,category_unmapped,Acute Diarrhea (Non-Cholera) (New Cases),20
+disease,category_unmapped,Influenza-Like Illness (New Cases),20
+disease,category_unmapped,Pneumonia/ALRI (Acute Lower Respiratory Infections) under 5 years (New Cases),20
+disease,category_unmapped,Tuberculosis (New Cases),20
+disease,category_unmapped,Animal / Dog Bite (New Cases),20
+disease,category_unmapped,Severe Acute Respiratory Infection (New Cases),20
+disease,category_unmapped,Bloody Diarrhea (New Cases),20
+disease,category_unmapped,"Viral Hepatitis (B, C & D) (New Cases)",20
+disease,category_unmapped,Typhoid Fever (New Cases),20
+disease,category_unmapped,Acute Viral Hepatitis (A & E) (New Susp. Cases),20
+disease,category_unmapped,Measles (New Cases),20
+disease,category_unmapped,Acute Watery Diarrhea (Suspected Cholera) (New Cases),20
+disease,category_unmapped,Chickenpox/ Varicella (New cases),20
+disease,category_unmapped,Mumps (New Cases),20
+disease,category_unmapped,Acute Flaccid Paralysis (New Cases),20
+disease,category_unmapped,Meningitis (New Cases),20
+disease,category_unmapped,C-Sections (%),12
+disease,category_unmapped,NORMAL DELIVERIES+VF DELIVERIES (%),12
+disease,category_unmapped,Susp Enteric / Typhoid,11
+disease,category_unmapped,Dengue Fever (New Cases),10
+disease,category_unmapped,HIV/AIDS (New Cases),10
+disease,category_unmapped,Rabies /Dog bite,9
+disease,category_unmapped,NNT,8
+disease,category_unmapped,CRS,7
+disease,category_unmapped,MeningiƟs,7
+disease,category_unmapped,Chickenpox/ Vericella,7
+disease,missing_epiweek_id,,25523
+disease,admin_level_aggregate_excluded,,10852
+disease,canonical_category_ambiguous_pneumonia_sari,,42374
+vector,missing_epiweek_id,,0
+vector,admin_level_not_district_excluded,,864
