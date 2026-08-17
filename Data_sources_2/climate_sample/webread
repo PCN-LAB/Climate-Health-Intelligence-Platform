@@ -1,0 +1,39 @@
+#! /bin/sh
+#
+# shell script to download selected files from gdex.ucar.edu using Wget
+# NOTE: if you want to run under a different shell, make sure you change
+#       the 'set' commands according to your shell's syntax
+# after you save the file, don't forget to make it executable
+#   i.e. - "chmod 755 <name_of_script>"
+#
+# Experienced Wget Users: add additional command-line flags here
+#   Use the -r (--recursive) option with care
+opts="-N"
+#
+cert_opt=""
+# If you get a certificate verification error (version 1.10 or higher),
+# uncomment the following line:
+#cert_opt="--no-check-certificate"
+#
+# download the file(s)
+wget $cert_opt $opts https://osdf-director.osg-htc.org/ncar/gdex/d113001/ec.oper.an.sfc/202501/ec.oper.an.sfc.128_167_2t.regn1280sc.20250101.grb
+wget $cert_opt $opts https://osdf-director.osg-htc.org/ncar/gdex/d113001/ec.oper.an.sfc/202501/ec.oper.an.sfc.128_168_2d.regn1280sc.20250101.grb
+wget $cert_opt $opts https://osdf-director.osg-htc.org/ncar/gdex/d113001/ec.oper.an.sfc/202501/ec.oper.an.sfc.128_235_skt.regn1280sc.20250101.grb
+wget $cert_opt $opts https://osdf-director.osg-htc.org/ncar/gdex/d113001/ec.oper.an.sfc/202501/ec.oper.an.sfc.128_167_2t.regn1280sc.20250102.grb
+wget $cert_opt $opts https://osdf-director.osg-htc.org/ncar/gdex/d113001/ec.oper.an.sfc/202501/ec.oper.an.sfc.128_168_2d.regn1280sc.20250102.grb
+wget $cert_opt $opts https://osdf-director.osg-htc.org/ncar/gdex/d113001/ec.oper.an.sfc/202501/ec.oper.an.sfc.128_235_skt.regn1280sc.20250102.grb
+wget $cert_opt $opts https://osdf-director.osg-htc.org/ncar/gdex/d113001/ec.oper.an.sfc/202501/ec.oper.an.sfc.128_167_2t.regn1280sc.20250103.grb
+wget $cert_opt $opts https://osdf-director.osg-htc.org/ncar/gdex/d113001/ec.oper.an.sfc/202501/ec.oper.an.sfc.128_168_2d.regn1280sc.20250103.grb
+wget $cert_opt $opts https://osdf-director.osg-htc.org/ncar/gdex/d113001/ec.oper.an.sfc/202501/ec.oper.an.sfc.128_235_skt.regn1280sc.20250103.grb
+wget $cert_opt $opts https://osdf-director.osg-htc.org/ncar/gdex/d113001/ec.oper.an.sfc/202501/ec.oper.an.sfc.128_167_2t.regn1280sc.20250104.grb
+wget $cert_opt $opts https://osdf-director.osg-htc.org/ncar/gdex/d113001/ec.oper.an.sfc/202501/ec.oper.an.sfc.128_168_2d.regn1280sc.20250104.grb
+wget $cert_opt $opts https://osdf-director.osg-htc.org/ncar/gdex/d113001/ec.oper.an.sfc/202501/ec.oper.an.sfc.128_235_skt.regn1280sc.20250104.grb
+wget $cert_opt $opts https://osdf-director.osg-htc.org/ncar/gdex/d113001/ec.oper.an.sfc/202501/ec.oper.an.sfc.128_167_2t.regn1280sc.20250105.grb
+wget $cert_opt $opts https://osdf-director.osg-htc.org/ncar/gdex/d113001/ec.oper.an.sfc/202501/ec.oper.an.sfc.128_168_2d.regn1280sc.20250105.grb
+wget $cert_opt $opts https://osdf-director.osg-htc.org/ncar/gdex/d113001/ec.oper.an.sfc/202501/ec.oper.an.sfc.128_235_skt.regn1280sc.20250105.grb
+wget $cert_opt $opts https://osdf-director.osg-htc.org/ncar/gdex/d113001/ec.oper.an.sfc/202501/ec.oper.an.sfc.128_167_2t.regn1280sc.20250106.grb
+wget $cert_opt $opts https://osdf-director.osg-htc.org/ncar/gdex/d113001/ec.oper.an.sfc/202501/ec.oper.an.sfc.128_168_2d.regn1280sc.20250106.grb
+wget $cert_opt $opts https://osdf-director.osg-htc.org/ncar/gdex/d113001/ec.oper.an.sfc/202501/ec.oper.an.sfc.128_235_skt.regn1280sc.20250106.grb
+wget $cert_opt $opts https://osdf-director.osg-htc.org/ncar/gdex/d113001/ec.oper.an.sfc/202501/ec.oper.an.sfc.128_167_2t.regn1280sc.20250107.grb
+wget $cert_opt $opts https://osdf-director.osg-htc.org/ncar/gdex/d113001/ec.oper.an.sfc/202501/ec.oper.an.sfc.128_168_2d.regn1280sc.20250107.grb
+wget $cert_opt $opts https://osdf-director.osg-htc.org/ncar/gdex/d113001/ec.oper.an.sfc/202501/ec.oper.an.sfc.128_235_skt.regn1280sc.20250107.grb
