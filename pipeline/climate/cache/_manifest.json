@@ -1,0 +1,36 @@
+{
+  "run_stats": {
+    "api_calls_made": 5,
+    "retries": 2,
+    "batches_succeeded": 3,
+    "batches_failed": 0,
+    "districts_fetched_this_run": 30,
+    "districts_skipped_cached": 130,
+    "districts_failed": [],
+    "variables_requested": [
+      "precipitation_sum",
+      "temperature_2m_max",
+      "temperature_2m_min",
+      "temperature_2m_mean",
+      "relative_humidity_2m_mean",
+      "et0_fao_evapotranspiration"
+    ],
+    "variables_available": [
+      "precipitation_sum",
+      "temperature_2m_max",
+      "temperature_2m_min",
+      "temperature_2m_mean",
+      "relative_humidity_2m_mean",
+      "et0_fao_evapotranspiration"
+    ],
+    "started_at": "2026-08-17T13:04:35.306294+00:00",
+    "finished_at": "2026-08-17T13:06:23.959784+00:00"
+  },
+  "total_districts_in_gazetteer": 160,
+  "total_districts_cached": 160,
+  "districts_still_missing": [],
+  "start_date": "2021-01-01",
+  "end_date": "2026-07-31",
+  "api_url": "https://archive-api.open-meteo.com/v1/archive",
+  "timezone": "Asia/Karachi"
+}
