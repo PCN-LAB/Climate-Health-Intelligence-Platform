@@ -1,0 +1,279 @@
+// CHIP dashboard theming.
+//
+// Carbon v11 ships CSS-custom-property themes: emit the token set for each
+// theme under the selector Carbon's <Theme> component actually applies
+// (a `cds--<theme>` class on its wrapper — see @carbon/react's Theme
+// component), plus a :root default so anything rendered outside a <Theme>
+// boundary (e.g. the html/body background) still gets sane tokens before
+// hydration.
+@use '@carbon/styles/scss/theme' as *;
+@use '@carbon/styles/scss/themes' as *;
+@use '@carbon/react';
+
+:root {
+  @include theme($white);
+}
+
+.cds--white {
+  @include theme($white);
+}
+
+.cds--g10 {
+  @include theme($g10);
+}
+
+.cds--g90 {
+  @include theme($g90);
+}
+
+.cds--g100 {
+  @include theme($g100);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--cds-background);
+  color: var(--cds-text-primary);
+}
+
+.chip-app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+// Carbon's <Content> (cds--content) supplies the margin-block-start that
+// offsets our fixed Header — keep that, but we manage padding per-screen
+// (page-header/page-body for text screens, zero padding for the full-bleed
+// map), so zero out its default 2rem padding here.
+.chip-content.cds--content {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+// Keep the app usable at the stated 1280px floor: cap nothing to a mobile
+// breakpoint, but let dense panels scroll internally rather than break the
+// grid.
+.chip-scroll-x {
+  overflow-x: auto;
+}
+
+// ---- Map screen ------------------------------------------------------
+
+.chip-map-screen {
+  display: grid;
+  grid-template-columns: 1fr;
+  height: calc(100vh - 3rem); // minus Carbon Header height
+  position: relative;
+}
+
+.chip-map-controls {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+  background: var(--cds-layer);
+  border: 1px solid var(--cds-border-subtle);
+  padding: 0.75rem 1rem;
+  max-width: min(900px, calc(100% - 2rem));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.chip-map-controls .cds--dropdown,
+.chip-map-controls .cds--list-box {
+  min-width: 11rem;
+}
+
+.chip-map-slider {
+  min-width: 18rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chip-map-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.chip-map-legend {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 5;
+  background: var(--cds-layer);
+  border: 1px solid var(--cds-border-subtle);
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.chip-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.chip-legend-swatch {
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  flex: none;
+}
+
+.chip-legend-gradient {
+  height: 0.85rem;
+  width: 9rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.chip-map-toolbar {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 5;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.chip-mismatch-toast {
+  position: absolute;
+  top: 4.5rem;
+  right: 1rem;
+  z-index: 6;
+  max-width: 22rem;
+}
+
+.chip-tooltip {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+  background: var(--cds-layer);
+  border: 1px solid var(--cds-border-subtle);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  max-width: 16rem;
+}
+
+.chip-tooltip strong {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.chip-tooltip .chip-tooltip-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.chip-district-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(28rem, 100%);
+  background: var(--cds-layer);
+  border-left: 1px solid var(--cds-border-subtle);
+  box-shadow: -4px 0 16px rgba(0, 0, 0, 0.2);
+  z-index: 8;
+  overflow-y: auto;
+  padding: 1rem 1.25rem 2rem;
+}
+
+.chip-district-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.chip-section-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cds-text-secondary);
+  margin: 1.25rem 0 0.5rem;
+}
+
+// ---- Overview screen ---------------------------------------------------
+
+.chip-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.chip-kpi-tile {
+  padding: 1rem;
+}
+
+.chip-kpi-value {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.chip-kpi-label {
+  font-size: 0.75rem;
+  color: var(--cds-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.chip-kpi-delta-up {
+  color: var(--cds-support-error);
+}
+
+.chip-kpi-delta-down {
+  color: var(--cds-support-success);
+}
+
+.chip-overview-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 1279px) {
+  .chip-overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chip-top-list-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--cds-border-subtle-01, var(--cds-border-subtle));
+  font-size: 0.875rem;
+}
+
+.chip-page-header {
+  padding: 1.5rem 2rem 0.5rem;
+}
+
+.chip-page-body {
+  padding: 0 2rem 2rem;
+}
+
+.chip-quality-bar {
+  display: flex;
+  height: 1.25rem;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--cds-border-subtle);
+}
