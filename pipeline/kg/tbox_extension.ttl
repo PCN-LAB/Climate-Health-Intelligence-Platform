@@ -1,0 +1,124 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa:  <http://www.w3.org/ns/sosa/> .
+@prefix chip:  <https://chip.pcn.nu.edu.pk/ns/> .
+
+#################################################################
+# CHIP KG build-time TBox extension
+#
+# ADDITIVE ONLY. Every term below is new; nothing in
+# ontology/chip-ontology-v2.ttl is redefined or overridden. This
+# file exists because two requirements surfaced during the ABox
+# build that the finalized v2 TBox (540 triples, frozen) does not
+# cover:
+#
+#  1. ADR-010 / the KG build brief requires that "not reported"
+#     (NR) be modeled as the structural ABSENCE of an observation,
+#     not an Observation with a null result. v2 has no class for
+#     this assertion shape.
+#  2. docs/FINDING-rank-censoring.md (verified 2026-08-17): 409 of
+#     517 NIH district tables carry exactly 10 disease columns
+#     because the caption is "most frequently reported ... cases"
+#     -- a top-N ranking, not a census. A category absent from such
+#     a table is NEITHER a reported zero NOR a not-reported gap: the
+#     true value is interval-censored in [0, upperBound]. This is a
+#     third, distinct missing-data state and needs its own class,
+#     per the finding's explicit instruction not to fold it into
+#     chip:ReportingGap.
+#
+# This file is proposed for folding into a future v3 TBox; until
+# then it ships alongside the frozen v2 file as a separate,
+# clearly-labeled extension (see pipeline/kg/out/chip-tbox.ttl,
+# which is v2 + this file concatenated).
+#################################################################
+
+### 1. chip:ReportingGap -- absence of an observation (NR) ###
+
+chip:ReportingGap a owl:Class ;
+    rdfs:label "Reporting gap"@en ;
+    rdfs:comment "Asserts the structural ABSENCE of an observation for one (Location, EpiWeek, SurveillanceCategory) key: the reporting unit did not submit a figure for this cell (source value = 'NR' or a genuinely unparsed cell). Deliberately NOT a subclass of sosa:Observation and NEVER carries a result value -- that is the entire point of keeping this distinct from a reported zero (chip:DiseaseObs with sosa:hasResult 0). See ADR-010 and CHIP-ONTOLOGY-v2 Layer A." .
+
+chip:gapLocation a owl:ObjectProperty ;
+    rdfs:domain chip:ReportingGap ; rdfs:range chip:Location ;
+    rdfs:label "gap location"@en .
+
+chip:gapEpiWeek a owl:ObjectProperty ;
+    rdfs:domain chip:ReportingGap ; rdfs:range chip:EpiWeek ;
+    rdfs:label "gap epi-week"@en .
+
+chip:gapCategory a owl:ObjectProperty ;
+    rdfs:domain chip:ReportingGap ; rdfs:range chip:SurveillanceCategory ;
+    rdfs:label "gap category"@en .
+
+chip:gapReason a owl:DatatypeProperty ;
+    rdfs:domain chip:ReportingGap ; rdfs:range xsd:string ;
+    rdfs:label "gap reason"@en ;
+    rdfs:comment "Controlled values used by the KG build: 'not_reported' (source cell = NR) or 'unparsed' (source cell was neither numeric nor NR-vocabulary, e.g. a stray footnote or OCR artifact -- see pipeline/gold/unparsed_cell_values.csv)." .
+
+chip:gapSourceSystem a owl:ObjectProperty ;
+    rdfs:domain chip:ReportingGap ; rdfs:range chip:SurveillanceSystem ;
+    rdfs:label "gap source system"@en .
+
+### 2. chip:RankCensoredObservation -- top-N table truncation ###
+
+chip:RankCensoredObservation a owl:Class ;
+    rdfs:subClassOf sosa:Observation ;
+    rdfs:label "Rank-censored observation"@en ;
+    rdfs:comment "A sosa:Observation whose source table truncated its column list to a top-N ranking rather than publishing every surveillance category (verified: 409/517 NIH district tables carry exactly 10 disease columns; the table caption reads '...most frequently reported... cases', not a full census -- docs/FINDING-rank-censoring.md). The true case count for a category absent from such a table is interval-censored in [0, chip:upperBound]; it is NEITHER a reported zero NOR a chip:ReportingGap, because the district DID report and the table WAS published -- a category simply did not clear that week's inclusion threshold. Never carries sosa:hasResult; carries chip:upperBound and chip:censoringRank instead." .
+
+chip:upperBound a owl:DatatypeProperty ;
+    rdfs:domain chip:RankCensoredObservation ; rdfs:range xsd:double ;
+    rdfs:label "upper bound"@en ;
+    rdfs:comment "Upper bound on the true, unknown case count for this censored (Location, EpiWeek, SurveillanceCategory) cell: the MINIMUM reported/zero value among the categories that DID appear in this same district's row of the source table for this epi-week. True value in [0, upperBound]. This is a per-district-row bound (each district's own lowest published figure that week), not a table-wide bound -- documented modeling choice, see KG-REPORT.md." .
+
+chip:censoringRank a owl:DatatypeProperty ;
+    rdfs:domain chip:RankCensoredObservation ; rdfs:range xsd:integer ;
+    rdfs:label "censoring rank"@en ;
+    rdfs:comment "N: the number of surveillance categories the source table actually published for this epi-week/table (e.g. 10 for a top-10 table). The complement, against the reporting system's full known vocabulary, is what was censored." .
+
+### 3. Provenance properties (shared by Observation, ReportingGap, RankCensoredObservation) ###
+
+chip:sourceFile a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "source file"@en ;
+    rdfs:comment "Verbatim source_file value from the gold panel (bulletin filename)." .
+
+chip:tableNo a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ; rdfs:label "table number"@en .
+
+chip:sourceRow a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "source district string"@en ;
+    rdfs:comment "Verbatim district_raw / category_raw surface form(s) this individual was built from, for audit trail back to the gold panel." .
+
+### 4. Location admin-level annotation (ABox convenience, not in v2 TBox) ###
+
+chip:adminLevel a owl:DatatypeProperty ;
+    rdfs:domain chip:Location ; rdfs:range xsd:string ;
+    rdfs:label "admin level"@en ;
+    rdfs:comment "'district' | 'province' | 'country'. ABox-convenience annotation distinguishing the COD-AB admin grain of a chip:Location individual in this build. Every chip:Location in the v2 TBox comment is described as admin-2 (district); this build also mints admin-1 (province) Location individuals per the KG build brief's instruction to keep province-grain rows rather than discard them, so this property lets a consumer filter by grain." .
+
+### 5. Additional SurveillanceSystem individuals (sources present in the gold panel, not in v2's 4) ###
+
+chip:AJK_IDSR a chip:SurveillanceSystem ;
+    rdfs:label "AJK IDSR"@en ;
+    rdfs:comment "Azad Jammu & Kashmir IDSR bulletins. Present in gold_disease_panel.parquet (source='AJK', 410 rows) but not among v2's 4 named SurveillanceSystem individuals (NIH_IDSR/DHIS2/PITB_DSS/WHO_DEWS) -- minted here for completeness." .
+
+chip:PunjabHealthWeek a chip:SurveillanceSystem ;
+    rdfs:label "Punjab Health Week"@en ;
+    rdfs:comment "One-time 2017 Punjab screening campaign (Anaemia/PEFR), not a recurring IDSR-style bulletin -- see EXTRACTION-REPORT.md section 11. Present in gold_disease_panel.parquet (source='Punjab Health Week', 327 rows)." .
+
+### 6. Additional ClimateVariable individuals (columns beyond v2's 3 grounded terms) ###
+
+chip:AirTemperatureMax a chip:ClimateVariable ;
+    rdfs:label "Air temperature, weekly mean of daily max"@en ;
+    rdfs:comment "gold_climate_panel.parquet column temp_max_mean. No separate ENVO grounding sought beyond chip:AirTemperature's ENVO:09200001 (same underlying quantity, different weekly aggregation statistic)." .
+
+chip:AirTemperatureMin a chip:ClimateVariable ;
+    rdfs:label "Air temperature, weekly mean of daily min"@en ;
+    rdfs:comment "gold_climate_panel.parquet column temp_min_mean." .
+
+#################################################################
+# End of extension.
+#################################################################

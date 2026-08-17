@@ -1,0 +1,232 @@
+# CHIP Knowledge Graph -- example SPARQL queries
+#
+# Run against pipeline/kg/out/chip-kg.ttl (the slice graph: TBox + a
+# 12-district / all-province ABox subset -- see KG-REPORT.md "What slice was
+# materialized" for exactly which districts and why). Every query below was
+# actually executed with rdflib 7.x during the build and its real result
+# rows are pasted into KG-REPORT.md; this file is the query text only.
+#
+# Prefixes used throughout:
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
+PREFIX sosa:  <http://www.w3.org/ns/sosa/>
+PREFIX time:  <http://www.w3.org/2006/time#>
+PREFIX doid:  <http://purl.obolibrary.org/obo/DOID_>
+PREFIX chip:  <https://chip.pcn.nu.edu.pk/ns/>
+
+# ---------------------------------------------------------------------------
+# (a) All observations for one district in one epi-week, across BOTH domains
+#     (disease + climate). Lahore (PK617), epi-week 2022-W51 -- verified to
+#     have both disease (6) and climate (5) observations in the slice.
+# ---------------------------------------------------------------------------
+# QUERY_A
+SELECT ?domain ?category ?result WHERE {
+  VALUES ?loc { <https://chip.pcn.nu.edu.pk/ns/Location/PK617> }
+  VALUES ?epiweek { <https://chip.pcn.nu.edu.pk/ns/EpiWeek/2022-W51> }
+  {
+    ?obs a chip:DiseaseObs ;
+         sosa:hasFeatureOfInterest ?loc ;
+         sosa:observedProperty ?category ;
+         sosa:phenomenonTime ?epiweek ;
+         sosa:hasResult ?result .
+    BIND("disease" AS ?domain)
+  } UNION {
+    ?obs a chip:ClimateObs ;
+         sosa:hasFeatureOfInterest ?loc ;
+         sosa:observedProperty ?category ;
+         sosa:phenomenonTime ?epiweek ;
+         sosa:hasResult ?result .
+    BIND("climate" AS ?domain)
+  }
+}
+ORDER BY ?domain ?category
+
+# ---------------------------------------------------------------------------
+# (b) Lag query: dengue cases in week W against precipitation in week W-3,
+#     same district. Uses the chip:precedes spine (three hops back) rather
+#     than string arithmetic on the epiweek label.
+# ---------------------------------------------------------------------------
+# QUERY_B
+SELECT ?district ?epiweekWLabel ?dengueCases ?epiweekWminus3Label ?precipMM WHERE {
+  ?dObs a chip:DiseaseObs ;
+        sosa:hasFeatureOfInterest ?loc ;
+        sosa:observedProperty chip:Dengue ;
+        sosa:phenomenonTime ?epiweekW ;
+        sosa:hasResult ?dengueCases .
+  # walk the chip:precedes spine back 3 hops from W to reach W-3
+  ?epiweekWminus3 chip:precedes ?epiweekWminus2 .
+  ?epiweekWminus2 chip:precedes ?epiweekWminus1 .
+  ?epiweekWminus1 chip:precedes ?epiweekW .
+  ?cObs a chip:ClimateObs ;
+        sosa:hasFeatureOfInterest ?loc ;
+        sosa:observedProperty chip:Precipitation ;
+        sosa:phenomenonTime ?epiweekWminus3 ;
+        sosa:hasResult ?precipMM .
+  ?loc skos:prefLabel ?district .
+  ?epiweekW skos:prefLabel ?epiweekWLabel .
+  ?epiweekWminus3 skos:prefLabel ?epiweekWminus3Label .
+}
+ORDER BY DESC(?dengueCases)
+LIMIT 20
+
+# ---------------------------------------------------------------------------
+# (c) Distinguish "zero" from "not-reported": COVID-19 for Punjab
+#     (province-grain Location PK6, which NIH's Table-1 province/area
+#     breakdown reports for -- see chip:adminLevel "province"). Shows a real
+#     reported-zero DiseaseObs alongside real ReportingGap weeks for the same
+#     (location, category) key -- two structurally different node types,
+#     never coalesced into one "no data" bucket.
+# ---------------------------------------------------------------------------
+# QUERY_C
+SELECT ?kind ?epiweek ?value WHERE {
+  VALUES ?loc { <https://chip.pcn.nu.edu.pk/ns/Location/PK6> }
+  {
+    ?o a chip:DiseaseObs ;
+       sosa:hasFeatureOfInterest ?loc ;
+       sosa:observedProperty chip:COVID19 ;
+       sosa:phenomenonTime ?ew ;
+       sosa:hasResult ?value .
+    BIND("reported_or_zero" AS ?kind)
+  } UNION {
+    ?o a chip:ReportingGap ;
+       chip:gapLocation ?loc ;
+       chip:gapCategory chip:COVID19 ;
+       chip:gapEpiWeek ?ew ;
+       chip:gapReason "not_reported" .
+    BIND("not_reported" AS ?kind)
+    BIND("n/a" AS ?value)
+  }
+  ?ew skos:prefLabel ?epiweek .
+}
+ORDER BY ?epiweek
+
+# ---------------------------------------------------------------------------
+# (d) DOID-mediated query: find everything mapped to a given DOID (dengue,
+#     DOID:12205) via any skos:*Match predicate, then pull real observations
+#     of that category.
+# ---------------------------------------------------------------------------
+# QUERY_D
+SELECT ?category ?predicate ?district ?epiweek ?result WHERE {
+  VALUES ?doidTerm { doid:12205 }
+  ?category ?predicate ?doidTerm .
+  FILTER(?predicate IN (skos:exactMatch, skos:closeMatch, skos:narrowMatch, skos:broadMatch, skos:relatedMatch))
+  ?obs a chip:DiseaseObs ;
+       sosa:observedProperty ?category ;
+       sosa:hasFeatureOfInterest ?loc ;
+       sosa:phenomenonTime ?ew ;
+       sosa:hasResult ?result .
+  ?loc skos:prefLabel ?district .
+  ?ew skos:prefLabel ?epiweek .
+}
+ORDER BY DESC(?result)
+LIMIT 15
+
+# ---------------------------------------------------------------------------
+# (e) Top districts by a category in a week: AWD (Acute Watery Diarrhoea /
+#     Suspected Cholera) cases, epi-week 2024-W49 -- verified to have the
+#     widest slice-district AWD coverage (8 districts) of any week.
+# ---------------------------------------------------------------------------
+# QUERY_E
+SELECT ?district ?cases WHERE {
+  ?obs a chip:DiseaseObs ;
+       sosa:observedProperty chip:AWD ;
+       sosa:hasFeatureOfInterest ?loc ;
+       sosa:phenomenonTime <https://chip.pcn.nu.edu.pk/ns/EpiWeek/2024-W49> ;
+       sosa:hasResult ?cases .
+  ?loc skos:prefLabel ?district ;
+       chip:adminLevel "district" .
+}
+ORDER BY DESC(?cases)
+LIMIT 10
+
+# ---------------------------------------------------------------------------
+# (f) Vector-surveillance chain (containers positive -> dengue) for Punjab:
+#     join PITB-DSS VectorObs (container positivity) to DiseaseObs (Dengue)
+#     for the same district + epi-week.
+#
+#     HONEST RESULT: this query returns ZERO rows against the current gold
+#     panels, and that is a real finding, not a bug -- see KG-REPORT.md
+#     "Known limitations". gold_vector_panel.parquet's entomological
+#     coverage runs 2015-W01..2018-W53 (PITB-DSS only); matched Dengue
+#     DiseaseObs (category_raw -> chip:Dengue) only start in 2021 (NIH) /
+#     2022 (DHIS's "OPD-Susp dengue fever" form) -- the two panels' time
+#     windows for these two specific series do not overlap at all in the
+#     source data, so a same-epiweek join structurally cannot return rows.
+#     QUERY_F_DIAGNOSTIC below runs the same chain without the epi-week
+#     equality constraint to show both halves of the chain are real and
+#     populated, just not contemporaneous.
+# ---------------------------------------------------------------------------
+# QUERY_F
+SELECT ?district ?epiweek ?containersPositive ?dengueCases WHERE {
+  ?vObs a chip:VectorObs ;
+        sosa:hasFeatureOfInterest ?loc ;
+        chip:vectorMeasure ?measure ;
+        sosa:phenomenonTime ?ew ;
+        sosa:hasResult ?containersPositive .
+  FILTER(CONTAINS(LCASE(?measure), "containers positive") || CONTAINS(LCASE(?measure), "container positive"))
+  ?dObs a chip:DiseaseObs ;
+        sosa:hasFeatureOfInterest ?loc ;
+        sosa:observedProperty chip:Dengue ;
+        sosa:phenomenonTime ?ew ;
+        sosa:hasResult ?dengueCases .
+  ?loc skos:prefLabel ?district ;
+       chip:province "Punjab" .
+  ?ew skos:prefLabel ?epiweek .
+}
+ORDER BY DESC(?containersPositive)
+LIMIT 20
+
+# QUERY_F_DIAGNOSTIC -- same chain, district-level only (no epi-week join),
+# to show both halves independently are real, non-empty data.
+SELECT ?district
+       (COUNT(DISTINCT ?vObs) AS ?nVectorContainerPositiveObs)
+       (MIN(?vew) AS ?earliestVectorWeek) (MAX(?vew) AS ?latestVectorWeek)
+       (COUNT(DISTINCT ?dObs) AS ?nDengueObs)
+       (MIN(?dew) AS ?earliestDengueWeek) (MAX(?dew) AS ?latestDengueWeek)
+WHERE {
+  ?loc chip:province "Punjab" ; skos:prefLabel ?district .
+  OPTIONAL {
+    ?vObs a chip:VectorObs ; sosa:hasFeatureOfInterest ?loc ;
+          chip:vectorMeasure ?measure ; sosa:phenomenonTime ?vew .
+    FILTER(CONTAINS(LCASE(?measure), "containers positive") || CONTAINS(LCASE(?measure), "container positive"))
+  }
+  OPTIONAL {
+    ?dObs a chip:DiseaseObs ; sosa:hasFeatureOfInterest ?loc ;
+          sosa:observedProperty chip:Dengue ; sosa:phenomenonTime ?dew .
+  }
+}
+GROUP BY ?district
+HAVING (?nVectorContainerPositiveObs > 0 || ?nDengueObs > 0)
+ORDER BY DESC(?nVectorContainerPositiveObs)
+
+# ---------------------------------------------------------------------------
+# (g) BONUS -- rank-censoring awareness: for a district/epiweek, show which
+#     categories were actually ranked (DiseaseObs) vs rank-censored
+#     (RankCensoredObservation, with an upper bound) vs a true reporting gap
+#     (ReportingGap). Demonstrates the 4-state model end to end.
+# ---------------------------------------------------------------------------
+# Badin (PK701), epi-week 2025-W38: a real NIH district table where 9
+# categories were ranked (reported/zero) and the rest of NIH's 36-category
+# vocabulary is rank-censored with upperBound=60 (this district's own lowest
+# ranked figure that week).
+# QUERY_G
+SELECT ?kind ?category ?value WHERE {
+  VALUES ?loc { <https://chip.pcn.nu.edu.pk/ns/Location/PK701> }
+  VALUES ?ew  { <https://chip.pcn.nu.edu.pk/ns/EpiWeek/2025-W38> }
+  {
+    ?o a chip:DiseaseObs ; sosa:hasFeatureOfInterest ?loc ; sosa:phenomenonTime ?ew ;
+       sosa:observedProperty ?category ; sosa:hasResult ?value .
+    BIND("reported_or_zero" AS ?kind)
+  } UNION {
+    ?o a chip:RankCensoredObservation ; sosa:hasFeatureOfInterest ?loc ; sosa:phenomenonTime ?ew ;
+       sosa:observedProperty ?category ; chip:upperBound ?value .
+    BIND("rank_censored" AS ?kind)
+  } UNION {
+    ?o a chip:ReportingGap ; chip:gapLocation ?loc ; chip:gapEpiWeek ?ew ;
+       chip:gapCategory ?category ; chip:gapReason "not_reported" .
+    BIND("not_reported" AS ?kind)
+    BIND("n/a" AS ?value)
+  }
+}
+ORDER BY ?kind ?category
