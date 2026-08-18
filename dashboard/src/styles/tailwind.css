@@ -1,0 +1,90 @@
+/* ============================================================
+   CHIP — Tailwind entry point.
+   Preflight is disabled in tailwind.config.ts (see comment there —
+   it would fight @carbon/react's own reset while screens migrate
+   incrementally). This file restores the two resets Tailwind's own
+   utilities assume, scoped so they cannot touch Carbon's rendering.
+   ============================================================ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* box-sizing: border-box is what makes width/padding utilities behave.
+     Carbon already sets this on its own tree via its SCSS reset, so this
+     is a no-op there and only matters for the new Tailwind primitives. */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* Tailwind's own default sans stack, replaced with CHIP's per-theme
+     font (Carbon: IBM Plex Sans-first; Fluent: Segoe UI-first) — applied
+     narrowly to elements opting into the new system via [data-chip-root]
+     rather than globally, so Carbon's own font rules are untouched. */
+  [data-chip-root] {
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  /* Skeleton.tsx shimmer — real ingestion breaks, this is load-bearing UI,
+     not decoration, so it gets its own keyframe rather than an arbitrary
+     Tailwind class. */
+  .chip-skeleton {
+    background: linear-gradient(
+      90deg,
+      rgb(var(--color-surface-sunk)) 25%,
+      rgb(var(--color-surface-alt)) 50%,
+      rgb(var(--color-surface-sunk)) 75%
+    );
+    background-size: 200% 100%;
+    animation: chip-shimmer 1.4s infinite linear;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chip-skeleton {
+      animation: none;
+    }
+  }
+}
+
+@keyframes chip-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Scoped link reset.
+
+   Tailwind's Preflight is disabled (see tailwind.config.ts) so that
+   @carbon/react's own reset keeps owning the legacy screens. One thing
+   Preflight normally does for us is strip the user-agent underline from
+   <a>. Without it, every react-router <Link> in the new Tailwind shell
+   rendered underlined — the sidebar nav and the CHIP wordmark all looked
+   like unstyled browser links.
+
+   Restore just that one behaviour, scoped to the Tailwind subtree so the
+   Carbon screens are untouched. Underlines are reinstated on hover/focus
+   for anything that is genuinely a text link, because removing the
+   affordance entirely would hurt exactly the 50+ readers this design is
+   meant to serve.
+   ------------------------------------------------------------------ */
+@layer base {
+  [data-chip-root] a,
+  [data-chip-shell] a {
+    text-decoration: none;
+    color: inherit;
+  }
+  [data-chip-root] a.chip-textlink,
+  [data-chip-shell] a.chip-textlink {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  [data-chip-root] a:focus-visible,
+  [data-chip-shell] a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

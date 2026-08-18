@@ -1,0 +1,160 @@
+/* ============================================================
+   CHIP — Tailwind design tokens (dual theme)
+   ------------------------------------------------------------
+   Source of truth for the NEW Tailwind primitives layer
+   (src/components/ui/*). Independent from Carbon's own
+   --cds-* tokens (src/styles/app.scss), which keep working
+   unmodified while screens migrate incrementally.
+
+   Palette is derived from /CHIP_Screens/chip-tokens.css but every
+   text-bearing colour has been re-solved to clear WCAG AAA
+   (7:1) against every surface it actually sits on — the lead
+   asked to "double the colour contrast" for a 50+ audience, and
+   the reference's own values (5.0-6.8:1) were AA, not AAA.
+   Run `node scripts/contrast-audit.mjs` to verify; it must print
+   PASS for every row before this file is considered done.
+
+   Colours are IDENTICAL between the two themes (same brand, same
+   audited contrast). What differs is shape, elevation, density
+   and type: --radius-*, --shadow-*, --space-*, --font-sans,
+   --ease/--dur. That is what makes "carbon" read IBM-Carbon-flat
+   and "fluent" read Fluent-2-soft while every screen is written
+   once against the same semantic class names.
+
+   All colour tokens are stored as space-separated "R G B" triplets
+   (no commas, no rgb() wrapper) so Tailwind can consume them as
+   rgb(var(--x) / <alpha-value>) and utilities like `bg-surface/50`
+   work. See tailwind.config.ts.
+   ============================================================ */
+
+:root,
+[data-theme='carbon'] {
+  color-scheme: light;
+
+  /* ---- Surface --------------------------------------------- */
+  --color-bg:            244 246 246;   /* #f4f6f6 */
+  --color-surface:       255 255 255;   /* #ffffff */
+  --color-surface-sunk:  241 244 242;   /* #f1f4f2 */
+  --color-surface-alt:   238 243 240;   /* #eef3f0 */
+  --color-surface-navy:    16  55  31;  /* #10371f */
+  --color-surface-navy-2:  23  81  46;  /* #17512e */
+
+  /* ---- Ink ---------------------------------------------------
+     ink        15:1+ on every surface — headings, primary value text.
+     ink-2      9.8:1+  — sub-headings, emphasised secondary text.
+     ink-muted  7.0:1+  AAA floor — body-weight secondary text/copy.
+     muted      4.5:1+  AA-large floor — 12px metadata ONLY, never a
+                value the user must read (kicker labels, timestamps).
+  */
+  --color-ink:            25  42  34;   /* #192a22 */
+  --color-ink-2:           41  66  55;  /* #294237 */
+  --color-ink-muted:       70  86  78;  /* #46564e */
+  --color-muted:           97 113 106;  /* #61716a */
+  --color-on-navy:        255 255 255;
+  --color-on-navy-muted:  164 186 175;  /* #a4baaf — 4.5:1+ on both navy stops */
+
+  /* ---- Accent --------------------------------------------------
+     accent      decorative fill ONLY (icons, dots, chart lines,
+                 gradients) — never sits text on it directly.
+     accent-ink  the text-safe + button-fill-safe variant: 8:1+ as
+                 text on light surfaces AND 7:1+ as a background
+                 under white button labels. Use this for anything
+                 read or clicked.
+  */
+  --color-accent:         26 127  79;   /* #1a7f4f */
+  --color-accent-ink:     18  92  56;   /* #125c38 */
+  --color-accent-wash:   231 244 236;   /* #e7f4ec */
+  --color-accent-light:   92 186 134;   /* #5cba86 — also the on-dark focus ring colour */
+  --color-accent-deep:    15  76  47;   /* #0f4c2f */
+
+  /* ---- Risk / status ------------------------------------------
+     Each *-ink colour is AAA-safe as text on both var(--color-surface)
+     and its own *-wash. Each *-fill is decorative only (map
+     choropleth, legend dot) and is ALWAYS paired with a glyph or
+     text label — colour never carries meaning alone (see Pill.tsx).
+  */
+  --color-risk-high:       151  42  46;  /* #972a2e */
+  --color-risk-high-wash:  255 240 236;  /* #fff0ec */
+  --color-risk-high-fill:  235 100 104;  /* #eb6468 */
+
+  --color-risk-med:        111  75  10;  /* #6f4b0a */
+  --color-risk-med-wash:   251 243 223;  /* #fbf3df */
+  --color-risk-med-fill:   232 166  63;  /* #e8a63f */
+
+  --color-risk-low:         25  88  68;  /* #195844 */
+  --color-risk-low-wash:   223 240 231;  /* #dff0e7 */
+  --color-risk-low-fill:    58 166 125;  /* #3aa67d */
+
+  /* ---- Border / focus -------------------------------------- */
+  --color-border:          25  42  34;  /* = ink; use at low alpha, e.g. border-border/10 */
+  --color-focus:           18  92  56;  /* = accent-ink; 2px ring on light surfaces */
+  --color-focus-on-dark:   92 186 134;  /* = accent-light; ring on the navy card (accent-ink fails there, 1.6:1) */
+
+  /* ---- Shape: Carbon personality -----------------------------
+     Sharp, dense, flat. 2px corners, hairline borders, near-zero
+     elevation, tight 8px grid. */
+  --radius-sm:   2px;
+  --radius:      4px;
+  --radius-md:   6px;
+  --radius-lg:   8px;
+  --radius-pill: 999px;
+
+  --shadow-sm:  0 1px 0 rgb(0 0 0 / 0.06);
+  --shadow:     0 1px 2px rgb(0 0 0 / 0.08);
+  --shadow-lg:  0 2px 6px rgb(0 0 0 / 0.12);
+
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px;
+
+  --control-h: 32px;
+  --header-h: 48px;
+  --sidebar-w: 232px;
+  --content-gutter: 20px;
+  --card-gap: 12px;
+
+  --font-sans: 'IBM Plex Sans', Inter, ui-sans-serif, -apple-system,
+               'Segoe UI', Roboto, sans-serif;
+
+  --ease: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --dur: 110ms;
+  --dur-slow: 180ms;
+}
+
+[data-theme='fluent'] {
+  color-scheme: light;
+
+  /* ---- Shape: Fluent 2 personality ----------------------------
+     Soft, layered, airy. Larger corner radii, visible layered
+     elevation shadows, more generous whitespace, gentler motion.
+     Same semantic colour tokens as carbon (inherited — not
+     redeclared) so screens re-skin automatically. */
+  --radius-sm:   6px;
+  --radius:      8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgb(16 40 28 / 0.06), 0 1px 1.5px rgb(16 40 28 / 0.08);
+  --shadow:    0 2px 4px rgb(16 40 28 / 0.06), 0 8px 16px rgb(16 40 28 / 0.10);
+  --shadow-lg: 0 4px 8px rgb(16 40 28 / 0.06), 0 16px 36px rgb(16 40 28 / 0.14);
+
+  --space-1: 4px;  --space-2: 8px;  --space-3: 14px; --space-4: 20px;
+  --space-5: 24px; --space-6: 28px; --space-8: 40px;
+
+  --control-h: 40px;
+  --header-h: 56px;
+  --sidebar-w: 264px;
+  --content-gutter: 28px;
+  --card-gap: 16px;
+
+  --font-sans: 'Segoe UI', Inter, ui-sans-serif, -apple-system,
+               'Segoe UI', Roboto, sans-serif;
+
+  --ease: cubic-bezier(0.33, 0, 0.16, 1);
+  --dur: 160ms;
+  --dur-slow: 260ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0s; --dur-slow: 0s; }
+}
