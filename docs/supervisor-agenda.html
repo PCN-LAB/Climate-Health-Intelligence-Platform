@@ -1,0 +1,423 @@
+<title>CHIP Open Issues Register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+  :root {
+    --paper:      #f7f8f6;
+    --surface:    #ffffff;
+    --sunk:       #eef1ee;
+    --ink:        #16211b;
+    --ink-2:      #33443b;
+    --muted:      #5c6b63;
+    --rule:       #dbe1dc;
+    --accent:     #14683f;
+    --accent-wash:#e6f1ea;
+
+    --sev-block:  #a03328;
+    --sev-decide: #8a5a12;
+    --sev-sci:    #2b5c7a;
+    --sev-gov:    #6b3f7a;
+    --sev-debt:   #5c6b63;
+
+    --block-wash: #f7e8e6;
+    --decide-wash:#f7efdf;
+    --sci-wash:   #e5eef4;
+    --gov-wash:   #efe6f3;
+    --debt-wash:  #eaeeeb;
+
+    --shadow: 0 1px 2px rgb(22 33 27 / .06), 0 8px 24px -12px rgb(22 33 27 / .18);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #10150f;
+      --surface:    #171d18;
+      --sunk:       #1e2620;
+      --ink:        #e8eee9;
+      --ink-2:      #c2cec6;
+      --muted:      #8fa096;
+      --rule:       #2c352e;
+      --accent:     #6fc79a;
+      --accent-wash:#17301f;
+
+      --sev-block:  #e8867c;
+      --sev-decide: #dcb166;
+      --sev-sci:    #85b7d4;
+      --sev-gov:    #c39bd1;
+      --sev-debt:   #9aada2;
+
+      --block-wash: #2e1a18;
+      --decide-wash:#2c2416;
+      --sci-wash:   #172730;
+      --gov-wash:   #261a2b;
+      --debt-wash:  #1f2621;
+
+      --shadow: 0 1px 2px rgb(0 0 0 / .5), 0 10px 28px -14px rgb(0 0 0 / .7);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper:      #10150f;
+    --surface:    #171d18;
+    --sunk:       #1e2620;
+    --ink:        #e8eee9;
+    --ink-2:      #c2cec6;
+    --muted:      #8fa096;
+    --rule:       #2c352e;
+    --accent:     #6fc79a;
+    --accent-wash:#17301f;
+
+    --sev-block:  #e8867c;
+    --sev-decide: #dcb166;
+    --sev-sci:    #85b7d4;
+    --sev-gov:    #c39bd1;
+    --sev-debt:   #9aada2;
+
+    --block-wash: #2e1a18;
+    --decide-wash:#2c2416;
+    --sci-wash:   #172730;
+    --gov-wash:   #261a2b;
+    --debt-wash:  #1f2621;
+
+    --shadow: 0 1px 2px rgb(0 0 0 / .5), 0 10px 28px -14px rgb(0 0 0 / .7);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 60rem; margin: 0 auto; padding: 3.5rem 1.5rem 5rem; }
+
+  /* ---------- masthead ---------- */
+  .masthead { border-bottom: 2px solid var(--ink); padding-bottom: 1.25rem; margin-bottom: .5rem; }
+  .eyebrow {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 .75rem;
+  }
+  h1 {
+    font-family: Newsreader, Georgia, serif;
+    font-weight: 500; font-size: clamp(2rem, 5vw, 2.9rem);
+    line-height: 1.1; letter-spacing: -.015em; margin: 0 0 .6rem;
+    text-wrap: balance;
+  }
+  .standfirst {
+    font-family: Newsreader, Georgia, serif;
+    font-size: 1.15rem; font-style: italic; color: var(--ink-2);
+    margin: 0; max-width: 46ch;
+  }
+
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 1.75rem;
+    padding: 1rem 0 2.5rem; border-bottom: 1px solid var(--rule); margin-bottom: 2.5rem;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .78rem;
+    color: var(--muted);
+  }
+  .meta b { display: block; color: var(--ink); font-weight: 600; font-size: .95rem; font-variant-numeric: tabular-nums; }
+
+  /* ---------- section ---------- */
+  section { margin-bottom: 3.25rem; }
+  .sec-head { display: flex; align-items: baseline; gap: .75rem; margin-bottom: .35rem; }
+  h2 {
+    font-family: Newsreader, Georgia, serif;
+    font-weight: 600; font-size: 1.55rem; letter-spacing: -.01em; margin: 0;
+  }
+  .count {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .sec-note { color: var(--muted); font-size: .92rem; margin: 0 0 1.25rem; max-width: 62ch; }
+
+  /* ---------- issue ---------- */
+  .issue {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--sev);
+    border-radius: 3px;
+    padding: 1.1rem 1.25rem 1.15rem;
+    margin-bottom: .75rem;
+    box-shadow: var(--shadow);
+  }
+  .issue-top { display: flex; align-items: baseline; gap: .7rem; flex-wrap: wrap; margin-bottom: .4rem; }
+  .id {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .74rem; font-weight: 600; letter-spacing: .04em;
+    color: var(--sev); background: var(--sev-wash);
+    padding: .16rem .45rem; border-radius: 2px; white-space: nowrap;
+  }
+  h3 { font-size: 1.02rem; font-weight: 600; margin: 0; letter-spacing: -.005em; }
+  .issue p { margin: .45rem 0 0; color: var(--ink-2); }
+  .ask {
+    margin-top: .7rem; padding-top: .6rem; border-top: 1px dashed var(--rule);
+    font-size: .9rem;
+  }
+  .ask b {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted); display: block; margin-bottom: .15rem; font-weight: 600;
+  }
+  .ev {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .74rem; color: var(--muted); margin-top: .55rem;
+    overflow-x: auto; white-space: nowrap; padding-bottom: .15rem;
+  }
+  code {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .86em; background: var(--sunk); padding: .08em .32em; border-radius: 2px;
+  }
+  .num { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
+
+  .sev-block  { --sev: var(--sev-block);  --sev-wash: var(--block-wash); }
+  .sev-decide { --sev: var(--sev-decide); --sev-wash: var(--decide-wash); }
+  .sev-sci    { --sev: var(--sev-sci);    --sev-wash: var(--sci-wash); }
+  .sev-gov    { --sev: var(--sev-gov);    --sev-wash: var(--gov-wash); }
+  .sev-debt   { --sev: var(--sev-debt);   --sev-wash: var(--debt-wash); }
+
+  /* ---------- closing ---------- */
+  .closing {
+    background: var(--accent-wash); border: 1px solid var(--rule);
+    border-radius: 3px; padding: 1.4rem 1.5rem; margin-top: 3rem;
+  }
+  .closing h2 { font-size: 1.25rem; margin-bottom: .5rem; }
+  .closing ol { margin: .5rem 0 0; padding-left: 1.25rem; }
+  .closing li { margin-bottom: .4rem; color: var(--ink-2); }
+
+  footer {
+    margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--rule);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .74rem; color: var(--muted);
+  }
+  a { color: var(--accent); }
+  a:focus-visible, .issue:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+
+<div class="wrap">
+
+  <div class="masthead">
+    <p class="eyebrow">Climate–Health Intelligence Platform · Supervision</p>
+    <h1>Open Issues Register</h1>
+    <p class="standfirst">Twenty-two items needing a decision, an authority, or a domain expert before the platform can be called finished.</p>
+  </div>
+
+  <div class="meta">
+    <div>Compiled<b>20 Aug 2026</b></div>
+    <div>Panel rows<b>247,547</b></div>
+    <div>Districts<b>164</b></div>
+    <div>KG triples<b>6,140,980</b></div>
+    <div>Blocking<b>4</b></div>
+    <div>Needs your call<b>6</b></div>
+  </div>
+
+  <!-- ============ BLOCKING ============ -->
+  <section>
+    <div class="sec-head"><h2>Blocking</h2><span class="count">4 items · needs authority outside the project</span></div>
+    <p class="sec-note">None of these can be resolved by writing more code. Each needs someone with institutional authority to provision, confirm, or grant access.</p>
+
+    <div class="issue sev-block">
+      <div class="issue-top"><span class="id">B-1</span><h3>The ontology namespace does not resolve</h3></div>
+      <p>Every one of the 6.14 million triples uses IRIs under <code>https://chip.pcn.nu.edu.pk/ns/</code>, and that host has <b>no DNS record</b>. The parent <code>nu.edu.pk</code> resolves; the <code>pcn</code> subdomain does not. Internally this is harmless, but the ontology cannot be published, cited, or dereferenced by anyone outside until it exists.</p>
+      <div class="ask"><b>The ask</b>Who provisions <code>pcn.nu.edu.pk</code>, and is that IRI pattern the one we want to commit to permanently? Changing it later means rewriting every triple.</div>
+      <div class="ev">verified: getent hosts pcn.nu.edu.pk → no record · docs/CHIP-ONTOLOGY-v2.md open item 3</div>
+    </div>
+
+    <div class="issue sev-block">
+      <div class="issue-top"><span class="id">B-2</span><h3>Four districts have no official P-code</h3></div>
+      <p>Hub, Surab, South Waziristan Upper and South Waziristan Lower all appear in the bulletins but postdate the boundary set we key on (<code>COD-AB v01, valid_on 2022-09-09</code>). I minted provisional codes in a parent-plus-letter form (<code>PK217A</code> = child of Lasbela) that <i>cannot</i> collide with official numbering — but they are ours, not OCHA's, and ADR-006 makes COD-AB the canonical key.</p>
+      <div class="ask"><b>The ask</b>Can we get a newer COD-AB release, or authoritative P-codes from NDMA? Until then ~3,800 rows are keyed on codes no one else recognises.</div>
+      <div class="ev">Hub 1,331 rows · Surab 1,271 · SWU 483 · S. Waziristan Lower 673 · see docs/FINDING-column-leakage-and-vintage.md</div>
+    </div>
+
+    <div class="issue sev-block">
+      <div class="issue-top"><span class="id">B-3</span><h3>Those same four districts have no boundary geometry</h3></div>
+      <p>They carry real case data and appear correctly in the table view and the unmatched-districts notice, but they cannot be drawn on the choropleth because no polygon for them exists in our GeoJSON. The map shows 160 of 164 districts.</p>
+      <div class="ask"><b>The ask</b>Is there a Pakistan admin-2 boundary release with the post-2022 splits we can obtain, or do we accept a permanent four-district gap on the map?</div>
+      <div class="ev">geo/pakistan_districts_web.geojson — 160 features vs 164 gazetteer rows</div>
+    </div>
+
+    <div class="issue sev-block">
+      <div class="issue-top"><span class="id">B-4</span><h3>NAaaS access is unverified</h3></div>
+      <p>ADR-013 names the group's previous NRPU project as CHIP's news-ingestion backbone — the proposal frames CHIP as "extending the validated NAaaS backbone". A 39 GB copy sits on the machine, but I cannot confirm we own it, can run it, or that its API implements the two contracts ADR-013 requires. I deliberately kept it off the critical path.</p>
+      <div class="ask"><b>The ask</b>Do we have access and ownership? If not, ADR-013 needs rewriting, because the news layer currently has no committed source.</div>
+      <div class="ev">~/Desktop/NAaaS · 116,609 files · adr/013-news-via-naaas.md</div>
+    </div>
+  </section>
+
+  <!-- ============ DECISIONS ============ -->
+  <section>
+    <div class="sec-head"><h2>Decisions for you</h2><span class="count">6 items · I have a default for each</span></div>
+    <p class="sec-note">I have proceeded on a documented assumption for all of these so nothing is stalled. Each is reversible now and expensive to reverse later.</p>
+
+    <div class="issue sev-decide">
+      <div class="issue-top"><span class="id">D-1</span><h3>Knowledge graph store: RDF or Neo4j?</h3></div>
+      <p>ADR-001 and ADR-010 specify Neo4j. I built on RDF with an Oxigraph store because the ontology is RDF-native and there is no Docker on the dev machine. It performs well — 6.14M triples load in 6 s, queries run in 0.5–20 ms. A Neo4j exporter exists but has never been run against a live server.</p>
+      <div class="ask"><b>The ask</b>Confirm RDF as the production store, or commit infrastructure for Neo4j. My recommendation is RDF: it works today and matches the ontology.</div>
+      <div class="ev">measured: rdflib &gt;900 s to load (unusable) · Oxigraph 5.9 s · decision D3/D3b in docs/HANDOFF.md</div>
+    </div>
+
+    <div class="issue sev-decide">
+      <div class="issue-top"><span class="id">D-2</span><h3>Is CHIP infectious-disease only, or broader?</h3></div>
+      <p>The bulletins carry a large outpatient (OPD) family — diabetes, hypertension, ischemic heart disease, cancers, cataract, epilepsy. I classified <span class="num">188</span> such labels as <code>OutOfScope</code> rather than force-fitting non-communicable disease into a climate–infection ontology. That is ~12% of panel rows set aside.</p>
+      <div class="ask"><b>The ask</b>Is excluding NCDs correct? Some (heat-related cardiovascular events) arguably belong in a <i>climate</i>–health platform even though they are not infectious.</div>
+      <div class="ev">ontology/category_gap_inventory.csv · row coverage 99.24% total, 87.93% in analytic scope</div>
+    </div>
+
+    <div class="issue sev-decide">
+      <div class="issue-top"><span class="id">D-3</span><h3>Two frontends now exist</h3></div>
+      <p>Your hand-built static screens (<code>CHIP_Screens/</code>) and the React dashboard, which now carries that design language ported to Tailwind and wired to live data. Keeping both means they drift.</p>
+      <div class="ask"><b>The ask</b>Confirm the React app is canonical and the static screens become reference-only.</div>
+      <div class="ev">dashboard/ — React 18 + Vite + Tailwind + Cytoscape, live on the API</div>
+    </div>
+
+    <div class="issue sev-decide">
+      <div class="issue-top"><span class="id">D-4</span><h3>Carbon or Fluent — or keep the toggle?</h3></div>
+      <p>Both design personalities are implemented and switchable at runtime; they share one audited colour palette and differ in shape, density and elevation. Shipping both indefinitely doubles the surface for every future UI change.</p>
+      <div class="ask"><b>The ask</b>Pick one for the deliverable, or confirm the toggle is itself a feature worth maintaining.</div>
+      <div class="ev">contrast audit 26/26 pairs pass in both · /styleguide route</div>
+    </div>
+
+    <div class="issue sev-decide">
+      <div class="issue-top"><span class="id">D-5</span><h3>Is Urdu / RTL in scope?</h3></div>
+      <p>Subsystem 06 chose Ant Design partly for its first-class RTL support. Carbon's is weaker, and we moved to Carbon on your instruction. If Urdu is a real requirement rather than aspirational, it needs deliberate logical-property discipline now — retrofitting RTL is painful.</p>
+      <div class="ask"><b>The ask</b>Is a bilingual UI a graded requirement or a nice-to-have?</div>
+      <div class="ev">subsystem 06 §3.1 · superseding decision D1</div>
+    </div>
+
+    <div class="issue sev-decide">
+      <div class="issue-top"><span class="id">D-6</span><h3>Do we mine the news corpus?</h3></div>
+      <p><span class="num">10,807</span> Pakistani TV news items with transcripts and English translations, 2023-04 to 2026-07 — 2,740 mention floods, 672 monsoon, 151 dengue. An LLM extraction pipeline exists but persisted <b>zero</b> rows: it processed 2,051 videos and silently wrote nothing. A cheap rules-based pass (keyword + date + gazetteer) would give a first-cut hazard signal without an LLM budget.</p>
+      <div class="ask"><b>The ask</b>Is a news-derived hazard layer in scope for this deliverable, and if so, LLM or rules-based first?</div>
+      <div class="ev">Data_sources_2/news/geonews.db · 666 MB · natural_disasters_llm.db has 0 rows in all KG tables</div>
+    </div>
+  </section>
+
+  <!-- ============ SCIENTIFIC ============ -->
+  <section>
+    <div class="sec-head"><h2>Scientific &amp; methodological</h2><span class="count">6 items · needs an epidemiologist</span></div>
+    <p class="sec-note">These affect whether the numbers mean what they appear to mean. R-1 is the most consequential thing in this document.</p>
+
+    <div class="issue sev-sci">
+      <div class="issue-top"><span class="id">R-1</span><h3>The surveillance data is rank-censored, not a census</h3></div>
+      <p>NIH district tables are captioned "most frequently reported suspected cases" — <span class="num">409</span> of <span class="num">517</span> contain exactly ten disease columns. They are a <b>top-10 ranking</b>. Dengue appears in only 12% of them. So a missing district-week does not mean zero; it means the disease did not rank, with the true value interval-censored in <code>[0, lowest reported value in that table]</code>.</p>
+      <p>For dengue specifically: <span class="num">998</span> reported, <span class="num">877</span> zero, <span class="num">167</span> not-reported, and <span class="num">10,926</span> rank-censored. <b>91% of dengue district-weeks are censored.</b> Any pipeline treating absence as zero is wrong about dengue nine times in ten, and the bias is worst exactly where a disease is emerging from a low baseline — the signal an early-warning platform exists to detect.</p>
+      <div class="ask"><b>The ask</b>Analysis must use censoring-aware methods (interval regression / Tobit), not naive correlation. The lag associations I measured — precipitation at 2 weeks ρ=+0.208, temperature at 4 weeks ρ=+0.253 — are computed on a range-truncated sample and are <b>lower bounds</b>. They should not be quoted as effect sizes.</div>
+      <div class="ev">docs/FINDING-rank-censoring.md · KG models this as chip:RankCensoredObservation with upperBound + censoringRank</div>
+    </div>
+
+    <div class="issue sev-sci">
+      <div class="issue-top"><span class="id">R-2</span><h3>Disease mappings need clinical sign-off</h3></div>
+      <p>Thirty-nine canonical surveillance categories are mapped to the Disease Ontology using SKOS predicates. Every DOID identifier was verified against EBI OLS4, so the <i>identifiers</i> are correct — but the <i>choice</i> of predicate (exactMatch vs narrowMatch vs relatedMatch) is my reading of the case definitions, not a clinician's.</p>
+      <p>The judgement calls that matter: AWD is <code>narrowMatch</code> to cholera because cholera is only one cause of acute watery diarrhoea; AFP is <code>narrowMatch</code> to polio for the same reason; ILI and SARI have <b>no DOID equivalent at all</b> and are mapped <code>relatedMatch</code> to influenza. SARI is a clinical syndrome and is <i>not</i> SARS — a one-letter difference that any fuzzy matcher gets wrong.</p>
+      <div class="ask"><b>The ask</b>Who signs these off? A wrong predicate silently changes what every downstream query means.</div>
+      <div class="ev">ontology/surveillance_category_map.csv · 596 surface forms → 195 canonical · CHIP-ONTOLOGY-v2 §5</div>
+    </div>
+
+    <div class="issue sev-sci">
+      <div class="issue-top"><span class="id">R-3</span><h3>Suspected vs confirmed is inconsistent in the source</h3></div>
+      <p>IDSR bulletins state plainly that "all reported cases in this report are suspected cases", and the ontology encodes that as <code>confirmationStatus: suspected</code> throughout. But some columns break the rule — <code>Hepatitis B +ve</code>, <code>Covid-19 Positive</code>, <code>Diphtheria (Probable)</code> — which are laboratory-confirmed or probable, not suspected.</p>
+      <div class="ask"><b>The ask</b>We need a rule for mixed confirmation status. Treating a lab-positive result as "suspected" understates it; treating suspected as confirmed overstates it.</div>
+      <div class="ev">flagged in CHIP-ONTOLOGY-v2 "Challenges to v1"</div>
+    </div>
+
+    <div class="issue sev-sci">
+      <div class="issue-top"><span class="id">R-4</span><h3>Climate–health joint analysis only reaches back to 2021</h3></div>
+      <p>Disease data spans 2015-W03 to 2026-W20; climate spans 2020-W53 to 2026-W31. Any analysis needing both is confined to 2021 onward. Extending the ERA5 pull backwards is cheap — the fetcher is resumable and cached — but nobody has said whether pre-2021 matters.</p>
+      <div class="ask"><b>The ask</b>Do we need pre-2021 climate? If the 2022 floods are a case study, we have them; if the 2015–2020 period matters, say so and I will extend the pull.</div>
+      <div class="ev">gold_climate_panel.parquet — 46,720 rows, 160 districts</div>
+    </div>
+
+    <div class="issue sev-sci">
+      <div class="issue-top"><span class="id">R-5</span><h3>The WHO/KPK recovery cannot join to climate at all</h3></div>
+      <p>Recovering WHO DEWS and KPK added <span class="num">11,832</span> rows — but they cover 2012–2014 plus KPK 2017 only, with <b>zero overlap</b> with the climate panel, and they are mostly province-grain (8,283 province vs 2,752 district). Their value is historical baseline, not integration.</p>
+      <div class="ask"><b>The ask</b>Confirm this is acceptable. They are deliberately excluded from the primary API endpoints so nobody accidentally builds a climate–health analysis on years where no climate data exists.</div>
+      <div class="ev">gold_disease_panel_who_kpk.parquet · ~75% of WHO tables are trend charts with no spatial column and remain unrecovered</div>
+    </div>
+
+    <div class="issue sev-sci">
+      <div class="issue-top"><span class="id">R-6</span><h3>Stratified series must never be summed with their parents</h3></div>
+      <p>The corpus contains sex- and week-split series — <code>DIPHTHERIA | Total No. of Males</code> and similar. These are marked with a <code>stratum</code> column, but nothing prevents an analyst summing them alongside the unstratified parent and double-counting.</p>
+      <div class="ask"><b>The ask</b>Agree a documented analysis convention before anyone writes a paper off this panel.</div>
+      <div class="ev">152 stratified rows in the category map</div>
+    </div>
+  </section>
+
+  <!-- ============ GOVERNANCE ============ -->
+  <section>
+    <div class="sec-head"><h2>Governance &amp; compliance</h2><span class="count">4 items</span></div>
+    <p class="sec-note">Legal, ethical and security matters that should not wait for the technical work to finish.</p>
+
+    <div class="issue sev-gov">
+      <div class="issue-top"><span class="id">G-1</span><h3>Live API keys were found in plaintext</h3></div>
+      <p><code>YT_Scrapper/kg_pipeline/api_keys.json</code> contains what appear to be working Gemini API keys in clear text. I did not copy the file when consolidating, but it remains on disk and the keys may still be active and billable.</p>
+      <div class="ask"><b>The ask</b>Rotate these keys. Treat as compromised — the file has been sitting unencrypted in a scraper directory.</div>
+      <div class="ev">excluded from Data_sources_2/news/ during consolidation; original untouched</div>
+    </div>
+
+    <div class="issue sev-gov">
+      <div class="issue-top"><span class="id">G-2</span><h3>News corpus provenance needs a legal read</h3></div>
+      <p>The 10,807-item corpus is YouTube-derived transcripts of broadcast news from GeoNews, ARY, Dunya and others. Whatever its research value, using it in a published product raises copyright and platform-terms questions I am not qualified to answer.</p>
+      <div class="ask"><b>The ask</b>Does the university have a position on scraped broadcast transcripts in research outputs? Worth settling before D-6 is decided.</div>
+      <div class="ev">Data_sources_2/news/PROVENANCE.md documents origin and method</div>
+    </div>
+
+    <div class="issue sev-gov">
+      <div class="issue-top"><span class="id">G-3</span><h3>Attribution obligations on publication</h3></div>
+      <p>The stack carries real licence terms: Open-Meteo is free for non-commercial use <b>with attribution required</b>; geoBoundaries is CC-BY; the Disease Ontology is CC0; GADM is the most restrictive and we use it only as an alias source, never as a key.</p>
+      <div class="ask"><b>The ask</b>If any of this becomes a public or commercial deployment, Open-Meteo's terms change the picture and need re-checking.</div>
+      <div class="ev">pipeline/climate/README.md records the source decision and terms</div>
+    </div>
+
+    <div class="issue sev-gov">
+      <div class="issue-top"><span class="id">G-4</span><h3>1.7 GB of PPHI Sindh data is untouched</h3></div>
+      <p>Facility-performance and MNCH reports for Sindh were consolidated but never exploited — it was not clear they were in scope, and one file alone is 1.2 GB.</p>
+      <div class="ask"><b>The ask</b>Is PPHI in scope, and do we have permission to use it? If yes it is a substantial additional source; if no it should be removed.</div>
+      <div class="ev">Data_sources_2/pphi/ with PROVENANCE.md</div>
+    </div>
+  </section>
+
+  <!-- ============ DEBT ============ -->
+  <section>
+    <div class="sec-head"><h2>Known debt</h2><span class="count">2 items · flagged, not urgent</span></div>
+    <p class="sec-note">Recorded so they are not discovered later as surprises.</p>
+
+    <div class="issue sev-debt">
+      <div class="issue-top"><span class="id">T-1</span><h3>Six architectural decisions have no formal ADR</h3></div>
+      <p>Carbon over Ant Design, Open-Meteo over the GRIB sample, RDF over Neo4j, Oxigraph over rdflib, MapLibre retained, and the news corpus adopted — all are real, deliberate deviations from the written architecture, and all currently exist only as a table in the handoff document.</p>
+      <div class="ask"><b>The ask</b>These should become superseding ADRs. Subsystem 06 explicitly asks for one rather than a silent deviation.</div>
+      <div class="ev">docs/HANDOFF.md §3 — decisions D1–D5 and D3b</div>
+    </div>
+
+    <div class="issue sev-debt">
+      <div class="issue-top"><span class="id">T-2</span><h3>Residual unmatched records</h3></div>
+      <p>Thirty-one district strings remain unmatched and three are genuinely ambiguous (bare "Chitral", "Kohistan" and "Karachi" are each structurally several districts); 50 crosswalk rows are flagged for review. About 1,979 panel rows still carry an unmapped category. Two "unmatched" entries are correct outcomes — a leaked PDF page header, and "Gaddap", which is a Karachi town rather than a district.</p>
+      <div class="ask"><b>The ask</b>Someone with local geographic knowledge should adjudicate the ambiguous three. I deliberately left them unmatched rather than guessing.</div>
+      <div class="ev">geo/district_crosswalk.csv — 610 rows, 99.68% of district rows match</div>
+    </div>
+  </section>
+
+  <div class="closing">
+    <h2>If the meeting is short</h2>
+    <ol>
+      <li><b>R-1 (rank-censoring)</b> — it changes how every number in the platform must be interpreted, and it is not reversible by engineering.</li>
+      <li><b>B-1 and B-2</b> — both need institutional action with long lead times; starting them today costs nothing.</li>
+      <li><b>D-1 and D-2</b> — the two scope decisions that shape the remaining build.</li>
+      <li><b>G-1</b> — rotate the exposed keys regardless of anything else on this list.</li>
+    </ol>
+  </div>
+
+  <footer>
+    Compiled 2026-08-20 · figures measured from the live system, not estimated · full detail in
+    <code>CHIP_full/docs/HANDOFF.md</code>, <code>FINDING-rank-censoring.md</code> and
+    <code>FINDING-column-leakage-and-vintage.md</code>
+  </footer>
+
+</div>
