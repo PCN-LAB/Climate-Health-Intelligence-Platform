@@ -1,0 +1,404 @@
+<title>CHIP Ontology Derivations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+  :root {
+    --paper:#f7f8f6; --surface:#ffffff; --sunk:#eef1ee;
+    --ink:#16211b; --ink-2:#33443b; --muted:#5c6b63; --rule:#dbe1dc;
+    --accent:#14683f; --accent-wash:#e6f1ea;
+    --orig:#7a6a3f; --orig-wash:#f3efe2;
+    --src:#2b5c7a;  --src-wash:#e5eef4;
+    --imp:#6b3f7a;  --imp-wash:#efe6f3;
+    --why:#14683f;  --why-wash:#e6f1ea;
+    --warn:#a03328; --warn-wash:#f7e8e6;
+    --shadow:0 1px 2px rgb(22 33 27/.06), 0 8px 24px -12px rgb(22 33 27/.16);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:#10150f; --surface:#171d18; --sunk:#1e2620;
+      --ink:#e8eee9; --ink-2:#c2cec6; --muted:#8fa096; --rule:#2c352e;
+      --accent:#6fc79a; --accent-wash:#17301f;
+      --orig:#cbb87f; --orig-wash:#2a2518;
+      --src:#85b7d4;  --src-wash:#172730;
+      --imp:#c39bd1;  --imp-wash:#261a2b;
+      --why:#6fc79a;  --why-wash:#17301f;
+      --warn:#e8867c; --warn-wash:#2e1a18;
+      --shadow:0 1px 2px rgb(0 0 0/.5), 0 10px 28px -14px rgb(0 0 0/.7);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:#10150f; --surface:#171d18; --sunk:#1e2620;
+    --ink:#e8eee9; --ink-2:#c2cec6; --muted:#8fa096; --rule:#2c352e;
+    --accent:#6fc79a; --accent-wash:#17301f;
+    --orig:#cbb87f; --orig-wash:#2a2518;
+    --src:#85b7d4;  --src-wash:#172730;
+    --imp:#c39bd1;  --imp-wash:#261a2b;
+    --why:#6fc79a;  --why-wash:#17301f;
+    --warn:#e8867c; --warn-wash:#2e1a18;
+    --shadow:0 1px 2px rgb(0 0 0/.5), 0 10px 28px -14px rgb(0 0 0/.7);
+  }
+
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:15px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  .wrap { max-width:56rem; margin:0 auto; padding:3.5rem 1.5rem 5rem; }
+
+  .masthead { border-bottom:2px solid var(--ink); padding-bottom:1.25rem; }
+  .eyebrow {
+    font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.72rem;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 .75rem;
+  }
+  h1 {
+    font-family:Newsreader,Georgia,serif; font-weight:500;
+    font-size:clamp(2rem,5vw,2.95rem); line-height:1.08; letter-spacing:-.015em;
+    margin:0 0 .65rem; text-wrap:balance;
+  }
+  .standfirst {
+    font-family:Newsreader,Georgia,serif; font-size:1.15rem; font-style:italic;
+    color:var(--ink-2); margin:0; max-width:48ch;
+  }
+  .meta {
+    display:flex; flex-wrap:wrap; gap:1.75rem; padding:1rem 0 2.25rem;
+    border-bottom:1px solid var(--rule); margin-bottom:2.5rem;
+    font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.78rem; color:var(--muted);
+  }
+  .meta b { display:block; color:var(--ink); font-weight:600; font-size:.95rem; font-variant-numeric:tabular-nums; }
+
+  .lede {
+    background:var(--sunk); border-left:3px solid var(--accent); border-radius:2px;
+    padding:1rem 1.2rem; margin-bottom:3rem; color:var(--ink-2);
+  }
+  .lede p { margin:0; }
+  .lede p + p { margin-top:.6rem; }
+
+  h2 {
+    font-family:Newsreader,Georgia,serif; font-weight:600; font-size:1.7rem;
+    letter-spacing:-.012em; margin:3.25rem 0 .3rem; padding-top:1.25rem;
+    border-top:1px solid var(--rule); text-wrap:balance;
+  }
+  h2:first-of-type { border-top:none; padding-top:0; }
+  h3 {
+    font-family:Newsreader,Georgia,serif; font-weight:600; font-size:1.24rem;
+    margin:2.25rem 0 .5rem; letter-spacing:-.008em; text-wrap:balance;
+  }
+  .sub { color:var(--muted); font-size:.9rem; margin:.15rem 0 1.5rem; }
+  p { margin:0 0 .9rem; color:var(--ink-2); max-width:68ch; }
+  strong { color:var(--ink); font-weight:600; }
+
+  /* the derivation chain — the structural spine of this document */
+  .chain { display:flex; flex-direction:column; gap:.5rem; margin:1.1rem 0 1.4rem; }
+  .step {
+    background:var(--surface); border:1px solid var(--rule); border-left:4px solid var(--c);
+    border-radius:3px; padding:.85rem 1.05rem; box-shadow:var(--shadow);
+  }
+  .step > .tag {
+    font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.66rem; font-weight:600;
+    letter-spacing:.11em; text-transform:uppercase; color:var(--c);
+    background:var(--cw); padding:.14rem .42rem; border-radius:2px; display:inline-block;
+    margin-bottom:.4rem;
+  }
+  .step p { margin:0; }
+  .step p + p { margin-top:.5rem; }
+  .s-orig { --c:var(--orig); --cw:var(--orig-wash); }
+  .s-src  { --c:var(--src);  --cw:var(--src-wash); }
+  .s-imp  { --c:var(--imp);  --cw:var(--imp-wash); }
+  .s-why  { --c:var(--why);  --cw:var(--why-wash); }
+
+  blockquote {
+    margin:1rem 0; padding:.15rem 0 .15rem 1.1rem; border-left:2px solid var(--accent);
+    font-family:Newsreader,Georgia,serif; font-size:1.05rem; font-style:italic;
+    color:var(--ink-2);
+  }
+  blockquote cite { display:block; font-style:normal; font-family:"IBM Plex Mono",monospace;
+    font-size:.72rem; color:var(--muted); margin-top:.4rem; }
+
+  .warn {
+    background:var(--warn-wash); border:1px solid var(--rule); border-left:4px solid var(--warn);
+    border-radius:3px; padding:.95rem 1.15rem; margin:1.2rem 0;
+  }
+  .warn h4 {
+    font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--warn); margin:0 0 .4rem; font-weight:600;
+  }
+  .warn p { margin:0; }
+
+  .tbl { overflow-x:auto; margin:1.1rem 0 1.4rem; }
+  table { border-collapse:collapse; width:100%; font-size:.88rem; min-width:34rem; }
+  th, td { text-align:left; padding:.5rem .7rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+  th {
+    font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--muted); font-weight:600;
+    border-bottom:1.5px solid var(--rule);
+  }
+  td { color:var(--ink-2); }
+  tbody tr:last-child td { border-bottom:none; }
+
+  pre {
+    background:var(--sunk); border:1px solid var(--rule); border-radius:3px;
+    padding:.9rem 1rem; overflow-x:auto; margin:1rem 0;
+    font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.78rem; line-height:1.55;
+    color:var(--ink-2);
+  }
+  code {
+    font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.86em;
+    background:var(--sunk); padding:.08em .32em; border-radius:2px;
+  }
+  pre code { background:none; padding:0; font-size:inherit; }
+  .num { font-variant-numeric:tabular-nums; font-weight:600; color:var(--ink); }
+  ul { padding-left:1.2rem; max-width:68ch; } li { margin-bottom:.45rem; color:var(--ink-2); }
+
+  .refs { margin-top:1rem; }
+  .refs h3 {
+    font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--muted); margin:1.5rem 0 .5rem; font-weight:600;
+  }
+  .refs p { font-size:.87rem; margin-bottom:.6rem; }
+
+  footer {
+    margin-top:3.5rem; padding-top:1.25rem; border-top:1px solid var(--rule);
+    font-family:"IBM Plex Mono",monospace; font-size:.74rem; color:var(--muted);
+  }
+  a { color:var(--accent); text-underline-offset:2px; }
+  a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+</style>
+
+<div class="wrap">
+
+<div class="masthead">
+  <p class="eyebrow">Climate–Health Intelligence Platform · Technical provenance</p>
+  <h1>Ontology Derivations</h1>
+  <p class="standfirst">What we adopted, where it came from, what we changed to fit Pakistan's surveillance data, and the reasoning behind each departure.</p>
+</div>
+
+<div class="meta">
+  <div>Compiled<b>20 Aug 2026</b></div>
+  <div>Identifiers verified<b>35 DOID · 5 ENVO</b></div>
+  <div>Verification instrument<b>EBI OLS4</b></div>
+  <div>Classes minted<b>3</b></div>
+</div>
+
+<div class="lede">
+  <p>The platform now differs from <code>docs/architecture_v1/</code> in ways that are deliberate but not self-evident. A reader of the architecture alone would not find <code>chip:SurveillanceCategory</code>, <code>chip:RankCensoredObservation</code>, or a SOSA backbone anywhere, and would reasonably ask where they came from.</p>
+  <p>Every external identifier below was checked against a live source. The method is named in each case so it can be repeated — and so that a wrong identifier can be caught rather than inherited.</p>
+</div>
+
+<h2>Part I · The ontology</h2>
+
+<h3>I.1 &nbsp;What the original design specified</h3>
+<p>Subsystem 04 §1.1 defines a <strong>bespoke property-graph vocabulary</strong>: a canonical layer (<code>Disease</code>, <code>Symptom</code>, <code>ClimateVariable</code>, <code>Location</code>, <code>EpiWeek</code>, <code>Organization</code>) over a reified fact layer (<code>DiseaseObs</code>, <code>ClimateObs</code>, <code>HazardEvent</code>, <code>Assertion</code>, <code>Evidence</code>).</p>
+<p>Two properties of it matter here. First, <strong><code>Disease</code> is keyed on <code>icd10</code></strong>. Second, <strong>nothing is grounded in an external ontology</strong> — every label is invented for CHIP. The design is coherent, but it is a private vocabulary: no term in it can be resolved, cited, or aligned with anything outside the project.</p>
+<p>The <code>Assertion</code> layer — n-ary reified claims carrying epistemic status — is good design, and <strong>we kept it unchanged</strong>. What follows concerns the canonical layer only.</p>
+
+<h3>I.2 &nbsp;The finding that forced a change</h3>
+<p>Before adopting anything, we tested whether the original design could name what Pakistan actually reports. Method: direct queries against the EBI Ontology Lookup Service restricted to the Disease Ontology.</p>
+<p><strong>DOID returns zero results</strong> for <code>ILI</code>, <code>SARI</code>, <code>AWD</code>, <code>AFP</code>, <code>AD (Non-Cholera)</code> and <code>Dog Bite</code>. All 22 <em>etiologically defined</em> conditions map cleanly.</p>
+<p>This is not a defect in DOID. It is by design a nosology of etiologically-defined diseases, with no case-definition layer — both methods papers were read to confirm the omission is intentional. The corroborating evidence is in the source data itself:</p>
+<blockquote>All reported cases in this report are suspected cases.<cite>NIH IDSR weekly bulletin, standing disclaimer</cite></blockquote>
+<p>So the reporting vocabulary mixes three different kinds of thing:</p>
+<div class="tbl"><table>
+  <thead><tr><th>Kind</th><th>Examples</th><th>Can DOID name it?</th></tr></thead>
+  <tbody>
+    <tr><td>Disease (etiologically defined)</td><td>Malaria, Dengue, Measles, Diphtheria</td><td>Yes</td></tr>
+    <tr><td><strong>Syndrome</strong> (presentation, no etiology)</td><td>ILI, SARI, AD (Non-Cholera), AWD</td><td><strong>No</strong></td></tr>
+    <tr><td><strong>Surveillance construct</strong></td><td>AFP (polio proxy), Dog Bite (rabies proxy)</td><td><strong>No</strong></td></tr>
+  </tbody>
+</table></div>
+<p>Keying <code>Disease</code> on ICD-10 would therefore assert confirmed etiology that the source explicitly disclaims. Recording a suspected acute-watery-diarrhoea presentation as <code>ICD-10 A00 cholera</code> is not a modelling shortcut — it is a false clinical claim.</p>
+
+<h3>I.3 &nbsp;Adopted: W3C SSN/SOSA</h3>
+<div class="chain">
+  <div class="step s-orig"><span class="tag">Original</span><p>No external grounding. <code>DiseaseObs</code> and <code>ClimateObs</code> are two separately-invented node labels joined on shared keys.</p></div>
+  <div class="step s-src"><span class="tag">Source</span><p><em>Semantic Sensor Network Ontology</em>, <strong>W3C Recommendation, 19 October 2017</strong> — <a href="https://www.w3.org/TR/vocab-ssn/">w3.org/TR/vocab-ssn</a>. A W3C Recommendation is the most stable class of dependency available: versioned, permanently archived, and not owned by any single research group.</p></div>
+  <div class="step s-imp"><span class="tag">Change</span><p><code>chip:DiseaseObs</code>, <code>chip:ClimateObs</code> and <code>chip:VectorObs</code> all become subclasses of <code>sosa:Observation</code>, sharing one set of links: <code>hasFeatureOfInterest</code>, <code>observedProperty</code>, <code>phenomenonTime</code>, <code>resultTime</code>, <code>madeBySensor</code>, <code>usedProcedure</code>, <code>hasResult</code>.</p></div>
+  <div class="step s-why"><span class="tag">Why</span>
+    <p><strong>It makes the platform's central claim structural rather than rhetorical.</strong> CHIP asserts climate and health can be integrated. Under the original design that is a join between two invented tables. Under SOSA they are literally the same kind of thing — a value of a property, of a feature, at a time, produced by a procedure. "Give me everything observed in this district this week" becomes one query shape returning both domains.</p>
+    <p><strong>It solves vintage tracking for free.</strong> ADR-015 sets out to instrument the difference between when cases occurred and when they were reported. SOSA already separates <code>phenomenonTime</code> from <code>resultTime</code> — "not necessarily the same". Since NIH bulletins reprint three retrospective columns, the same epi-week is reported by successive bulletins; those become three Observations sharing a phenomenonTime and differing in resultTime. The vintage record falls out of the standard.</p>
+    <p><strong>It admits non-instrument sensors.</strong> A district surveillance office is not a device, but the spec defines a Sensor as a <em>"Device, agent (including humans), or software (simulation)"</em> and offers "the human eyes" as an example. So NIH IDSR, DHIS2, PITB-DSS and an ERA5 pipeline are all legitimate sensors without inventing a parallel vocabulary.</p>
+  </div>
+</div>
+<p class="sub">Not adopted: SSN's deployment and platform machinery (<code>ssn:Deployment</code>, <code>ssn:System</code>), which models sensor installations we do not track.</p>
+
+<h3>I.4 &nbsp;Improvised: <code>chip:SurveillanceCategory</code></h3>
+<p>This is <strong>the one genuinely novel class</strong>, and §I.2 is its justification. It subclasses <code>sosa:ObservableProperty</code> so it inherits the observation backbone rather than standing apart.</p>
+<pre><code>chip:SurveillanceCategory  ⊑ sosa:ObservableProperty
+├── chip:DiseaseCategory      — etiologically named, but reported as SUSPECTED
+├── chip:SyndromicCategory    — defined by presentation, no etiology
+└── chip:ExposureCategory     — an exposure event, not an illness</code></pre>
+<p>It carries <code>chip:caseDefinition</code> (verbatim from the source protocol), <code>chip:confirmationStatus</code>, <code>chip:reportedBy</code>, and <code>chip:reportedAs</code> for every observed surface form.</p>
+<p><strong>Before minting it, we checked whether an existing syndromic ontology could be reused.</strong> The candidate was the Syndromic Surveillance Ontology (SSO/ESSO) from McGill. It was investigated twice — the first attempt failed to reach the host and was recorded as unresolved rather than as a verdict. The second reached it and <strong>downloaded the actual artifact</strong>: <code>SyndromeDefinitions.owl</code>, 1,058,971 bytes of RDF/XML, authored in Protégé 3.4.1. It contains exactly what we needed, including a real <code>InfluenzaLikeIllnessSyndrome</code> class.</p>
+<p><strong>We still did not adopt it, and the reason is governance, not availability:</strong></p>
+<ul>
+  <li>Its base IRI is a named researcher's personal path on a faculty server — <code>medicine.mcgill.ca/epidemiology/buckeridge/syndromes.owl#</code>. Not a PURL, not an OBO Foundry registration. Nothing prevents it disappearing in the next server reorganisation, unlike <code>purl.obolibrary.org/obo/DOID_*</code> which resolves through a redirect layer independent of any one host.</li>
+  <li>No licence metadata; no evidence of maintenance since roughly 2009.</li>
+  <li>Asserting a SKOS edge to an unlicensed, non-PURL, single-host IRI would import exactly the class of fragile dependency that <strong>ADR-006 already rejected GADM identifiers for</strong>. Making that mistake in the health dimension having avoided it in the spatial one would be incoherent.</li>
+</ul>
+<p>So the class is minted on the evidence that the alternative was inspected and found unsafe to depend on — not because a site was down.</p>
+
+<h3>I.5 &nbsp;Binding to DOID: SKOS, never <code>owl:equivalentClass</code></h3>
+<div class="chain">
+  <div class="step s-src"><span class="tag">Source · precedent</span><p>Schriml et al., <em>"The Human Disease Ontology 2022 update"</em>, <em>Nucleic Acids Research</em> 2022;50(D1):D1255–D1261 — records DO's own practice: <em>"We introduced the use of Simple Knowledge Organization System (SKOS) mapping terms (skos:narrowMatch, skos:exactMatch and skos:broadMatch) to express mapping relationships"</em>.</p></div>
+  <div class="step s-why"><span class="tag">Why</span><p>CHIP follows the source ontology's own mechanism rather than inventing one. <code>owl:equivalentClass</code> would assert logical identity — false for every syndromic category, and false for the etiological ones too, since the source reports <em>suspected</em> cases.</p></div>
+</div>
+<p>The predicate encodes a real epistemic distinction:</p>
+<div class="tbl"><table>
+  <thead><tr><th>IDSR category</th><th>Kind</th><th>Predicate</th><th>Target</th><th>Reasoning</th></tr></thead>
+  <tbody>
+    <tr><td>Malaria</td><td>Disease</td><td><code>exactMatch</code></td><td><code>DOID:12365</code></td><td>same concept, reported as suspected</td></tr>
+    <tr><td>Dengue</td><td>Disease</td><td><code>exactMatch</code></td><td><code>DOID:12205</code></td><td>as above</td></tr>
+    <tr><td><strong>AWD (S. Cholera)</strong></td><td>Syndromic</td><td><code>narrowMatch</code></td><td><code>DOID:1498</code></td><td>cholera is <em>one cause</em> of acute watery diarrhoea</td></tr>
+    <tr><td><strong>AD (Non-Cholera)</strong></td><td>Syndromic</td><td><code>relatedMatch</code></td><td><code>DOID:13250</code></td><td>explicitly <em>excludes</em> cholera</td></tr>
+    <tr><td><strong>AFP</strong></td><td>Syndromic</td><td><code>narrowMatch</code></td><td><code>DOID:4953</code></td><td>polio is one cause of acute flaccid paralysis</td></tr>
+    <tr><td><strong>ILI</strong></td><td>Syndromic</td><td><code>relatedMatch</code></td><td><code>DOID:8469</code></td><td><strong>no DOID equivalent exists</strong></td></tr>
+    <tr><td><strong>SARI</strong></td><td>Syndromic</td><td><code>relatedMatch</code></td><td><code>DOID:8469</code></td><td>see the trap below</td></tr>
+    <tr><td><strong>Dog Bite</strong></td><td>Exposure</td><td><code>relatedMatch</code></td><td><code>DOID:11260</code></td><td>an exposure, not an illness</td></tr>
+  </tbody>
+</table></div>
+<div class="warn">
+  <h4>The SARI trap</h4>
+  <p>"SARI" (Severe Acute Respiratory <em>Infection</em>, a generic clinical syndrome) and "SARS" (<code>DOID:2945</code>, a specific coronavirus disease) differ by one letter and are unrelated. Any fuzzy string match over the disease vocabulary will make this error. The mapping is asserted as <code>relatedMatch</code> to influenza, never <code>exactMatch</code> to <code>DOID:2945</code>, and a regression test guards it.</p>
+</div>
+<p><strong>Verification.</strong> All 18 originally-asserted DOID IDs were checked by <strong>term-by-IRI lookup</strong> rather than fuzzy search, confirming both label and <code>is_obsolete: false</code>. <strong>Zero errors were found.</strong> A further 17 were added under the same method.</p>
+
+<h3>I.6 &nbsp;ICD-10 inverted: derived, not primary</h3>
+<div class="chain">
+  <div class="step s-orig"><span class="tag">Original</span><p><code>Disease</code> keyed on <code>icd10</code> as its natural key.</p></div>
+  <div class="step s-imp"><span class="tag">Change</span><p>DOID is the key; ICD-10 becomes a <em>derived attribute</em> extracted from the DOID cross-reference set.</p></div>
+  <div class="step s-why"><span class="tag">Why</span><p>Verified rather than assumed — inspecting <code>obo_xref</code> on the OLS4 term endpoint shows DOID already carries the mapping, so maintaining ICD separately would duplicate curation and risk drift.</p></div>
+</div>
+<pre><code>"obo_xref": [
+  {"database": "ICD10CM", "id": "B54"},          // DOID:12365 malaria
+  {"database": "ICD9CM",  "id": "084"},
+  {"database": "MESH",    "id": "D008288"},
+  {"database": "SNOMEDCT_US_2025_09_01", "id": "154374002"},
+  {"database": "UMLS_CUI", "id": "C0024530"}
+]</code></pre>
+<p>Spot-checked further: dengue → <code>ICD10CM:A90</code>; cholera → <code>ICD10CM:A00</code>; poliomyelitis → <code>ICD10CM:A80</code>; influenza → <code>ICD10CM:J11.1</code>.</p>
+<div class="warn">
+  <h4>A correction this surfaced</h4>
+  <p>The field is <strong><code>ICD10CM</code>, not <code>ICD10</code></strong>. DOID cross-references the <em>US Clinical Modification</em>, not WHO ICD-10. These are not interchangeable — ICD-10-CM is a US-specific extension with finer granularity and different codes in places. Since subsystem 01 keys <code>dim_disease</code> on ICD-10 for a <strong>Pakistani</strong> health system following WHO ICD-10, this has to be surfaced rather than silently absorbed.</p>
+</div>
+
+<h3>I.7 &nbsp;Environmental terms: ENVO, with two honest gaps</h3>
+<p>Queried live via OLS4 using both fuzzy search and exact term-by-IRI lookup.</p>
+<div class="tbl"><table>
+  <thead><tr><th>Concept</th><th>ENVO ID</th><th>Label</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr><td>Flood</td><td><code>ENVO:01000710</code></td><td>flood</td><td>clean match</td></tr>
+    <tr><td>Drought</td><td><code>ENVO:1000745</code></td><td>drought</td><td><strong>7 digits, no leading zero</strong></td></tr>
+    <tr><td>Standing water</td><td><code>ENVO:03501370</code></td><td>stagnant water</td><td>best-fit, see below</td></tr>
+    <tr><td>Precipitation</td><td><code>ENVO:01001363</code></td><td>volume of hydrological precipitation</td><td>quantity, not process</td></tr>
+    <tr><td>Air temperature</td><td><code>ENVO:09200001</code></td><td>temperature of air</td><td>clean match</td></tr>
+    <tr><td><strong>Heat wave</strong></td><td>—</td><td>—</td><td><strong>genuine gap</strong> → <code>chip:HeatWaveEvent</code></td></tr>
+    <tr><td><strong>Relative humidity</strong></td><td>—</td><td>—</td><td><strong>genuine gap</strong> → <code>PATO:0015009</code> as <code>closeMatch</code></td></tr>
+  </tbody>
+</table></div>
+<div class="warn">
+  <h4>The drought identifier is a trap</h4>
+  <p><code>ENVO:1000745</code> has seven digits and no leading zero. <code>ENVO:01000745</code> — the zero-padded form anyone would naturally write — is a <strong>different term</strong>, "area of perennial snow". Both IRIs were looked up directly to confirm. Do not zero-pad.</p>
+</div>
+<p><strong>"Standing water" resolved to "stagnant water", deliberately.</strong> A literal search returns unrelated ecosystem terms. <code>ENVO:03501370</code> was chosen over the more literal <code>ENVO:01000871</code> "puddle of water" (retained as <code>narrowMatch</code>) because its definition names the exact property we need: <em>"A liquid water which has no current or flow and is susceptible to contamination by pathogens or pathogenic vectors."</em> That is precisely the standing-water → Aedes-breeding link.</p>
+<p><strong>Precipitation is bound to the quantity, not the process</strong> — SOSA's <code>ObservableProperty</code> pattern wants a measurable quantity, so binding a process class would break the pattern.</p>
+<p><strong>Heat wave is a real ontology gap, confirmed exhaustively.</strong> Four query variants return zero results. <code>ENVO:01000318</code> "extreme high temperature environment" was checked and <strong>rejected</strong>: its definition fixes an 80 °C threshold, modelling industrial and geothermal habitats rather than ambient meteorological heat. SNOMED CT does have "Heatwave" (<code>1287960006</code>) but is not used — DO's own methods paper flags SNOMED CT's non-US licensing as a reuse risk, directly material for a Pakistan platform.</p>
+
+<h3>I.8 &nbsp;The class no source could give us: <code>chip:RankCensoredObservation</code></h3>
+<p>This has <strong>no external precedent</strong>. It was derived from the data.</p>
+<p><strong>The observation.</strong> NIH district tables are captioned <em>"District-wise distribution of most frequently reported suspected cases"</em>. Measured across the corpus: <span class="num">409</span> of <span class="num">517</span> NIH district tables contain exactly ten disease columns. They are a <strong>top-10 ranking, not a census</strong>. Corroboration: dengue appears in only <span class="num">62</span> of <span class="num">517</span> such tables — 12% — despite being nationally notifiable and under continuous surveillance.</p>
+<p><strong>Why this needed a new class.</strong> The platform already distinguished three states. Rank-censoring is a fourth, and it is not the same as any of them:</p>
+<div class="tbl"><table>
+  <thead><tr><th>State</th><th>What happened</th><th>Representation</th></tr></thead>
+  <tbody>
+    <tr><td><code>reported</code></td><td>a value was published</td><td><code>chip:DiseaseObs</code> with a result</td></tr>
+    <tr><td><code>zero</code></td><td>published as literally 0</td><td><code>chip:DiseaseObs</code>, result 0</td></tr>
+    <tr><td><code>not_reported</code></td><td><strong>the district failed to report</strong></td><td><code>chip:ReportingGap</code> — no observation exists</td></tr>
+    <tr><td><strong><code>rank_censored</code></strong></td><td><strong>the district <em>did</em> report; the publication truncated the table</strong></td><td><code>chip:RankCensoredObservation</code></td></tr>
+  </tbody>
+</table></div>
+<p>The distinction between the last two is causal, not cosmetic: one is a failure of the reporting district, the other a formatting decision by the publisher. Folding them together misattributes responsibility and destroys information.</p>
+<p><strong>And it is informative, not merely absent.</strong> A rank-censored cell is <strong>interval-censored</strong> — the true value lies in <code>[0, value of the lowest-ranked disease in that table]</code>. We know a genuine upper bound, so the class carries it:</p>
+<pre><code>&lt;ns/rc/1&gt; a                          chip:RankCensoredObservation ;
+          sosa:hasFeatureOfInterest  &lt;ns/Location/PK205&gt; ;
+          sosa:observedProperty      chip:DogBite ;
+          sosa:phenomenonTime        &lt;ns/EpiWeek/2022-W11&gt; ;
+          chip:upperBound            "4.0"^^xsd:double ;
+          chip:censoringRank         "14"^^xsd:integer ;
+          chip:sourceFile            "IDSR-Weekly-Report-11-2022.md" .</code></pre>
+<p>Read: <em>Dog Bite in district PK205 during 2022-W11 did not rank in that table's top 14, so its true value lies in [0, 4].</em> A bounded interval with provenance, not a null.</p>
+<div class="warn">
+  <h4>Why this matters more than anything else in this document</h4>
+  <p>For dengue: <span class="num">998</span> reported, <span class="num">877</span> zero, <span class="num">167</span> not-reported, and <span class="num">10,926</span> rank-censored — <strong>91%</strong>. Any pipeline treating absence as zero is wrong about dengue nine times in ten, and the bias is worst exactly where a disease is emerging from a low baseline, which is the signal an early-warning platform exists to detect. It also means every association measured on observed rows is a <strong>lower bound</strong>, not an effect size.</p>
+</div>
+
+<h2>Part II · Departures outside the ontology</h2>
+
+<h3>II.1 &nbsp;Climate source: Open-Meteo ERA5</h3>
+<div class="chain">
+  <div class="step s-orig"><span class="tag">Original</span><p>The overview names "Open-Meteo/ERA5" as intended, but no acquisition was ever implemented. What existed on disk was 2.1 GB of ECMWF operational analysis via NCAR GDEX — seven days, global, variables <code>2t</code>, <code>2d</code>, <code>skt</code>.</p></div>
+  <div class="step s-why"><span class="tag">Why rejected</span><p>It contains <strong>no precipitation variable</strong>. The flagship causal chain is rainfall → standing water → Aedes → dengue; a climate source without precipitation cannot support the platform's central claim. It is also seven days of global data where six years of one country are needed.</p></div>
+  <div class="step s-src"><span class="tag">Adopted</span><p>Open-Meteo ERA5 archive API — free, keyless, daily, back to 1940. Verified working from this machine <em>before</em> committing to it.</p></div>
+</div>
+<p><strong>Validated by physics, not by trusting the API.</strong> Mean weekly precipitation peaks in July at <span class="num">30.7 mm</span> and troughs in Nov–Dec at 3.5–4.0 mm. Monsoon vs dry by province: Sindh 21.0 / 0.9 · Punjab 25.3 / 3.9 · Balochistan 10.4 / 3.2 (driest) · KP 29.1 / 13.5 · AJK 34.7 / 18.0 · GB 25.3 / 16.6. Balochistan being driest, Sindh swinging 23-fold, and AJK/GB retaining winter precipitation from western disturbances are all correct for Pakistan — a pipeline error would not reproduce that pattern.</p>
+
+<h3>II.2 &nbsp;Spatial keys: ADR-006 upheld, provisional codes minted</h3>
+<p>ADR-006 already decided correctly — COD-AB admin-2 P-codes canonical, GADM rejected as a key because its identifiers are unstable across versions. <strong>We changed nothing.</strong> This entry records that the decision was tested and held.</p>
+<p><strong>What we added.</strong> Four districts appear in the bulletins but postdate the boundary vintage: Hub (from Lasbela), Surab (from Khuzdar), and South Waziristan Upper and Lower. Together ~3,800 rows.</p>
+<p><strong>The form of the improvisation matters.</strong> Provisional codes use <strong>parent-plus-letter</strong> — <code>PK217A</code> is the child of Lasbela <code>PK217</code> — rather than the next free number. Minting <code>PK236</code> would look official and would <strong>silently collide</strong> the day OCHA assigns that code to a different district. The suffix form cannot collide with numeric COD-AB codes and encodes lineage in the key itself.</p>
+<p><strong>A related judgement.</strong> <code>SWA</code> was <em>not</em> made a new district. <code>NWA</code> (2023–24) is an abbreviation of North Waziristan, spelled out from 2024; <code>SWA</code> follows the same abbreviation-then-expansion pattern into <code>SWU</code>, and the two never co-occur across 119 files. So <code>SWA</code> denotes South Waziristan <em>Agency</em>, the pre-split whole, mapping to existing <code>PK530</code>. Flagged <code>needs_review</code> because the inference is by symmetry, not authority.</p>
+
+<h3>II.3 &nbsp;Query engine: Oxigraph over rdflib</h3>
+<p>Not a design change — a measurement. rdflib exceeded <span class="num">900 s</span> loading the 6.14M-triple graph and never completed; a single three-week lag query took <span class="num">576 s</span>. Oxigraph loads the same graph in <span class="num">5.9 s</span> and answers in 0.05–0.9 s.</p>
+<p>The lag query is not exotic — it is <em>the</em> query the platform exists to answer, and the one rdflib handles worst, because walking the epi-week spine plus a two-domain join degenerates into nested loops with no index.</p>
+
+<h3>II.4 &nbsp;Storage: RDF now, Neo4j as an exporter</h3>
+<p>ADR-001 and ADR-010 specify Neo4j. The MVP is RDF because the ontology is RDF-native — SOSA, SKOS and DOID all are — and because no Docker exists on the development machine. A Neo4j exporter is written to ADR-010's contract but <strong>has never been run against a live server</strong>. This is an open decision, not a settled one.</p>
+
+<h3>II.5 &nbsp;Interface: Carbon, Tailwind, Cytoscape</h3>
+<p>Subsystem 06 chose Ant Design 5, partly for first-class RTL support with Urdu in mind. Carbon was adopted on the project lead's instruction. <strong>The cost is real and not hidden</strong>: Carbon's RTL support is weaker, so Urdu now requires manual logical-property discipline.</p>
+<p><strong>Cytoscape.js</strong> replaced a hand-rolled d3-force renderer — but the renderer was only half the problem. The API originally projected <strong>four</strong> edge types, dominated by <code>REPORTS</code>: the default view was 41 nodes and 40 edges, all <code>REPORTS</code>. That is a bipartite co-occurrence mesh; no layout could make it informative. The fix was to project the semantic structure the store already held — SKOS mappings, <code>subClassOf</code>, <code>precedes</code>, the SOSA pattern, provenance — and <em>then</em> render it with typed shapes and epistemic line styles.</p>
+
+<h2>Part III · What we kept unchanged</h2>
+<p>Recording this matters as much as recording departures: most of the architecture survived intact.</p>
+<ul>
+  <li><strong>ADR-005</strong> canonical grain and provenance — the district × epi-week panel is exactly as specified.</li>
+  <li><strong>ADR-006</strong> COD-AB canonical, GADM rejected as a key — tested and upheld.</li>
+  <li><strong>ADR-008</strong> WHO/ISO Monday-start epi-weeks, <code>YYYY-Www</code>.</li>
+  <li><strong>ADR-015</strong> boundary versioning — every Location carries <code>boundaryVintage</code>; the four provisional districts are precisely the case this ADR anticipated.</li>
+  <li><strong>Subsystem 04's Assertion / Evidence / Document layer</strong> — reified, epistemic-status-bearing, evidence-linked, unchanged.</li>
+  <li><strong>ADR-001's modular-monolith serving core</strong> — one FastAPI application, thin routers over services.</li>
+</ul>
+
+<h2>References</h2>
+<div class="refs">
+  <h3>Standards</h3>
+  <p>W3C. <em>Semantic Sensor Network Ontology.</em> W3C Recommendation, 19 October 2017. <a href="https://www.w3.org/TR/vocab-ssn/">w3.org/TR/vocab-ssn</a> — <code>sosa:Observation</code> §4.3.2.2, <code>sosa:ObservableProperty</code> §4.3.2.1.</p>
+  <p>W3C. <em>SKOS Simple Knowledge Organization System.</em> <a href="https://www.w3.org/TR/skos-reference/">w3.org/TR/skos-reference</a></p>
+
+  <h3>Ontologies &amp; verification</h3>
+  <p>Human Disease Ontology. <a href="https://www.disease-ontology.org/do/">disease-ontology.org</a> · CC0 · IRIs <code>http://purl.obolibrary.org/obo/DOID_*</code></p>
+  <p>Environment Ontology (ENVO), via OBO Foundry PURLs.</p>
+  <p>EBI Ontology Lookup Service (OLS4) — the verification instrument for every identifier here: <code>ebi.ac.uk/ols4/api/search?q=&lt;term&gt;&amp;ontology=&lt;ont&gt;</code> and <code>ebi.ac.uk/ols4/api/ontologies/&lt;ont&gt;/terms/&lt;double-URL-encoded-IRI&gt;</code></p>
+
+  <h3>Papers</h3>
+  <p>Bello SM, Shimoyama M, Mitraka E, Laulederkind SJF, Smith CL, Eppig JT, Schriml LM. "Disease Ontology: improving and unifying disease annotations across species." <em>Disease Models &amp; Mechanisms</em> 2018;11(3):dmm032839. DOI <a href="https://doi.org/10.1242/dmm.032839">10.1242/dmm.032839</a> · PMCID PMC5897730</p>
+  <p>Schriml LM, Munro JB, Schor M, Olley D, McCracken C, Felix V, et al. "The Human Disease Ontology 2022 update." <em>Nucleic Acids Research</em> 2022;50(D1):D1255–D1261. DOI <a href="https://doi.org/10.1093/nar/gkab1063">10.1093/nar/gkab1063</a> · PMCID PMC8728220 — source of the SKOS-mapping precedent.</p>
+
+  <h3>Considered and not adopted</h3>
+  <p>Syndromic Surveillance Ontology (SSO/ESSO), McGill. <code>surveillance.mcgill.ca/projects/sso/</code> · <code>SyndromeDefinitions.owl</code> (1,058,971 bytes, retrieved 2026-08-17) — rejected on governance grounds.</p>
+  <p>SNOMED CT "Heatwave" <code>1287960006</code> — rejected on licensing grounds.</p>
+  <p>GADM. <a href="https://gadm.org/metadata.html">gadm.org/metadata</a> — rejected as a key by ADR-006; retained for geometry and alternate names.</p>
+
+  <h3>Data sources</h3>
+  <p>Open-Meteo ERA5 archive API — free tier, non-commercial, <strong>attribution required</strong>. geoBoundaries — CC-BY. OCHA COD-AB Pakistan administrative boundaries, via HDX.</p>
+</div>
+
+<footer>
+  Compiled 2026-08-20 · every identifier verified against a live source · full working in
+  <code>CHIP_full/docs/DERIVATIONS.md</code>, <code>CHIP-ONTOLOGY-v2.md</code>,
+  <code>FINDING-rank-censoring.md</code>
+</footer>
+
+</div>
