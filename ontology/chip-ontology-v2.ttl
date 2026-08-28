@@ -1,0 +1,603 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa:  <http://www.w3.org/ns/sosa/> .
+@prefix ssn:   <http://www.w3.org/ns/ssn/> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix doid:  <http://purl.obolibrary.org/obo/DOID_> .
+@prefix envo:  <http://purl.obolibrary.org/obo/ENVO_> .
+@prefix symp:  <http://purl.obolibrary.org/obo/SYMP_> .
+@prefix pato:  <http://purl.obolibrary.org/obo/PATO_> .
+@prefix dc:    <http://purl.org/dc/terms/> .
+@prefix chip:  <https://chip.pcn.nu.edu.pk/ns/> .
+
+#################################################################
+# CHIP Ontology v2 — machine-readable Turtle
+#
+# Supersedes CHIP-ONTOLOGY-v1.md. See docs/CHIP-ONTOLOGY-v2.md for
+# the full design narrative, verification evidence, and changelog.
+#
+# Every doid:/envo: term below was verified against the live EBI
+# OLS4 API (https://www.ebi.ac.uk/ols4/api/...) on 2026-08-17.
+# No term ID in this file was invented; see the v2 doc's evidence
+# table for the exact query/response behind each one.
+#
+# `chip:` namespace IRI is NOT currently resolvable (pcn.nu.edu.pk
+# has no DNS record as of 2026-08-17). This file is the design
+# artifact; publishing it at a resolvable IRI is an open item
+# (see v2 doc §Open items / BLOCKED).
+#################################################################
+
+<https://chip.pcn.nu.edu.pk/ns/> a owl:Ontology ;
+    rdfs:label "CHIP Ontology"@en ;
+    owl:versionInfo "2.1" ;
+    dc:created "2026-08-17"^^xsd:date ;
+    dc:modified "2026-08-28"^^xsd:date ;
+    rdfs:comment "Climate-Health Intelligence Platform (Pakistan) ontology. SOSA/SSN observation backbone; SKOS-mediated DOID mapping for the SurveillanceCategory extension; COD-AB spatial key. v2.1 (2026-08-28): grounding pass implementing docs/GROUNDING-AUDIT.md recommendations #2-#5 -- WHO IDSR citations for confirmationStatus, literature citations on the causal-chain classes, WHO Stegomyia vector indices, and chip:RankCensoredObservation backported with a censoring-literature citation. See docs/GROUNDING-IMPLEMENTATION.md and docs/RELATED-WORK.md." ;
+    owl:imports <http://www.w3.org/ns/sosa/> ,
+                <http://www.w3.org/ns/ssn/> ,
+                <http://www.w3.org/2006/time#> ,
+                <http://www.w3.org/2004/02/skos/core#> .
+
+#################################################################
+## 1. Layer A — the observation backbone (CHIP-ONTOLOGY-v1 §2)
+#################################################################
+
+chip:DiseaseObs a owl:Class ;
+    rdfs:subClassOf sosa:Observation ;
+    rdfs:label "Disease observation"@en ;
+    rdfs:comment "A sosa:Observation whose observedProperty is a chip:SurveillanceCategory and whose result is a case count reported by a chip:SurveillanceSystem for one chip:EpiWeek at one chip:Location." .
+
+chip:ClimateObs a owl:Class ;
+    rdfs:subClassOf sosa:Observation ;
+    rdfs:label "Climate observation"@en ;
+    rdfs:comment "A sosa:Observation whose observedProperty is a chip:ClimateVariable, typically produced by a reanalysis/model pipeline (e.g. ERA5) acting as sosa:Sensor." .
+
+chip:VectorObs a owl:Class ;
+    rdfs:subClassOf sosa:Observation ;
+    rdfs:label "Vector surveillance observation"@en ;
+    rdfs:comment "A sosa:Observation of entomological/larval surveillance data (e.g. PITB-DSS container positivity), grounding the middle of the HeavyRainfall -> StandingWater -> AedesBreeding -> Dengue mechanistic chain (v1 §5, F-E). Raw counts (houses inspected/infested, containers checked/positive) are recorded as chip:vectorMeasure values; chip:HouseIndex, chip:ContainerIndex and chip:BreteauIndex (below) are the standard derived indices computed FROM those same raw counts -- see each index's skos:definition for the exact formula, and docs/GROUNDING-IMPLEMENTATION.md for the PITB-DSS source-column mapping. Per audit rec #4 (docs/GROUNDING-AUDIT.md §3.5), these indices are defined here as first-class chip:VectorIndex observable properties but are NOT computed into pipeline/** by this pass -- ontology/** does not own the panel." ;
+    dc:source "Climate Change: A Major Factor in the Spread of Aedes aegypti (Diptera: Culicidae) and Its Associated Dengue Virus. Insects 2025;16(5):513. doi:10.3390/insects16050513. PMC12112272. https://pmc.ncbi.nlm.nih.gov/articles/PMC12112272/ -- verified 2026-08-28, Simple Summary: 'dengue incidence exhibited a strong association with mosquito population levels, particularly following periods of heavy rainfall (>200 mm) with a 1-2-month lag'; Conclusions: 'the role of precipitation > 200 mm prior to 1-2 months of lag, 20-30°C, and above 60% RH, lead to the occurrence of larvae and dengue cases spiking'. Study sites: Lahore, Rawalpindi and Multan, Punjab, Pakistan, 2016-2019 -- Pakistan-specific, same vector, same surveillance problem as PITB-DSS." ,
+              "A spatial-temporal study for the spread of dengue depending on climate factors in Pakistan (2006-2017). BMC Public Health 2020;20:1631. doi:10.1186/s12889-020-08846-8. PMC7318413. https://pmc.ncbi.nlm.nih.gov/articles/PMC7318413/ -- verified 2026-08-28, Results: 'an increase in the number of dengue cases occurred after an increase in rainfall'; reports a 54.38% precipitation anomaly preceding the 2010-2011 dengue increase. Corroborating, qualitative -- this paper does NOT independently state the '1-2-month lag' figure (checked directly); that quantified claim traces to PMC12112272 above, not this one, correcting an attribution slip in docs/GROUNDING-AUDIT.md §4's summary table." ;
+    skos:note "Grounds the vector-abundance -> dengue-transmission edge of the flagship causal chain (docs/GROUNDING-AUDIT.md §4, edge 3), and is the strongest citation in the chain because both sources are Pakistan-specific (Punjab, the same province PITB-DSS covers). See docs/GROUNDING-IMPLEMENTATION.md §2 for the exact backend/app/modules/graph/service.py evidence-string replacement (not made here; service.py is out of ontology/** ownership) and for why this does not resolve the separate, more serious lag-window finding in docs/GROUNDING-AUDIT.md §5 (out of scope for this pass)."@en .
+
+### Stegomyia (Aedes infestation) indices -- WHO-standard, grounds chip:VectorObs ###
+# Formulas verified 2026-08-28 by direct fetch of the primary WHO source (see dc:source below);
+# quoted verbatim in each index's skos:definition. Not a CHIP invention -- see docs/GROUNDING-AUDIT.md
+# §3.5 and docs/GROUNDING-IMPLEMENTATION.md for the verification transcript and the Punjab
+# comparator study.
+
+chip:VectorIndex a owl:Class ;
+    rdfs:subClassOf sosa:ObservableProperty ;
+    rdfs:label "Vector infestation index"@en ;
+    rdfs:comment "STATUS: REUSED from the WHO Stegomyia (Aedes) index framework, not minted. Parent class for chip:HouseIndex, chip:ContainerIndex and chip:BreteauIndex -- the three indices WHO's own 2009 dengue guidelines call 'the traditional Stegomyia (Aedes) indices' (Chapter 5, §5.2.2.3). Each is a sosa:ObservableProperty computable from chip:VectorObs raw counts (houses inspected, houses infested, containers inspected, containers positive) already present in PITB-DSS data; see each subclass for its formula and required source columns." .
+
+chip:HouseIndex a chip:VectorIndex ;
+    rdfs:label "House Index (HI)"@en ;
+    skos:definition "HI = (number of houses infested with Aedes larvae and/or pupae / number of houses inspected) x 100. Percentage of houses infested."@en ;
+    dc:source "WHO. Dengue: Guidelines for Diagnosis, Treatment, Prevention and Control, new edition, 2009 (WHO/HTM/NTD/DEN/2009.1). Chapter 5 'Surveillance, emergency preparedness and response', §5.2.2.2 'Sampling larvae and pupae', p.117: 'House (premise) index (HI) -- i.e. percentage of houses infested with larvae and/or pupae. HI = Infested houses x 100 / houses inspected.'" ;
+    rdfs:comment "Required PITB-DSS source columns (not computed here -- pipeline/** owns the panel; recorded for the pipeline worker): 'Number of Houses' (denominator, houses inspected) and a houses-with-at-least-one-positive-container count (numerator, houses infested) -- the latter is NOT the same field as 'Positive' (containers positive) and must be derived per-house, not per-container, before this index can be computed. Comparator: Stegomyia indices and pattern recognition of Aedes aegypti in selected agro-geoclimatic zones of Punjab, Pakistan. PMC10787296. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10787296/ -- same vector, same province, same index framework; reports the identical formula (verified 2026-08-28 by direct fetch: 'HI = Number of houses infested / Total number of houses inspected x 100')." .
+
+chip:ContainerIndex a chip:VectorIndex ;
+    rdfs:label "Container Index (CI)"@en ;
+    skos:definition "CI = (number of water-holding containers positive for Aedes larvae or pupae / number of containers inspected) x 100. Percentage of water-holding containers infested."@en ;
+    dc:source "WHO. Dengue: Guidelines for Diagnosis, Treatment, Prevention and Control, new edition, 2009 (WHO/HTM/NTD/DEN/2009.1). Chapter 5, §5.2.2.2, p.117: 'Container index (CI) -- i.e. percentage of water-holding containers infested with larvae or pupae. CI = Containers positive x 100 / containers inspected.'" ;
+    rdfs:comment "Required PITB-DSS source columns: 'Total Containers' or 'Checked' (denominator, containers inspected) and 'Positive' (numerator, containers positive) -- these map directly onto WHO's formula with no derivation needed, unlike HI/BI which need a houses-infested count. Comparator: PMC10787296 (Punjab Stegomyia study), verified formula: 'CI = Number of positive containers / Total number of containers inspected x 100'." .
+
+chip:BreteauIndex a chip:VectorIndex ;
+    rdfs:label "Breteau Index (BI)"@en ;
+    skos:definition "BI = (number of positive containers / number of houses inspected) x 100. Number of positive containers per 100 houses -- WHO calls this 'the most informative' single Stegomyia index because it relates positive containers to houses rather than to the container census alone."@en ;
+    dc:source "WHO. Dengue: Guidelines for Diagnosis, Treatment, Prevention and Control, new edition, 2009 (WHO/HTM/NTD/DEN/2009.1). Chapter 5, §5.2.2.2, p.117: 'Breteau index (BI) -- i.e. number of positive containers per 100 houses inspected. BI = Number of positive containers x 100 / houses inspected.' Same section, p.117: 'The Breteau index establishes a relationship between positive containers and houses, and is considered to be the most informative[.]'" ;
+    rdfs:comment "Required PITB-DSS source columns: 'Positive' (numerator, containers positive) and 'Number of Houses' (denominator, houses inspected) -- both already present, no per-house derivation needed (unlike HI). Comparator: PMC10787296 (Punjab Stegomyia study) reports WHO high-risk thresholds it in turn cites to 'World Health Organization. Dengue: Guidelines for Diagnosis, Treatment, Prevention and control (2009)': areas at high risk of mosquito-borne transmission if HI and BI exceed 5% and CI exceeds 3%." .
+
+chip:Location a owl:Class ;
+    rdfs:subClassOf sosa:FeatureOfInterest ;
+    rdfs:label "Location"@en ;
+    rdfs:comment "A COD-AB admin-2 (district) feature. Keyed by OCHA COD-AB P-code (e.g. PK101), per ADR-006. GADM/geoBoundaries identifiers are skos:closeMatch aliases only, never the primary key." .
+
+chip:EpiWeek a owl:Class ;
+    rdfs:subClassOf time:Interval ;
+    rdfs:label "Epidemiological week"@en ;
+    rdfs:comment "WHO/ISO Monday-start epi-week, retained as a first-class node (not purely derived from OWL-Time) so the chip:precedes spine makes lag queries cheap in graph traversal (ADR-008)." .
+
+chip:precedes a owl:ObjectProperty ;
+    rdfs:subPropertyOf time:intervalMeets ;
+    rdfs:domain chip:EpiWeek ;
+    rdfs:range chip:EpiWeek ;
+    rdfs:label "precedes"@en ;
+    rdfs:comment "Links epi-week W to epi-week W+1. Sub-property of time:intervalMeets (OWL-Time), giving the epi-week spine an explicit alignment to the standard temporal-interval algebra." .
+
+#################################################################
+## 2. Layer B — chip:SurveillanceCategory, the load-bearing extension
+##    (CHIP-ONTOLOGY-v1 §3)
+#################################################################
+
+chip:SurveillanceCategory a owl:Class ;
+    rdfs:subClassOf sosa:ObservableProperty ;
+    rdfs:label "Surveillance category"@en ;
+    rdfs:comment "The thing an IDSR/DHIS2/PITB bulletin actually reports: an etiological disease, a clinical syndrome, or an exposure event — NOT necessarily a confirmed DOID disease. Justification: direct OLS4 queries return zero DOID results for ILI, SARI, AWD, AFP, Dog Bite (v1 §0(1); ONTOLOGY-RESEARCH-health.md §1)." .
+
+chip:DiseaseCategory a owl:Class ;
+    rdfs:subClassOf chip:SurveillanceCategory ;
+    rdfs:label "Disease category"@en ;
+    rdfs:comment "Etiologically named condition, reported as SUSPECTED unless stated otherwise. Composite/binned reporting columns (e.g. 'VH (B,C&D)') are also typed here: they aggregate multiple etiological diseases, they are not a distinct clinical construct." .
+
+chip:SyndromicCategory a owl:Class ;
+    rdfs:subClassOf chip:SurveillanceCategory ;
+    rdfs:label "Syndromic category"@en ;
+    rdfs:comment "Defined by clinical presentation/case definition, no confirmed etiology (ILI, SARI, AWD, AD (Non-Cholera), AFP, ALRI<5)." .
+
+chip:ExposureCategory a owl:Class ;
+    rdfs:subClassOf chip:SurveillanceCategory ;
+    rdfs:label "Exposure category"@en ;
+    rdfs:comment "An exposure event, not an illness (Dog Bite, Snake Bite). No DOID mapping is semantically appropriate for these; any skos:relatedMatch to a disease DOID names the risked outcome, not the observed event." .
+
+chip:caseDefinition a owl:DatatypeProperty ;
+    rdfs:domain chip:SurveillanceCategory ;
+    rdfs:range xsd:string ;
+    rdfs:label "case definition"@en ;
+    rdfs:comment "Verbatim case definition from the reporting system's own protocol." .
+
+chip:ConfirmationStatus a owl:Class ;
+    rdfs:label "Confirmation status"@en ;
+    rdfs:comment "Controlled set {suspected, probable, confirmed}. IDSR bulletins are 'suspected' throughout per the bulletins' own disclaimer, EXCEPT the small set of lab-flagged columns identified in chip:confirmationStatus's own comment (Covid-19 Positive, Hepatitis B/C +ve, Influenza A/B Positive), which map to chip:confirmed." ;
+    rdfs:isDefinedBy <https://iris.who.int/handle/10665/44188> ;
+    dc:source "WHO Regional Office for Africa & US CDC. Technical Guidelines for Integrated Disease Surveillance and Response in the African Region, 2nd edition. Brazzaville/Atlanta, October 2010. Section 9 (\"Summary guidelines for specific priority diseases and conditions\"), p.230-231, and Annex 1A, p.42." ,
+              "WHO. Integrated disease surveillance and response technical guidelines: Booklet Two, sections 1, 2 and 3, 3rd edition. Geneva: World Health Organization; 2019. WHO-AF-WHE-CPI-01-2019. https://www.who.int/publications/i/item/WHO-AF-WHE-CPI-01-2019" ;
+    skos:note "STATUS: REUSED, not minted (corrects docs/GROUNDING-AUDIT.md §3.2, scorecard item #8). {suspected, probable, confirmed} is IDSR's own generic case-classification vocabulary, not a CHIP invention. Verified by direct PDF fetch of the 2010 2nd-edition AFRO guidelines (Section 9 introduction, p.230-231): 'Standard case definition — Suspected case: A definition is provided for suspecting a case or outbreak of this disease or event. Probable case: A definition is provided for a suspected case with epidemiological link to a confirm[ed] case or an outbreak. Confirmed case: A definition is provided for classifying a case as confirmed through laboratory diagnostic testing.' The per-disease Annex 1A table (p.42-44) instantiates this for every IDSR priority disease, e.g. for Dengue Fever (p.44): 'Suspected case: Any person with acute febrile illness of 2-7 days duration with 2 or more of the following: headache, retro-orbital pain, myalgia, arthralgia, rash, haemorrhagic manifestations, leucopenia. ... Confirmed case: A suspected case with laboratory confirmation (positive IgM antibody, rise in IgG antibody titres, positive PCR or viral isolation).' Adaptation stated per audit §0's standard: WHAT we took — the three-state suspected/probable/confirmed progression and its lab-confirmation semantics. WHAT we changed — nothing; we reuse the vocabulary as-is. WHY — IDSR originated as a WHO AFRO regional strategy (2nd ed. above), and Pakistan runs a cross-sectoral IDSR-derived mechanism (WOAH/IHR Pakistan report, https://rr-asia.woah.org/app/uploads/2020/05/ihr-pakistan-report.pdf); regional origin of a WHO standard is not a grounding defect, per audit §0. Pakistan's own IDSR case-definition annex was not independently obtained in this pass and would be corroboration, not a precondition."@en .
+
+chip:suspected a chip:ConfirmationStatus ;
+    rdfs:label "suspected"@en ;
+    rdfs:comment "IDSR default reporting state for a priority disease/condition/event before laboratory or epidemiological confirmation (WHO/AFRO IDSR Technical Guidelines 2nd ed. 2010, Section 9, p.230: 'Suspected case: A definition is provided for suspecting a case or outbreak of this disease or event.')." .
+chip:probable  a chip:ConfirmationStatus ;
+    rdfs:label "probable"@en ;
+    rdfs:comment "IDSR intermediate state: meets the clinical case definition and has an epidemiological link to a confirmed case/outbreak, but is not itself lab-confirmed (WHO/AFRO IDSR Technical Guidelines 2nd ed. 2010, Section 9, p.230, and the smallpox exemplar at p.354: 'Probable case: A case that meets the clinical case definition, is not laboratory confirmed, but has an epidemiological link to a confirmed or probable case.'). Not currently assigned to any chip:SurveillanceCategory instance in this file -- our bulletins report only the suspected/confirmed poles -- retained because it is part of the cited standard's own three-state vocabulary." .
+chip:confirmed a chip:ConfirmationStatus ;
+    rdfs:label "confirmed"@en ;
+    rdfs:comment "IDSR state: classified as confirmed through laboratory diagnostic testing, or (per the standard's own alternative clause, used for outbreak-linked cases such as measles/smallpox) epidemiological link to a confirmed case (WHO/AFRO IDSR Technical Guidelines 2nd ed. 2010, Section 9, p.230). Assigned in ontology/surveillance_category_map.csv to the small set of PITB-DSS/NIH columns whose own label asserts lab positivity (Covid-19 Positive, Hepatitis B +ve, Hepatitis C +ve, Influenza A/B Positive) -- see that CSV's notes column for the per-row citation." .
+
+chip:confirmationStatus a owl:ObjectProperty ;
+    rdfs:domain chip:SurveillanceCategory ;
+    rdfs:range chip:ConfirmationStatus ;
+    rdfs:label "confirmation status"@en ;
+    rdfs:comment "Default suspected for all chip:DiseaseCategory/chip:SyndromicCategory instances (IDSR bulletins report suspected cases throughout), EXCEPT where the source column's own label names a laboratory result rather than a clinical presentation: 'Covid-19 Positive', 'Hepatitis B +ve', 'Hepatitis C +ve', 'Influenza A/B Positive'. Per WHO IDSR's own definition (chip:ConfirmationStatus skos:note), 'Positive'/'+ve' in a reporting column is exactly the lab-confirmation criterion that promotes suspected to confirmed -- this is not a bespoke CHIP rule, it is what the cited standard says a lab-positive result means. chip:probable is not currently assigned to any instance: no PITB-DSS/NIH/DHIS2 column in the observed vocabulary reports an epidemiologically-linked-but-unconfirmed state as distinct from suspected." .
+
+chip:SurveillanceSystem a owl:Class ;
+    rdfs:label "Surveillance system"@en ;
+    rdfs:comment "sosa:Sensor / ssn:System — the reporting body/pipeline (NIH IDSR, DHIS2, PITB-DSS). Licensed by the SOSA spec's own definition of Sensor as 'device, agent (including humans), or software'." ;
+    rdfs:subClassOf sosa:Sensor .
+
+chip:reportedBy a owl:ObjectProperty ;
+    rdfs:domain chip:SurveillanceCategory ;
+    rdfs:range chip:SurveillanceSystem ;
+    rdfs:label "reported by"@en .
+
+chip:reportedAs a owl:DatatypeProperty ;
+    rdfs:domain chip:SurveillanceCategory ;
+    rdfs:range xsd:string ;
+    rdfs:label "reported as"@en ;
+    rdfs:comment "An observed surface form (column header / label variant) for this category. Resolution happens before the graph (subsystem 04 §2.4); this property records the audit trail, not a resolution mechanism." .
+
+chip:NIH_IDSR   a chip:SurveillanceSystem ; rdfs:label "NIH IDSR"@en .
+chip:DHIS2      a chip:SurveillanceSystem ; rdfs:label "DHIS2 (Punjab)"@en .
+chip:PITB_DSS   a chip:SurveillanceSystem ; rdfs:label "PITB Dengue Surveillance System"@en .
+chip:WHO_DEWS   a chip:SurveillanceSystem ; rdfs:label "WHO Disease Early Warning System"@en .
+
+chip:IDSRReportingProtocol a sosa:Procedure ;
+    rdfs:label "IDSR weekly reporting protocol"@en .
+
+chip:ERA5Reanalysis a sosa:Procedure ;
+    rdfs:label "ERA5 reanalysis pipeline"@en .
+
+#################################################################
+## 3. Layer C — geography, time, environment (CHIP-ONTOLOGY-v1 §4)
+#################################################################
+
+chip:boundaryVintage a owl:DatatypeProperty ;
+    rdfs:domain chip:Location ;
+    rdfs:range xsd:string ;
+    rdfs:label "boundary vintage"@en ;
+    rdfs:comment "Mandatory on every Location node (ADR-015): the COD-AB dataset version this feature/P-code was drawn from, e.g. 'COD-AB v01 (2024-review)'. Required because the GeoJSON on hand had 126 districts vs. ~160/COD-AB current (v1 §4, F-H)." .
+
+chip:ClimateVariable a owl:Class ;
+    rdfs:subClassOf sosa:ObservableProperty ;
+    rdfs:label "Climate variable"@en .
+
+chip:HazardEvent a owl:Class ;
+    rdfs:subClassOf sosa:Observation ;
+    rdfs:label "Hazard event"@en ;
+    rdfs:comment "An observed occurrence of an environmental hazard (flood, drought, heat wave) at a chip:Location during a chip:EpiWeek. sosa:hasFeatureOfInterest -> chip:Location; sosa:phenomenonTime -> chip:EpiWeek." .
+
+### Climate variables, grounded in ENVO/PATO where terms exist ###
+# All IDs below verified live via https://www.ebi.ac.uk/ols4/api/ontologies/envo/terms/<encoded-iri>
+# on 2026-08-17. See docs/CHIP-ONTOLOGY-v2.md for the query transcripts.
+
+chip:Precipitation a chip:ClimateVariable ;
+    rdfs:label "Precipitation"@en ;
+    skos:exactMatch envo:01001363 ; # "volume of hydrological precipitation" - verified
+    rdfs:comment "ENVO:01001363 'volume of hydrological precipitation' - a quantity term, the closest ENVO analogue to a SOSA ObservableProperty for rainfall amount." ;
+    dc:source "\"Distribution and larval breeding habitats of Aedes mosquito species\" (northwest Ethiopia). PMC5968207. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5968207/ -- title per docs/GROUNDING-AUDIT.md Sources; content directly verified by fetch 2026-08-28: '[m]ost arboviral disease outbreaks occur during the rainy season and are associated with environmental factors such as rainfall, humidity, and temperature' (Introduction). Full author/journal citation not independently re-verified in this pass -- take the title+PMCID as the citable identifier." ,
+              "\"Breeding Sites of Aedes aegypti: Potential Dengue Vectors in Dire Dawa\" (Ethiopia). PMC4576013. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4576013/ -- title per docs/GROUNDING-AUDIT.md Sources; content directly verified by fetch 2026-08-28: 'Stored water in the container for long period, extended rainfall during the last rainy season, and ambient relative humidity and temperature may favor the breeding of Ae. aegypti' (Introduction). Full author/journal citation not independently re-verified in this pass -- take the title+PMCID as the citable identifier." ;
+    skos:note "Grounds the rainfall -> standing-water/container-filling edge of the flagship causal chain (docs/GROUNDING-AUDIT.md §4, edge 1). Both sources are qualitative/general vector ecology, not Pakistan-specific and not a measured correlation in either paper (checked directly; neither paper states a quantified rainfall-vs-larval-count correlation coefficient) -- cited as the mechanism, not as a statistical result. See docs/GROUNDING-IMPLEMENTATION.md §2 for the full per-edge citation table and the exact replacement evidence text for backend/app/modules/graph/service.py (not edited here; out of ontology/** ownership)."@en .
+
+chip:AirTemperature a chip:ClimateVariable ;
+    rdfs:label "Air temperature"@en ;
+    skos:exactMatch envo:09200001 ; # "temperature of air" - verified
+    rdfs:comment "ENVO:09200001 'temperature of air'." ;
+    dc:source "Climate Change: A Major Factor in the Spread of Aedes aegypti and Its Associated Dengue Virus. Insects 2025;16(5):513. PMC12112272. https://pmc.ncbi.nlm.nih.gov/articles/PMC12112272/ -- verified 2026-08-28, Discussion: 'the time of virus detection in the salivary gland decreases from 9 to 5 days while feeding at 26 and 30°C', i.e. warmer temperature shortens the extrinsic incubation period (temperature-dependent vector competence)." ;
+    skos:note "Grounds the temperature-threshold step of the causal chain (docs/GROUNDING-AUDIT.md §4, 'temperature threshold' row). The generic 'WHO: >26C significantly influences transmission' claim in the audit could not be traced to a fetchable WHO primary source in this pass and is NOT asserted here -- the EIP (extrinsic incubation period) mechanism above is used instead because it was directly verified by fetch. Marked UNVERIFIED if reused elsewhere: a standalone 'WHO temperature threshold' citation."@en .
+
+chip:RelativeHumidity a chip:ClimateVariable ;
+    rdfs:label "Relative humidity"@en ;
+    skos:closeMatch pato:0015009 ; # PATO "humidity" - verified, cross-ontology
+    rdfs:comment "GAP: no ENVO quantity term for relative humidity as an ObservableProperty was found (ENVO 'humid air' ENVO:01000828 is an environment/material class, not a quantity; ENVO 'humidity of soil' ENVO:09200015 is soil-specific). PATO:0015009 'humidity' is a generic cross-ontology quality term, used here as the nearest closeMatch. This is a chip:-native term with only a partial external anchor — flagged explicitly rather than silently minted as exactMatch." .
+
+### Hazard events, grounded in ENVO where terms exist ###
+
+chip:FloodEvent a owl:Class ;
+    rdfs:subClassOf chip:HazardEvent ;
+    rdfs:label "Flood event"@en ;
+    skos:exactMatch envo:01000710 ; # "flood" - verified
+    rdfs:comment "ENVO:01000710 'flood' - 'An unusual accumulation of water above the ground caused by high tide, heavy rain, melting snow or rapid runoff from paved areas.'" .
+
+chip:DroughtEvent a owl:Class ;
+    rdfs:subClassOf chip:HazardEvent ;
+    rdfs:label "Drought event"@en ;
+    skos:exactMatch envo:1000745 ; # "drought" - verified; NOTE: 7-digit ID, no leading zero
+    rdfs:comment "ENVO:1000745 'drought'. NOTE: this ID has 7 digits, not the more common 8-digit ENVO pattern - ENVO:01000745 (8 digits, zero-padded) is a DIFFERENT, unrelated term ('area of perennial snow'). Verified independently by direct term IRI lookup; do not zero-pad this ID." .
+
+chip:HeatWaveEvent a owl:Class ;
+    rdfs:subClassOf chip:HazardEvent ;
+    rdfs:label "Heat wave event"@en ;
+    rdfs:comment "UNVERIFIED / NO ENVO TERM EXISTS. OLS4 searches for 'heat wave', 'heatwave', 'extreme heat event' and 'hot spell' against the envo ontology all returned zero results (2026-08-17). ENVO:01000318 'extreme high temperature environment' was considered and rejected: its definition fixes an 80C threshold ('temperatures above 80 degrees Celsius'), i.e. it models industrial/geothermal extreme-heat habitats, not ambient meteorological heat waves. Fallback: minted chip: term, no exactMatch/closeMatch to ENVO. SNOMED CT has 'Heatwave' (1287960006) via cross-ontology search, but SNOMED CT licensing is flagged as a non-US reuse risk by DO's own methods paper (Bello 2018, PMC5897730) and is not used here." .
+
+chip:StandingWaterEvent a owl:Class ;
+    rdfs:subClassOf chip:HazardEvent ;
+    rdfs:label "Standing water event"@en ;
+    skos:closeMatch envo:03501370 ; # "stagnant water" - verified
+    skos:narrowMatch envo:01000871 ; # "puddle of water" - verified, narrower concept
+    rdfs:comment "ENVO:03501370 'stagnant water' - 'A liquid water which has no current or flow and is susceptible to contamination by pathogens or pathogenic vectors' - chosen as the primary match because its definition explicitly names vector susceptibility, directly relevant to the StandingWater->AedesBreeding chain (v1 §5). ENVO:01000871 'puddle of water' is a narrower, more literal alternative." ;
+    dc:source "\"Distribution and larval breeding habitats of Aedes mosquito species\" (northwest Ethiopia). PMC5968207. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5968207/ -- verified 2026-08-28, Results: 'The type of water-holding container in the study with the highest rate of positivity for Aedes mosquito larvae was discarded tires (57.5%), followed by mud pots (30.0%), mud dishes (21.7%), ditches (21.1%), and plastic containers (14.8%).' Discussion, same paper: 'In this study, discarded tires had an especially high positivity rate for larvae of Aedes mosquitoes.'" ;
+    skos:note "Grounds the standing-water/container-habitat -> Aedes-production edge of the flagship causal chain (docs/GROUNDING-AUDIT.md §4, edge 2; the basis of the container-index framework, see chip:ContainerIndex). Ethiopia, not Pakistan -- general vector ecology, adequate per audit §0's standard (international sources do not require local specificity)."@en .
+
+#################################################################
+## 3b. Layer D — data-quality / censoring constructs
+##
+## Backported into this canonical file from pipeline/kg/out_v2/chip-tbox.ttl
+## (2026-08-28), where chip:RankCensoredObservation, chip:upperBound and
+## chip:censoringRank were already in independent use by the KG build
+## (pipeline/kg/build_kg.py) but had never been added to this ontology
+## source-of-truth file. Definitions below are the SAME design already
+## running in the pipeline (not a redesign); this pass adds the
+## literature-positioning citation per docs/GROUNDING-AUDIT.md §3.4 /
+## rec #5. NOTE for the pipeline worker: ontology/chip-ontology-v2.ttl and
+## pipeline/kg/build_kg.py's hardcoded TBox are two independent sources of
+## these terms and can drift; this file should become the one that
+## build_kg.py generates from, not a copy of it.
+#################################################################
+
+chip:RankCensoredObservation a owl:Class ;
+    rdfs:subClassOf sosa:Observation ;
+    rdfs:label "Rank-censored observation"@en ;
+    rdfs:comment "A sosa:Observation whose source table truncated its column list to a top-N ranking rather than publishing every surveillance category (verified: 409/517 NIH district tables carry exactly 10 disease columns; the table caption reads '...most frequently reported... cases', not a full census -- docs/FINDING-rank-censoring.md). The true case count for a category absent from such a table is interval-censored in [0, chip:upperBound]; it is NEITHER a reported zero NOR a chip:ReportingGap, because the district DID report and the table WAS published -- a category simply did not clear that week's inclusion threshold. Never carries sosa:hasResult; carries chip:upperBound and chip:censoringRank instead." ;
+    skos:note "STATUS: the CLASS is MINTED (no prior-art term found for this exact mechanism after a recorded search -- see below), but the STATISTICAL FRAMING it instantiates -- interval censoring with a bound derived from the data itself -- is well-established and now cited, per docs/GROUNDING-AUDIT.md §3.4 / rec #5. Positioned against the under-ascertainment/under-reporting literature in docs/GROUNDING-IMPLEMENTATION.md §5: our mechanism is neither. Gibbons et al. 2014 (BMC Public Health 14:147, doi:10.1186/1471-2458-14-147) define the two established mechanisms precisely -- 'Under-ascertained infections occur in individuals that do not seek healthcare and hence cannot be captured by surveillance systems' vs 'Underreported infections are infections in individuals that do seek healthcare, but whose health event is not captured by the surveillance system.' A rank-censored NIH cell is neither: the individual sought care, the facility recorded it, the district reported it -- the PUBLICATION truncated the table to its top-N. Pagano, Tu, De Gruttola & MaWhinney 1994 (Biometrics 50(4):1203-1214) is the classical treatment of surveillance data 'that can be truncated and even censored in arbitrary intervals', the correct statistical family for this problem, but (like the under-reporting literature generally, e.g. the 2025 arXiv framework at arxiv.org/abs/2509.10668, which models reported counts as 'a binomially thinned version of an underlying count process') assumes the true bound is unknown and must be estimated/modeled. Our upper bound is instead OBSERVED, not modeled: chip:upperBound is the minimum value actually printed elsewhere in that same district's own table row for that same week -- a genuine data-derived interval-censoring bound, which is a stronger position than most under-reporting work. See docs/FINDING-rank-censoring.md for the empirical verification (409/517 tables, dengue in only 62/517)."@en .
+
+chip:upperBound a owl:DatatypeProperty ;
+    rdfs:domain chip:RankCensoredObservation ;
+    rdfs:range xsd:double ;
+    rdfs:label "upper bound"@en ;
+    rdfs:comment "Upper bound on the true, unknown case count for this censored (Location, EpiWeek, SurveillanceCategory) cell: the MINIMUM reported/zero value among the categories that DID appear in this same district's row of the source table for this epi-week. True value in [0, upperBound]. This is a per-district-row bound (each district's own lowest published figure that week), not a table-wide bound -- documented modeling choice, see docs/FINDING-rank-censoring.md." .
+
+chip:censoringRank a owl:DatatypeProperty ;
+    rdfs:domain chip:RankCensoredObservation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "censoring rank"@en ;
+    rdfs:comment "N: the number of surveillance categories the source table actually published for this epi-week/table (e.g. 10 for a top-10 table). The complement, against the reporting system's full known vocabulary, is what was censored." .
+
+#################################################################
+## 4. DOID mapping instances (CHIP-ONTOLOGY-v1 §3.2, VERIFIED)
+##
+## Every doid:<n> IRI below was checked with a direct OLS4 term
+## lookup against http://purl.obolibrary.org/obo/DOID_<n> on
+## 2026-08-17, confirming label match and is_obsolete=false.
+## Zero corrections were required to v1's original 18-row table -
+## see docs/CHIP-ONTOLOGY-v2.md changelog for the full verification
+## transcript. Additional rows below (meningitis, pneumonia,
+## anthrax, TB, tetanus, hepatitis A/B/C/D/E, mumps, Nipah, Zika,
+## COVID-19, Naegleria/PAM) extend v1's 22-item table to cover the
+## full F-D observed-vocabulary census.
+#################################################################
+
+chip:Malaria a chip:DiseaseCategory ;
+    rdfs:label "Malaria"@en ;
+    skos:exactMatch doid:12365 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR, chip:PITB_DSS ;
+    chip:reportedAs "Malaria", "Susp Malaria", "OPD-Susp Malaria", "2 Susp Malaria" .
+
+chip:Dengue a chip:DiseaseCategory ;
+    rdfs:label "Dengue"@en ;
+    skos:exactMatch doid:12205 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR, chip:PITB_DSS ;
+    chip:reportedAs "Dengue", "Dengue Fever", "Dengue fever", "Susp dengue fever", "3 Susp dengue fever", "Suspected Dengue Fever" .
+
+chip:Typhoid a chip:DiseaseCategory ;
+    rdfs:label "Typhoid"@en ;
+    skos:exactMatch doid:13258 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "Typhoid", "Typhoid Fever", "Enteric / Typhoid Fever", "Susp Enteric / Typhoid Fever", "28 Susp Enteric / Typhoid Fever" .
+
+chip:Measles a chip:DiseaseCategory ;
+    rdfs:label "Measles"@en ;
+    skos:exactMatch doid:8622 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR, chip:DHIS2 ;
+    chip:reportedAs "Measles", "Suspected Measles", "suspected Measles", "Susp Measles", "12 Susp Measles", "Measles Confirm Cases" .
+
+chip:Diphtheria a chip:DiseaseCategory ;
+    rdfs:label "Diphtheria"@en ;
+    skos:exactMatch doid:11405 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "Diphtheria", "Susp diphtheria", "15 Susp diphtheria" .
+
+chip:Pertussis a chip:DiseaseCategory ;
+    rdfs:label "Pertussis"@en ;
+    skos:exactMatch doid:1116 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "Pertussis", "Susp pertussis", "Suspected Pertusis", "Susp Pertusis", "18 Susp pertussis" .
+
+chip:Mumps a chip:DiseaseCategory ;
+    rdfs:label "Mumps"@en ;
+    skos:exactMatch doid:10264 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "Mumps", "mumps", "Susp Mumps", "14 Susp Mumps" .
+
+chip:CCHF a chip:DiseaseCategory ;
+    rdfs:label "Crimean-Congo Hemorrhagic Fever"@en ;
+    skos:exactMatch doid:12287 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "CCHF", "Viral Hemorrhagic Fever (CCHF)", "Susp Viral Hemorrhagic Fever (CCHF)", "10 Susp Viral Hemorrhagic Fever (CCHF)" .
+
+chip:Chikungunya a chip:DiseaseCategory ;
+    rdfs:label "Chikungunya"@en ;
+    skos:exactMatch doid:0050012 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "Chikungunya", "OPD-Chikungunya", "OPD Chikungunya" .
+
+chip:CutaneousLeishmaniasis a chip:DiseaseCategory ;
+    rdfs:label "Cutaneous Leishmaniasis"@en ;
+    skos:exactMatch doid:9111 ;
+    skos:broadMatch doid:9065 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "Leishmaniasis", "Cutaneous Leishmaniasis", "Susp Cutaneous Leishmaniasis", "25 Susp Cutaneous Leishmaniasis", "OPD-Cutaneous Leishmaniasis" .
+
+chip:Brucellosis a chip:DiseaseCategory ;
+    rdfs:label "Brucellosis"@en ;
+    skos:exactMatch doid:11077 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "Brucellosis", "Susp Brucellosis" .
+
+chip:Rabies a chip:DiseaseCategory ;
+    rdfs:label "Rabies"@en ;
+    skos:exactMatch doid:11260 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "Rabies" .
+
+chip:Mpox a chip:DiseaseCategory ;
+    rdfs:label "Mpox"@en ;
+    skos:exactMatch doid:3292 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "Mpox", "Monkeypox" .
+
+chip:Meningitis a chip:DiseaseCategory ;
+    rdfs:label "Meningitis"@en ;
+    skos:exactMatch doid:9471 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR, chip:PITB_DSS ;
+    chip:reportedAs "Meningitis", "Suspected Meningitis", "Suspected Meningits", "Susp Meningitis", "6 Susp Meningitis", "N. Meningitis" .
+
+chip:NaegleriaMeningitis a chip:DiseaseCategory ;
+    rdfs:label "Naegleria meningitis (primary amebic meningoencephalitis)"@en ;
+    skos:exactMatch doid:0050242 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:PITB_DSS ;
+    chip:reportedAs "Naegleria Meningitis" .
+
+chip:Pneumonia a chip:DiseaseCategory ;
+    rdfs:label "Pneumonia"@en ;
+    skos:exactMatch doid:552 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR, chip:PITB_DSS ;
+    chip:reportedAs "Pneumonia", "Susp Pneumonia", "23 Susp Pneumonia", "OPD-Pneumonia", "Pneumonia <5 years", "Pneumonia >5 years" .
+
+chip:NeonatalTetanus a chip:DiseaseCategory ;
+    rdfs:label "Neonatal tetanus"@en ;
+    skos:exactMatch doid:13521 ;
+    skos:broadMatch doid:11338 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "Neonatal Tetanus", "Neonatal tetanus", "Susp Neonatal Tetanus", "17 Susp Neonatal Tetanus", "Suspected Neonatal Tetanus", "Suspected Nenonatal Tetanus" .
+
+chip:Anthrax a chip:DiseaseCategory ;
+    rdfs:label "Anthrax"@en ;
+    skos:exactMatch doid:7427 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "Anthrax", "Suspected Anthrax" .
+
+chip:Tuberculosis a chip:DiseaseCategory ;
+    rdfs:label "Tuberculosis"@en ;
+    skos:exactMatch doid:399 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR, chip:PITB_DSS ;
+    chip:reportedAs "TB", "Tuberculosis", "Presumptive TB", "Cough >2 Wks (Presumptive TB)", "TB suspects", "Pulmonary Tuberculosis", "Extra Pulmonary Tuberculosis" .
+
+chip:Nipah a chip:DiseaseCategory ;
+    rdfs:label "Nipah"@en ;
+    skos:exactMatch doid:0050192 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "Nipah", "Nipah Virus" .
+
+chip:Zika a chip:DiseaseCategory ;
+    rdfs:label "Zika"@en ;
+    skos:exactMatch doid:0060478 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "Zika", "Zika Virus" .
+
+chip:COVID19 a chip:DiseaseCategory ;
+    rdfs:label "COVID-19"@en ;
+    skos:exactMatch doid:0080600 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "COVID", "COVID-19", "Covid-19", "Covid-19 Positive" .
+
+chip:HepatitisA a chip:DiseaseCategory ;
+    rdfs:label "Hepatitis A"@en ;
+    skos:exactMatch doid:12549 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR, chip:PITB_DSS ;
+    chip:reportedAs "Hepatitis A", "Viral Hepatitis A", "Susp Viral Hepatitis A", "Susp Hepatitis A", "IPD-Viral Hepatitis A" .
+
+chip:HepatitisB a chip:DiseaseCategory ;
+    rdfs:label "Hepatitis B"@en ;
+    skos:exactMatch doid:2043 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR, chip:PITB_DSS ;
+    chip:reportedAs "Hepatitis B", "Viral Hepatitis B", "Susp Hepatitis B", "Hepatitis B Suspects", "Hepatitis B +ve" .
+
+chip:HepatitisC a chip:DiseaseCategory ;
+    rdfs:label "Hepatitis C"@en ;
+    skos:exactMatch doid:1883 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR, chip:PITB_DSS ;
+    chip:reportedAs "Hepatitis C", "Viral Hepatitis C", "Susp Hepatitis C", "Hepatitis C Suspects", "Hepatitis C +ve" .
+
+chip:HepatitisD a chip:DiseaseCategory ;
+    rdfs:label "Hepatitis D"@en ;
+    skos:exactMatch doid:2047 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:PITB_DSS ;
+    chip:reportedAs "Susp Hepatitis D", "OPD-Susp Hepatitis D" .
+
+chip:HepatitisE a chip:DiseaseCategory ;
+    rdfs:label "Hepatitis E"@en ;
+    skos:exactMatch doid:4411 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR, chip:PITB_DSS ;
+    chip:reportedAs "Hepatitis E", "Viral Hepatitis E", "Susp Viral Hepatitis E", "Susp Hepatitis E" .
+
+chip:Influenza a chip:DiseaseCategory ;
+    rdfs:label "Influenza"@en ;
+    skos:exactMatch doid:8469 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "Influenza", "Influenza A", "Influenza B", "Seasonal Influenza H1N1" .
+
+chip:Poliomyelitis a chip:DiseaseCategory ;
+    rdfs:label "Poliomyelitis"@en ;
+    skos:exactMatch doid:4953 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "Polio", "Poliomyelitis", "TOTAL POLIO CASES" .
+
+### VH (B,C&D) — composite disease bin, keep as reported (v1 §3.2) ###
+chip:ViralHepatitisBCD a chip:DiseaseCategory ;
+    rdfs:label "Viral Hepatitis B, C & D (composite)"@en ;
+    skos:narrowMatch doid:2043, doid:1883, doid:2047 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "VH (B,C&D)", "VH (B, C & D)", "VH(B,C&D)", "VH (B, C&D)", "VH (B,C & D)" ;
+    rdfs:comment "Composite bin: aggregates three etiological diseases (HepB, HepC, HepD) under one reported column. Kept as reported per v1 §3.2 / 01 OQ-4, rather than split. Modeled as DiseaseCategory (all three members are etiologically named) with three skos:narrowMatch edges." .
+
+### AVH (A&E) — composite disease bin ###
+chip:AcuteViralHepatitisAE a chip:DiseaseCategory ;
+    rdfs:label "Acute Viral Hepatitis A & E (composite)"@en ;
+    skos:narrowMatch doid:12549, doid:4411 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "AVH (A&E)", "AVH (A & E)", "AVH(A&E)", "AVH" ;
+    rdfs:comment "Composite bin: aggregates HepA and HepE. Same modeling rationale as chip:ViralHepatitisBCD." .
+
+### Syndromic categories — no exact DOID equivalent (v1 §0(1), §3.2) ###
+
+chip:AWD a chip:SyndromicCategory ;
+    rdfs:label "AWD (Acute Watery Diarrhoea / Suspected Cholera)"@en ;
+    skos:narrowMatch doid:1498 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR, chip:PITB_DSS ;
+    chip:reportedAs "AWD", "AWD (S. Cholera)", "AWD (S.Cholera)", "Acute Watery Diarrhea", "Acute Watery Diarrhoea", "AWD/Susp Cholera", "AWD / Susp Cholera", "AWD / Suspected Cholera", "Acute Watery Diarrhea/Susp Cholera", "S. Cholera", "S.Cholera", "Cholera", "29 AWD/Susp Cholera" ;
+    rdfs:comment "cholera (doid:1498) is one cause of AWD, not a synonym for it - narrowMatch, never exactMatch. The raw term 'cholera' (8452 hits in F-D) mostly co-occurs inside this column's own label ('S. Cholera'/'Susp Cholera'), not as an independently confirmed-cholera column." .
+
+chip:AD_NonCholera a chip:SyndromicCategory ;
+    rdfs:label "AD (Non-Cholera)"@en ;
+    skos:relatedMatch doid:13250 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "AD (Non-Cholera)", "AD (Non Cholera)", "AD Non-Cholera)", "Non-Cholera", "B. Diarrhea", "B.Diarrhea", "Bloody Diarrhea/Dysentery", "Bloody Diarrhoea", "Diarrhea/Gastroenteritis", "Acute diarrhoea", "Acute Diarrhoea" ;
+    rdfs:comment "Explicitly EXCLUDES cholera by its own label. relatedMatch to doid:13250 'diarrhea' (a generic symptom/manifestation term), never exactMatch." .
+
+chip:ILI a chip:SyndromicCategory ;
+    rdfs:label "ILI (Influenza-Like Illness)"@en ;
+    skos:relatedMatch doid:8469 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR, chip:PITB_DSS ;
+    chip:reportedAs "ILI", "ILI (Cases)", "ILI Cases", "Influenza-Like Illness (ILI) / Flu", "Suspected Cases ILI", "Suspected ILI Cases", "Susp Seasonal Influenza ILI", "OPD-Seasonal Influenza ILI", "Seasonal Influenza ILI", "Seasonal Influenza I L I", "4 Susp Seasonal Influenza ILI" ;
+    rdfs:comment "No DOID equivalent exists (confirmed by direct OLS4 query, 0 results, see ONTOLOGY-RESEARCH-health.md §1). relatedMatch to influenza (doid:8469) as the nearest disease, never exactMatch. See also §SSO/ESSO verdict in v2 doc for the McGill 'InfluenzaLikeIllnessSyndrome' class considered and NOT adopted as a formal import." .
+
+chip:SARI a chip:SyndromicCategory ;
+    rdfs:label "SARI (Severe Acute Respiratory Infection/Illness)"@en ;
+    skos:relatedMatch doid:8469 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR, chip:PITB_DSS ;
+    chip:reportedAs "SARI", "Sari", "Susp SARI", "Suspected SARI", "Out of SARI", "Pneumonia (SARI)" ;
+    rdfs:comment "THE SARI TRAP: 'SARI' and 'SARS' differ by one letter and are unrelated. SARI is a generic clinical syndrome; doid:2945 ('severe acute respiratory syndrome', verified label) is a SPECIFIC coronavirus disease. This mapping is deliberately relatedMatch to influenza (doid:8469), NEVER to doid:2945. A regression test on this distinction is mandatory per v1 §3.2." .
+
+chip:AFP a chip:SyndromicCategory ;
+    rdfs:label "AFP (Acute Flaccid Paralysis)"@en ;
+    skos:narrowMatch doid:4953 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "AFP", "Acute Flaccid Paralysis", "Acu Flaccid Paralysis (AFP)", "Susp Acute Flaccid Paralysis AFP", "13 Susp Acute Flaccid Paralysis AFP", "PAFP", "Total PAFP", "FP-Total PAFP" ;
+    rdfs:comment "poliomyelitis (doid:4953) is one cause of AFP, not a synonym - narrowMatch, never exactMatch." .
+
+chip:ALRI_Under5 a chip:SyndromicCategory ;
+    rdfs:label "ALRI < 5 years"@en ;
+    skos:relatedMatch doid:552 ;
+    chip:confirmationStatus chip:suspected ;
+    chip:reportedBy chip:NIH_IDSR ;
+    chip:reportedAs "ALRI <5 years", "ALRI < 5 years", "ALRI <5 Years", "ALRI < 5 years Cases" ;
+    rdfs:comment "Carries an explicit age restriction (<5 years), which is not represented anywhere in this ontology yet - the age band lives only in chip:reportedAs strings and must be captured structurally if the pipeline needs to query by age band. relatedMatch to pneumonia (doid:552) as the nearest disease constituent of ALRI." .
+
+### Exposure categories — an exposure event, not an illness ###
+
+chip:DogBite a chip:ExposureCategory ;
+    rdfs:label "Dog Bite"@en ;
+    skos:relatedMatch doid:11260 ;
+    chip:reportedBy chip:NIH_IDSR, chip:PITB_DSS ;
+    chip:reportedAs "Dog Bite", "Dog bite", "OPD-Dog bite" ;
+    rdfs:comment "An exposure/incident report, not a disease. relatedMatch to rabies (doid:11260) names the risked outcome the exposure is a proxy for, not the observed event itself. chip:confirmationStatus is deliberately NOT asserted - 'suspected/confirmed' does not apply to an exposure count." .
+
+chip:SnakeBite a chip:ExposureCategory ;
+    rdfs:label "Snake Bite"@en ;
+    chip:reportedBy chip:PITB_DSS ;
+    chip:reportedAs "Snake bite", "OPD-Snake bite" ;
+    rdfs:comment "No DOID mapping asserted: OLS4 queries for 'snake bite', 'snakebite', 'envenomation' returned zero DOID results. No relatedMatch is asserted here (unlike Dog Bite -> rabies) because there is no single canonical disease outcome to point to. Included for CSV/pipeline completeness even though it falls outside the F-D frequency census; observed directly in PITB-DSS bulletin headers." .
+
+#################################################################
+# End of file.
+#################################################################
