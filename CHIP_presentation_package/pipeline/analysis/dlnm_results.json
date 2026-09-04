@@ -1,0 +1,2816 @@
+{
+  "model_spec": {
+    "cross_basis": "tensor-product natural cubic spline (Gasparrini DLNM formulation)",
+    "precip_exposure_df": 4,
+    "precip_lag_df": 4,
+    "temp_exposure_df": 3,
+    "temp_lag_df": 3,
+    "max_lag_weeks": 26,
+    "seasonal_control": "2 Fourier harmonics of day-of-year",
+    "trend_control": "natural cubic spline, df=4, of weeks-since-series-start",
+    "family": "Poisson GLM, cluster-robust SE by district (quasi-Poisson-equivalent)",
+    "district_handling": "cluster-robust sandwich covariance by pcode (not fixed effects; see dlnm.py module docstring FAMILY section for rationale)"
+  },
+  "results": {
+    "dengue": {
+      "category": "Dengue",
+      "n_joined_full_lag_history": 12860,
+      "n_districts": 145,
+      "value_status_counts": {
+        "rank_censored": 11143,
+        "reported": 836,
+        "zero": 581,
+        "not_reported": 300
+      },
+      "date_range": [
+        "2021-07-05",
+        "2026-05-11"
+      ],
+      "design_matrix_shape": [
+        12860,
+        21
+      ],
+      "column_names": [
+        "intercept",
+        "season_sin1",
+        "season_cos1",
+        "season_sin2",
+        "season_cos2",
+        "trend_0",
+        "trend_1",
+        "trend_2",
+        "precip_cb_e0_l0",
+        "precip_cb_e0_l1",
+        "precip_cb_e0_l2",
+        "precip_cb_e1_l0",
+        "precip_cb_e1_l1",
+        "precip_cb_e1_l2",
+        "precip_cb_e2_l0",
+        "precip_cb_e2_l1",
+        "precip_cb_e2_l2",
+        "temp_cb_e0_l0",
+        "temp_cb_e0_l1",
+        "temp_cb_e1_l0",
+        "temp_cb_e1_l1"
+      ],
+      "baseline_complete_case": {
+        "note": "Fit ONLY on value_status in (reported, zero). This is a complete-case analysis over a range-truncated sample: dengue/malaria only has a row here when the value was large enough to make the source table's top-N. Estimates below are BIASED (see docs/FINDING-rank-censoring.md) and are not presented as the platform's unbiased effect size.",
+        "n_obs": 1417,
+        "n_districts": 140,
+        "pearson_dispersion": 189.78414377587205,
+        "family": "Poisson GLM, cluster-robust (sandwich) SE clustered by district (pcode) -- quasi-Poisson-equivalent, see module docstring",
+        "aic": 108994.61621374391,
+        "deviance": 105041.39358373787,
+        "coef": {
+          "intercept": -15.684091616337959,
+          "season_sin1": -0.03873137373013388,
+          "season_cos1": -0.2877431140556583,
+          "season_sin2": -0.6417667481490731,
+          "season_cos2": 0.37068546106250444,
+          "trend_0": 1.6109692796011195,
+          "trend_1": 0.7418416593212744,
+          "trend_2": -0.884571827748368,
+          "precip_cb_e0_l0": 0.40955706325196695,
+          "precip_cb_e0_l1": 0.19416359114540466,
+          "precip_cb_e0_l2": -0.5471069561996205,
+          "precip_cb_e1_l0": 0.6349168185656545,
+          "precip_cb_e1_l1": 0.16675201300505266,
+          "precip_cb_e1_l2": -0.6238802199974997,
+          "precip_cb_e2_l0": -2.2279569970019923,
+          "precip_cb_e2_l1": -0.5820079272711679,
+          "precip_cb_e2_l2": 2.2104207548046215,
+          "temp_cb_e0_l0": 2.561580901593843,
+          "temp_cb_e0_l1": -1.0253388295735817,
+          "temp_cb_e1_l0": 2.540511581157787,
+          "temp_cb_e1_l1": -1.1080175856247698
+        },
+        "coef_se_cluster_robust": {
+          "intercept": 7.867973754680516,
+          "season_sin1": 0.7438279571898166,
+          "season_cos1": 0.9203283260773547,
+          "season_sin2": 0.4176840240942014,
+          "season_cos2": 0.23666710996860887,
+          "trend_0": 0.5169547178732979,
+          "trend_1": 0.7913176043538515,
+          "trend_2": 1.0918326353264909,
+          "precip_cb_e0_l0": 0.31505242210180007,
+          "precip_cb_e0_l1": 0.3489215611116964,
+          "precip_cb_e0_l2": 0.29729000462384236,
+          "precip_cb_e1_l0": 0.3849698278117994,
+          "precip_cb_e1_l1": 0.5245149767858388,
+          "precip_cb_e1_l2": 0.4287454832958175,
+          "precip_cb_e2_l0": 1.6981599306931603,
+          "precip_cb_e2_l1": 2.117980014216873,
+          "precip_cb_e2_l2": 1.6258197703843118,
+          "temp_cb_e0_l0": 1.1792376711013517,
+          "temp_cb_e0_l1": 0.7240194857191683,
+          "temp_cb_e1_l0": 1.1928761271959647,
+          "temp_cb_e1_l1": 0.6591228768382569
+        },
+        "negbin_robustness_check": {
+          "converged": true,
+          "aic": 9400.38636791164,
+          "alpha": 4.149863308714866,
+          "note": "Negative-binomial GLM fit on the same complete-case data as a robustness check against the Poisson dispersion assumption; compare AIC to baseline_complete_case.aic (lower is better fit). A large alpha and large AIC gap both corroborate the measured Poisson pearson_dispersion far above 1."
+        },
+        "lag_response_surface_precip": [
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 0,
+            "log_rr": 0.02509906126524808,
+            "rr": 1.0254166945684895,
+            "rr_lo95": 0.8350740388503192,
+            "rr_hi95": 1.2591451159796347,
+            "se_log_rr": 0.10476221941101976
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 1,
+            "log_rr": 0.025967284250590195,
+            "rr": 1.0263073715094135,
+            "rr_lo95": 0.8677170426095882,
+            "rr_hi95": 1.2138828317199202,
+            "se_log_rr": 0.08564127015046673
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 2,
+            "log_rr": 0.027171992907928932,
+            "rr": 1.0275445179358418,
+            "rr_lo95": 0.8940719112872682,
+            "rr_hi95": 1.1809427441018827,
+            "se_log_rr": 0.07099033789284727
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 3,
+            "log_rr": 0.029049672909260638,
+            "rr": 1.029475730259624,
+            "rr_lo95": 0.9095903775741453,
+            "rr_hi95": 1.1651621491644404,
+            "se_log_rr": 0.0631686674772296
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 4,
+            "log_rr": 0.031936809926582016,
+            "rr": 1.0324522625095232,
+            "rr_lo95": 0.9120974649937701,
+            "rr_hi95": 1.1686883422796421,
+            "se_log_rr": 0.0632373648131705
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 5,
+            "log_rr": 0.03616988963188969,
+            "rr": 1.0368319785321605,
+            "rr_lo95": 0.9050524469632565,
+            "rr_hi95": 1.1877991770686396,
+            "se_log_rr": 0.06935320109576096
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 6,
+            "log_rr": 0.04208539769717998,
+            "rr": 1.0429835433405517,
+            "rr_lo95": 0.8946646417527205,
+            "rr_hi95": 1.215890984076553,
+            "se_log_rr": 0.07826108702808515
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 7,
+            "log_rr": 0.05001981979444975,
+            "rr": 1.051291932559549,
+            "rr_lo95": 0.8858032471948347,
+            "rr_hi95": 1.2476977601569983,
+            "se_log_rr": 0.08738787829655588
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 8,
+            "log_rr": 0.06030964159569535,
+            "rr": 1.0621653862165925,
+            "rr_lo95": 0.8813006838497338,
+            "rr_hi95": 1.2801479998272711,
+            "se_log_rr": 0.09523778291675844
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 9,
+            "log_rr": 0.07328039758918584,
+            "rr": 1.0760322114562986,
+            "rr_lo95": 0.8825165939322847,
+            "rr_hi95": 1.311981358823462,
+            "se_log_rr": 0.10115208398874954
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 10,
+            "log_rr": 0.0886005512395476,
+            "rr": 1.0926441138070748,
+            "rr_lo95": 0.8886886086333157,
+            "rr_hi95": 1.3434077446691504,
+            "se_log_rr": 0.1054127181483438
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 11,
+            "log_rr": 0.10492010592475978,
+            "rr": 1.110621874703405,
+            "rr_lo95": 0.8971088250673777,
+            "rr_hi95": 1.3749513036805372,
+            "se_log_rr": 0.10892765768447303
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 12,
+            "log_rr": 0.12080145555298319,
+            "rr": 1.1284008524018956,
+            "rr_lo95": 0.9053670657948719,
+            "rr_hi95": 1.4063781772130557,
+            "se_log_rr": 0.1123552426042126
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 13,
+            "log_rr": 0.1348069940323777,
+            "rr": 1.1443159032381436,
+            "rr_lo95": 0.9117915771256676,
+            "rr_hi95": 1.4361383887002637,
+            "se_log_rr": 0.11589328719972368
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 14,
+            "log_rr": 0.14549911527110393,
+            "rr": 1.1566167112895103,
+            "rr_lo95": 0.915570326525514,
+            "rr_hi95": 1.4611244795479763,
+            "se_log_rr": 0.11923837524240304
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 15,
+            "log_rr": 0.15144021317732195,
+            "rr": 1.1635087372396162,
+            "rr_lo95": 0.9166605834637891,
+            "rr_hi95": 1.4768307987210445,
+            "se_log_rr": 0.12166236041341454
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 16,
+            "log_rr": 0.15119268165919253,
+            "rr": 1.1632207677977573,
+            "rr_lo95": 0.9155505199918328,
+            "rr_hi95": 1.4778895594402313,
+            "se_log_rr": 0.12215429341738634
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 17,
+            "log_rr": 0.14331891462487567,
+            "rr": 1.154097801650086,
+            "rr_lo95": 0.9129823050431934,
+            "rr_hi95": 1.4588910742476513,
+            "se_log_rr": 0.11957025220079527
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 18,
+            "log_rr": 0.12650667519298536,
+            "rr": 1.1348570265404507,
+            "rr_lo95": 0.9096644418976084,
+            "rr_hi95": 1.4157973109310555,
+            "se_log_rr": 0.11285008563005461
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 19,
+            "log_rr": 0.10090114355365704,
+            "rr": 1.1061672845913664,
+            "rr_lo95": 0.9056405862026362,
+            "rr_hi95": 1.3510945513504804,
+            "se_log_rr": 0.10204790774043447
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 20,
+            "log_rr": 0.06758776897542701,
+            "rr": 1.06992416162445,
+            "rr_lo95": 0.8997529508218328,
+            "rr_hi95": 1.272280030404102,
+            "se_log_rr": 0.08837899051116123
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 21,
+            "log_rr": 0.027667671878138303,
+            "rr": 1.0280539763978283,
+            "rr_lo95": 0.8889851632371978,
+            "rr_hi95": 1.1888780849151106,
+            "se_log_rr": 0.07415428814164884
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 22,
+            "log_rr": -0.017758027318365927,
+            "rr": 0.9823987172525629,
+            "rr_lo95": 0.8669453434691892,
+            "rr_hi95": 1.1132273181115258,
+            "se_log_rr": 0.0637863866590423
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 23,
+            "log_rr": -0.06758820819424255,
+            "rr": 0.9346452736079879,
+            "rr_lo95": 0.8248254645870363,
+            "rr_hi95": 1.0590868310729409,
+            "se_log_rr": 0.0637730943423978
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 24,
+            "log_rr": -0.1207217503296481,
+            "rr": 0.8862805325528844,
+            "rr_lo95": 0.7619733339251525,
+            "rr_hi95": 1.0308670230438566,
+            "se_log_rr": 0.07710304511584586
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 25,
+            "log_rr": -0.17605753330474028,
+            "rr": 0.8385697362609982,
+            "rr_lo95": 0.6891927800348557,
+            "rr_hi95": 1.0203229385793564,
+            "se_log_rr": 0.10009016170511406
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 26,
+            "log_rr": -0.2324944366996755,
+            "rr": 0.7925541585513207,
+            "rr_lo95": 0.6164425172064074,
+            "rr_hi95": 1.018979185737552,
+            "se_log_rr": 0.1282121247787445
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 0,
+            "log_rr": -0.06210386011078661,
+            "rr": 0.9397852755193868,
+            "rr_lo95": 0.5977813297383396,
+            "rr_hi95": 1.4774572576056229,
+            "se_log_rr": 0.2308297964938432
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 1,
+            "log_rr": -0.004988006965165492,
+            "rr": 0.9950244124835641,
+            "rr_lo95": 0.6694925516882118,
+            "rr_hi95": 1.4788418167486161,
+            "se_log_rr": 0.20216695517003727
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 2,
+            "log_rr": 0.050622829654063006,
+            "rr": 1.0519260631344935,
+            "rr_lo95": 0.7399982379194133,
+            "rr_hi95": 1.4953392935269916,
+            "se_log_rr": 0.17945423654632736
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 3,
+            "log_rr": 0.10322363322050601,
+            "rr": 1.1087393323006234,
+            "rr_lo95": 0.804194691660597,
+            "rr_hi95": 1.5286135555707552,
+            "se_log_rr": 0.1638456727201351
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 4,
+            "log_rr": 0.15130938720777126,
+            "rr": 1.1633565300375306,
+            "rr_lo95": 0.8587135140825212,
+            "rr_hi95": 1.576076763420896,
+            "se_log_rr": 0.15491291367148347
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 5,
+            "log_rr": 0.19337507508946603,
+            "rr": 1.213337800967056,
+            "rr_lo95": 0.9036077214338739,
+            "rr_hi95": 1.629234217830116,
+            "se_log_rr": 0.150375012410232
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 6,
+            "log_rr": 0.22791568033919735,
+            "rr": 1.2559794172089,
+            "rr_lo95": 0.9419536318863175,
+            "rr_hi95": 1.6746942132314975,
+            "se_log_rr": 0.14679332092198152
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 7,
+            "log_rr": 0.253426186430573,
+            "rr": 1.288432272190255,
+            "rr_lo95": 0.9780417618877582,
+            "rr_hi95": 1.6973280535763609,
+            "se_log_rr": 0.14062708927185807
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 8,
+            "log_rr": 0.2684015768371999,
+            "rr": 1.3078722457726435,
+            "rr_lo95": 1.0157807539938555,
+            "rr_hi95": 1.6839557203037192,
+            "se_log_rr": 0.12895104300039348
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 9,
+            "log_rr": 0.2713584046462469,
+            "rr": 1.311745121691576,
+            "rr_lo95": 1.0573459644095289,
+            "rr_hi95": 1.6273531296282506,
+            "se_log_rr": 0.1099981854338018
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 10,
+            "log_rr": 0.2621073997585316,
+            "rr": 1.299666118761342,
+            "rr_lo95": 1.0983643566198549,
+            "rr_hi95": 1.5378612844414992,
+            "se_log_rr": 0.0858598342279008
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 11,
+            "log_rr": 0.24246526613603112,
+            "rr": 1.274386984010526,
+            "rr_lo95": 1.1178867838319484,
+            "rr_hi95": 1.452796659289953,
+            "se_log_rr": 0.06684957307584821
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 12,
+            "log_rr": 0.2144212646492084,
+            "rr": 1.2391445526524665,
+            "rr_lo95": 1.0784608143260566,
+            "rr_hi95": 1.423769136505735,
+            "se_log_rr": 0.07086041426368767
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 13,
+            "log_rr": 0.1799646561685269,
+            "rr": 1.1971750496208564,
+            "rr_lo95": 0.986408056752802,
+            "rr_hi95": 1.4529768787096118,
+            "se_log_rr": 0.09880092627475667
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 14,
+            "log_rr": 0.1410847015644497,
+            "rr": 1.1515221795842556,
+            "rr_lo95": 0.8833376580573562,
+            "rr_hi95": 1.5011284959713285,
+            "se_log_rr": 0.13527166037368643
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 15,
+            "log_rr": 0.09977066170743976,
+            "rr": 1.104917489125901,
+            "rr_lo95": 0.7908178557360268,
+            "rr_hi95": 1.5437722465687473,
+            "se_log_rr": 0.17064197465085135
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 16,
+            "log_rr": 0.05801179746796059,
+            "rr": 1.0597274977377429,
+            "rr_lo95": 0.7166906261429847,
+            "rr_hi95": 1.5669555711999041,
+            "se_log_rr": 0.19955245547342315
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 17,
+            "log_rr": 0.017797369716475275,
+            "rr": 1.0179566866381948,
+            "rr_lo95": 0.6638298606903958,
+            "rr_hi95": 1.560996088355692,
+            "se_log_rr": 0.21812590099780577
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 18,
+            "log_rr": -0.019005509082208993,
+            "rr": 0.981173956859927,
+            "rr_lo95": 0.633182852846766,
+            "rr_hi95": 1.520417568624755,
+            "se_log_rr": 0.22346455225168607
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 19,
+            "log_rr": -0.05194970167903595,
+            "rr": 0.9493766176918181,
+            "rr_lo95": 0.621497409721646,
+            "rr_hi95": 1.4502328539448537,
+            "se_log_rr": 0.2161601194622361
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 20,
+            "log_rr": -0.08150418386736884,
+            "rr": 0.921728853454547,
+            "rr_lo95": 0.6234450835679062,
+            "rr_hi95": 1.3627248039691957,
+            "se_log_rr": 0.1994849038528165
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 21,
+            "log_rr": -0.10815319999127869,
+            "rr": 0.8974900904237186,
+            "rr_lo95": 0.6328529007487655,
+            "rr_hi95": 1.2727893977506524,
+            "se_log_rr": 0.17824697353838997
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 22,
+            "log_rr": -0.1323809943948357,
+            "rr": 0.8760071776676027,
+            "rr_lo95": 0.6402683163452886,
+            "rr_hi95": 1.1985421669863106,
+            "se_log_rr": 0.15994232234816447
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 23,
+            "log_rr": -0.15467181142211034,
+            "rr": 0.8566962892891137,
+            "rr_lo95": 0.6321841031624377,
+            "rr_hi95": 1.160941137890581,
+            "se_log_rr": 0.155052455796574
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 24,
+            "log_rr": -0.17550989541717366,
+            "rr": 0.8390290945894734,
+            "rr_lo95": 0.5990753411316858,
+            "rr_hi95": 1.1750939710484398,
+            "se_log_rr": 0.17186633427337333
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 25,
+            "log_rr": -0.19537949072409544,
+            "rr": 0.8225224591778578,
+            "rr_lo95": 0.5458278710040684,
+            "rr_hi95": 1.2394808542983837,
+            "se_log_rr": 0.20922046774877992
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 26,
+            "log_rr": -0.21476484168694698,
+            "rr": 0.8067311274041963,
+            "rr_lo95": 0.4846669378997239,
+            "rr_hi95": 1.3428089705130604,
+            "se_log_rr": 0.2599635246132401
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 0,
+            "log_rr": 0.02785988102335879,
+            "rr": 1.0282515967654848,
+            "rr_lo95": 0.83314293153811,
+            "rr_hi95": 1.269051571137774,
+            "se_log_rr": 0.10735201330490073
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 1,
+            "log_rr": 0.026130332776392262,
+            "rr": 1.0264747230561988,
+            "rr_lo95": 0.8641889588734449,
+            "rr_hi95": 1.2192360782378389,
+            "se_log_rr": 0.08780314513598812
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 2,
+            "log_rr": 0.02480616876733205,
+            "rr": 1.025116401690325,
+            "rr_lo95": 0.8895460684059441,
+            "rr_hi95": 1.1813481890799142,
+            "se_log_rr": 0.07237252583396482
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 3,
+            "log_rr": 0.024292773234084408,
+            "rr": 1.0245902465830359,
+            "rr_lo95": 0.9049057362401365,
+            "rr_hi95": 1.160104452155338,
+            "se_log_rr": 0.06337615958769544
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 4,
+            "log_rr": 0.024995530414555572,
+            "rr": 1.0253105378011316,
+            "rr_lo95": 0.9076198834835597,
+            "rr_hi95": 1.1582620853249388,
+            "se_log_rr": 0.06220670865833386
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 5,
+            "log_rr": 0.027319824546651578,
+            "rr": 1.0276964327544202,
+            "rr_lo95": 0.9003507167810502,
+            "rr_hi95": 1.1730539424371902,
+            "se_log_rr": 0.06749527081622544
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 6,
+            "log_rr": 0.031671039868279294,
+            "rr": 1.032177904071265,
+            "rr_lo95": 0.88915190722379,
+            "rr_hi95": 1.1982105835879429,
+            "se_log_rr": 0.07610113452366135
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 7,
+            "log_rr": 0.038454560617344424,
+            "rr": 1.0392035065193368,
+            "rr_lo95": 0.879130728629158,
+            "rr_hi95": 1.2284224550381244,
+            "se_log_rr": 0.08534501464663671
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 8,
+            "log_rr": 0.04807577103175323,
+            "rr": 1.049250155079361,
+            "rr_lo95": 0.8733252209331697,
+            "rr_hi95": 1.260613871608673,
+            "se_log_rr": 0.09363419947848034
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 9,
+            "log_rr": 0.060928112234037934,
+            "rr": 1.0628225075051967,
+            "rr_lo95": 0.873221765456804,
+            "rr_hi95": 1.2935908461566075,
+            "se_log_rr": 0.10025195957486921
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 10,
+            "log_rr": 0.0766884384242669,
+            "rr": 1.0797056291961522,
+            "rr_lo95": 0.8781936775241048,
+            "rr_hi95": 1.3274568874197583,
+            "se_log_rr": 0.10539620339916342
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 11,
+            "log_rr": 0.09392289407269,
+            "rr": 1.0984750437148223,
+            "rr_lo95": 0.8857345717749099,
+            "rr_hi95": 1.3623126612821475,
+            "se_log_rr": 0.10982696312367733
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 12,
+            "log_rr": 0.11110207872656244,
+            "rr": 1.11750897492548,
+            "rr_lo95": 0.8936507986998037,
+            "rr_hi95": 1.3974432864111437,
+            "se_log_rr": 0.11405217567478641
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 13,
+            "log_rr": 0.12669659193313917,
+            "rr": 1.1350725753549882,
+            "rr_lo95": 0.9004271998997402,
+            "rr_hi95": 1.4308649843834833,
+            "se_log_rr": 0.11815436410930197
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 14,
+            "log_rr": 0.13917703323967512,
+            "rr": 1.1493275511740961,
+            "rr_lo95": 0.9052873607024777,
+            "rr_hi95": 1.4591541616827846,
+            "se_log_rr": 0.12177545575733972
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 15,
+            "log_rr": 0.14701400219342534,
+            "rr": 1.1583701826396555,
+            "rr_lo95": 0.9080938232600159,
+            "rr_hi95": 1.477624278085661,
+            "se_log_rr": 0.1241946828218813
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 16,
+            "log_rr": 0.14867809834164478,
+            "rr": 1.16029942677746,
+            "rr_lo95": 0.9091475957935635,
+            "rr_hi95": 1.480831897932885,
+            "se_log_rr": 0.1244520024066659
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 17,
+            "log_rr": 0.14263992123158833,
+            "rr": 1.1533144428453808,
+            "rr_lo95": 0.9089628049966115,
+            "rr_hi95": 1.463353832262377,
+            "se_log_rr": 0.12147501299439897
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 18,
+            "log_rr": 0.12750110333236725,
+            "rr": 1.1359861216107272,
+            "rr_lo95": 0.9080257744330283,
+            "rr_hi95": 1.4211760335745407,
+            "se_log_rr": 0.11427735621256412
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 19,
+            "log_rr": 0.10338653482966817,
+            "rr": 1.1089199624340669,
+            "rr_lo95": 0.9062768897514523,
+            "rr_hi95": 1.3568739278147324,
+            "se_log_rr": 0.10295762073124032
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 20,
+            "log_rr": 0.0714038528230979,
+            "rr": 1.0740148822380298,
+            "rr_lo95": 0.9025453214340441,
+            "rr_hi95": 1.2780609902624869,
+            "se_log_rr": 0.08874501285898605
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 21,
+            "log_rr": 0.0326770735274952,
+            "rr": 1.0332168322958162,
+            "rr_lo95": 0.8937752403383151,
+            "rr_hi95": 1.1944132868743518,
+            "se_log_rr": 0.07396837651133041
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 22,
+            "log_rr": -0.011669786842301355,
+            "rr": 0.9883980410182276,
+            "rr_lo95": 0.8733405116139893,
+            "rr_hi95": 1.118613730265689,
+            "se_log_rr": 0.06314283912308707
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 23,
+            "log_rr": -0.06051271207145276,
+            "rr": 0.9412818033008106,
+            "rr_lo95": 0.8318658973518337,
+            "rr_hi95": 1.0650892602350441,
+            "se_log_rr": 0.06304659191226915
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 24,
+            "log_rr": -0.11272768594512073,
+            "rr": 0.8933939107126648,
+            "rr_lo95": 0.7686383728611859,
+            "rr_hi95": 1.0383981699058542,
+            "se_log_rr": 0.07673826045608949
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 25,
+            "log_rr": -0.16719069224846572,
+            "rr": 0.8460382630150777,
+            "rr_lo95": 0.6951472358365827,
+            "rr_hi95": 1.0296822105955086,
+            "se_log_rr": 0.1002249558578412
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 26,
+            "log_rr": -0.22277771476664976,
+            "rr": 0.8002927227791287,
+            "rr_lo95": 0.6217207836832975,
+            "rr_hi95": 1.03015446634881,
+            "se_log_rr": 0.12881962912916337
+          }
+        ],
+        "peak_lag_by_exposure_level": [
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "peak_lag_weeks": 15,
+            "peak_rr": 1.1635087372396162,
+            "peak_rr_lo95": 0.9166605834637891,
+            "peak_rr_hi95": 1.4768307987210445,
+            "local_maxima_lags": [
+              15
+            ]
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "peak_lag_weeks": 9,
+            "peak_rr": 1.311745121691576,
+            "peak_rr_lo95": 1.0573459644095289,
+            "peak_rr_hi95": 1.6273531296282506,
+            "local_maxima_lags": [
+              9
+            ]
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "peak_lag_weeks": 16,
+            "peak_rr": 1.16029942677746,
+            "peak_rr_lo95": 0.9091475957935635,
+            "peak_rr_hi95": 1.480831897932885,
+            "local_maxima_lags": [
+              0,
+              16
+            ]
+          }
+        ]
+      },
+      "censored_likelihood": {
+        "note": "Uses value_status in (reported, zero, rank_censored). rank_censored rows contribute P(Y <= upper_bound_v2 | mu) to the likelihood instead of being dropped -- an honest interval-censored (Tobit-style) Poisson likelihood. See censored_fact.py docstring for upper_bound_v2 and why the backend-mirrored upper_bound (always 0) could not be used.",
+        "n_obs": 12560,
+        "n_reported_or_zero": 1417,
+        "n_rank_censored": 11143,
+        "converged": true,
+        "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "neg_log_likelihood": 55595.85922184182,
+        "coef": {
+          "intercept": -14.408691294060947,
+          "season_sin1": 0.04918602431850801,
+          "season_cos1": -0.26886296482934186,
+          "season_sin2": -0.6558217433077874,
+          "season_cos2": 0.32517005747166894,
+          "trend_0": 1.5778492548042502,
+          "trend_1": 0.31219053672835606,
+          "trend_2": 0.04729723409127587,
+          "precip_cb_e0_l0": 0.40604368428159365,
+          "precip_cb_e0_l1": 0.14332959206686038,
+          "precip_cb_e0_l2": -0.43163722925941655,
+          "precip_cb_e1_l0": 0.6076542136352129,
+          "precip_cb_e1_l1": 0.10456108731430427,
+          "precip_cb_e1_l2": -0.5729231790177616,
+          "precip_cb_e2_l0": -2.0996369139777364,
+          "precip_cb_e2_l1": -0.3660074422470008,
+          "precip_cb_e2_l2": 1.7833730211717602,
+          "temp_cb_e0_l0": 2.3521584542764855,
+          "temp_cb_e0_l1": -1.2713594423024392,
+          "temp_cb_e1_l0": 2.3287968306704547,
+          "temp_cb_e1_l1": -1.3077303763474246
+        },
+        "coef_se_cluster_robust": {
+          "intercept": 0.06370818217090331,
+          "season_sin1": 0.006042767048128438,
+          "season_cos1": 0.008065074813388853,
+          "season_sin2": 0.002954955140728175,
+          "season_cos2": 0.0024937903888746053,
+          "trend_0": 0.005136684526810876,
+          "trend_1": 0.005751339829854794,
+          "trend_2": 0.00865160164920508,
+          "precip_cb_e0_l0": 0.003968915356828381,
+          "precip_cb_e0_l1": 0.003415480800480065,
+          "precip_cb_e0_l2": 0.004876737566851239,
+          "precip_cb_e1_l0": 0.004611664226301047,
+          "precip_cb_e1_l1": 0.004006887443880539,
+          "precip_cb_e1_l2": 0.005918330817376503,
+          "precip_cb_e2_l0": 0.021087809804542047,
+          "precip_cb_e2_l1": 0.017991082715639924,
+          "precip_cb_e2_l2": 0.026175679345044018,
+          "temp_cb_e0_l0": 0.011368562430046868,
+          "temp_cb_e0_l1": 0.007704702985820108,
+          "temp_cb_e1_l0": 0.011126000054131646,
+          "temp_cb_e1_l1": 0.007349038126183116
+        },
+        "lag_response_surface_precip": [
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 0,
+            "log_rr": 0.010779918663809951,
+            "rr": 1.0108382313339233,
+            "rr_lo95": 1.0089229647240547,
+            "rr_hi95": 1.0127571337478274,
+            "se_log_rr": 0.0009676165049322696
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 1,
+            "log_rr": 0.019268135887579807,
+            "rr": 1.0194549644346171,
+            "rr_lo95": 1.0179246266412962,
+            "rr_hi95": 1.0209876029226068,
+            "se_log_rr": 0.0007664597590824902
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 2,
+            "log_rr": 0.02782546808385361,
+            "rr": 1.028216212214336,
+            "rr_lo95": 1.0270240707243603,
+            "rr_hi95": 1.029409737509592,
+            "se_log_rr": 0.0005918875056445747
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 3,
+            "log_rr": 0.036521030225135004,
+            "rr": 1.0371961162562249,
+            "rr_lo95": 1.0362463047954658,
+            "rr_hi95": 1.0381467983032593,
+            "se_log_rr": 0.00046743301191946
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 4,
+            "log_rr": 0.045423937283928184,
+            "rr": 1.046471404129383,
+            "rr_lo95": 1.045608366600589,
+            "rr_hi95": 1.0473351540030662,
+            "se_log_rr": 0.00042094503367529946
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 5,
+            "log_rr": 0.05460330423273657,
+            "rr": 1.0561215726073132,
+            "rr_lo95": 1.0551848353968698,
+            "rr_hi95": 1.0570591414034394,
+            "se_log_rr": 0.000452731235725382
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 6,
+            "log_rr": 0.06412824604406431,
+            "rr": 1.0662291296616646,
+            "rr_lo95": 1.0651319561293244,
+            "rr_hi95": 1.0673274333729963,
+            "se_log_rr": 0.0005252816781140725
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 7,
+            "log_rr": 0.07406787769041534,
+            "rr": 1.076879899135886,
+            "rr_lo95": 1.07560947647919,
+            "rr_hi95": 1.0781518223127637,
+            "se_log_rr": 0.000602256073782953
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 8,
+            "log_rr": 0.08449131414429321,
+            "rr": 1.088163392560743,
+            "rr_lo95": 1.0867493480614274,
+            "rr_hi95": 1.0895792769708437,
+            "se_log_rr": 0.0006634301812122796
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 9,
+            "log_rr": 0.0954617259080323,
+            "rr": 1.1001667133461381,
+            "rr_lo95": 1.0986590816578847,
+            "rr_hi95": 1.1016764138775346,
+            "se_log_rr": 0.0006996461140597661
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 10,
+            "log_rr": 0.10668561527377518,
+            "rr": 1.1125844199426238,
+            "rr_lo95": 1.111031326019469,
+            "rr_hi95": 1.1141396849123346,
+            "se_log_rr": 0.0007127085595115923
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 11,
+            "log_rr": 0.11731664880786905,
+            "rr": 1.1244754371295418,
+            "rr_lo95": 1.1229036403749246,
+            "rr_hi95": 1.1260494340240008,
+            "se_log_rr": 0.0007136644266960268
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 12,
+            "log_rr": 0.12646093731530159,
+            "rr": 1.1348051217755983,
+            "rr_lo95": 1.1332192040733262,
+            "rr_hi95": 1.136393258938103,
+            "se_log_rr": 0.0007135212858944291
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 13,
+            "log_rr": 0.13322459160106107,
+            "rr": 1.1425065668973255,
+            "rr_lo95": 1.1408959455512275,
+            "rr_hi95": 1.1441194619837505,
+            "se_log_rr": 0.0007197554671555346
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 14,
+            "log_rr": 0.13671372247013544,
+            "rr": 1.1464998843804262,
+            "rr_lo95": 1.144851823532585,
+            "rr_hi95": 1.148150317679009,
+            "se_log_rr": 0.0007339314287201578
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 15,
+            "log_rr": 0.13603444072751242,
+            "rr": 1.145721352392266,
+            "rr_lo95": 1.144035643226179,
+            "rr_hi95": 1.1474095454105036,
+            "se_log_rr": 0.0007512201984820798
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 16,
+            "log_rr": 0.1302928571781805,
+            "rr": 1.139161946232156,
+            "rr_lo95": 1.1374616538064632,
+            "rr_hi95": 1.1408647802770089,
+            "se_log_rr": 0.0007620902259243002
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 17,
+            "log_rr": 0.11859508262712733,
+            "rr": 1.1259139238664189,
+            "rr_lo95": 1.124249265563126,
+            "rr_hi95": 1.1275810470032246,
+            "se_log_rr": 0.0007548924627296194
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 18,
+            "log_rr": 0.10013210014687285,
+            "rr": 1.105316920959534,
+            "rr_lo95": 1.1037607802231622,
+            "rr_hi95": 1.1068752556259989,
+            "se_log_rr": 0.0007188063020070941
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 19,
+            "log_rr": 0.07508153291999496,
+            "rr": 1.0779720375096473,
+            "rr_lo95": 1.0765938888150606,
+            "rr_hi95": 1.0793519503734759,
+            "se_log_rr": 0.0006526949826671847
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 20,
+            "log_rr": 0.044257546135560134,
+            "rr": 1.0452515207154953,
+            "rr_lo95": 1.044092904387339,
+            "rr_hi95": 1.0464114227451349,
+            "se_log_rr": 0.0005658529375646777
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 21,
+            "log_rr": 0.008484914016076511,
+            "rr": 1.0085210129254885,
+            "rr_lo95": 1.007576904274131,
+            "rr_hi95": 1.0094660062151715,
+            "se_log_rr": 0.00047784199222456874
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 22,
+            "log_rr": -0.03141158921594778,
+            "rr": 0.9690766294910936,
+            "rr_lo95": 0.9682675645764326,
+            "rr_hi95": 0.9698863704441351,
+            "se_log_rr": 0.00042613826394606396
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 23,
+            "log_rr": -0.07460718933800448,
+            "rr": 0.9281079854464627,
+            "rr_lo95": 0.9272762410978604,
+            "rr_hi95": 0.9289404758496178,
+            "se_log_rr": 0.0004574355908465617
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 24,
+            "log_rr": -0.12027711212758557,
+            "rr": 0.8866746943586061,
+            "rr_lo95": 0.8856686627709582,
+            "rr_hi95": 0.8876818686981633,
+            "se_log_rr": 0.0005792122337145261
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 25,
+            "log_rr": -0.16759658336218314,
+            "rr": 0.8456949332842119,
+            "rr_lo95": 0.8444368519926435,
+            "rr_hi95": 0.8469548889237939,
+            "se_log_rr": 0.0007595600936295205
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 26,
+            "log_rr": -0.21574082881928847,
+            "rr": 0.8059441523058447,
+            "rr_lo95": 0.8044133904333627,
+            "rr_hi95": 0.8074778271481232,
+            "se_log_rr": 0.0009699724065676366
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 0,
+            "log_rr": 0.005870501690933838,
+            "rr": 1.0058877668545083,
+            "rr_lo95": 1.0028454314184234,
+            "rr_hi95": 1.0089393318334678,
+            "se_log_rr": 0.001545464719139695
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 1,
+            "log_rr": 0.054625197485202365,
+            "rr": 1.056144694796646,
+            "rr_lo95": 1.0534120961057523,
+            "rr_hi95": 1.058884381972315,
+            "se_log_rr": 0.0013217788602265606
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 2,
+            "log_rr": 0.10202549714994691,
+            "rr": 1.1074117072103213,
+            "rr_lo95": 1.104954770896769,
+            "rr_hi95": 1.1098741066760387,
+            "se_log_rr": 0.0011332113944290789
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 3,
+            "log_rr": 0.1467170045556432,
+            "rr": 1.158026200515202,
+            "rr_lo95": 1.1557720489463235,
+            "rr_hi95": 1.1602847484521186,
+            "se_log_rr": 0.0009941036952354283
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 4,
+            "log_rr": 0.18734532357276729,
+            "rr": 1.2060436884642434,
+            "rr_lo95": 1.203885286840827,
+            "rr_hi95": 1.2082059598064934,
+            "se_log_rr": 0.0009139071099636039
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 5,
+            "log_rr": 0.2225560580717953,
+            "rr": 1.2492658491224375,
+            "rr_lo95": 1.2470899775449542,
+            "rr_hi95": 1.2514455170716399,
+            "se_log_rr": 0.0008894075349459176
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 6,
+            "log_rr": 0.2509948119232028,
+            "rr": 1.2853034160610672,
+            "rr_lo95": 1.283030586668438,
+            "rr_hi95": 1.2875802716659335,
+            "se_log_rr": 0.0009030033745201325
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 7,
+            "log_rr": 0.27130718899746625,
+            "rr": 1.3116779415344861,
+            "rr_lo95": 1.3092867362464724,
+            "rr_hi95": 1.314073513981023,
+            "se_log_rr": 0.0009309572515820347
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 8,
+            "log_rr": 0.28213879316506085,
+            "rr": 1.3259627417816975,
+            "rr_lo95": 1.3234889449954768,
+            "rr_hi95": 1.3284411624603676,
+            "se_log_rr": 0.000952756821750216
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 9,
+            "log_rr": 0.28215374929228876,
+            "rr": 1.3259825731974633,
+            "rr_lo95": 1.3235013129044604,
+            "rr_hi95": 1.328468485282332,
+            "se_log_rr": 0.0009556197007442173
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 10,
+            "log_rr": 0.27112744199497857,
+            "rr": 1.311442192544488,
+            "rr_lo95": 1.3090268041869326,
+            "rr_hi95": 1.3138620377251575,
+            "se_log_rr": 0.0009405502215749353
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 11,
+            "log_rr": 0.25055770850072745,
+            "rr": 1.284741728305751,
+            "rr_lo95": 1.282422161502288,
+            "rr_hi95": 1.2870654905998389,
+            "se_log_rr": 0.0009219923803887806
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 12,
+            "log_rr": 0.22209055400373615,
+            "rr": 1.2486844461208138,
+            "rr_lo95": 1.2464463459571906,
+            "rr_hi95": 1.250926564983163,
+            "se_log_rr": 0.0009152932170592396
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 13,
+            "log_rr": 0.18737198369820462,
+            "rr": 1.2060758421688698,
+            "rr_lo95": 1.2038788014371429,
+            "rr_hi95": 1.2082768924304355,
+            "se_log_rr": 0.0009302577227796556
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 14,
+            "log_rr": 0.14804800277833458,
+            "rr": 1.159568557539449,
+            "rr_lo95": 1.1573734009381285,
+            "rr_hi95": 1.1617678776307032,
+            "se_log_rr": 0.0009667727659987254
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 15,
+            "log_rr": 0.10576461643832565,
+            "rr": 1.1115602027113545,
+            "rr_lo95": 1.10935116939589,
+            "rr_hi95": 1.1137736348396776,
+            "se_log_rr": 0.0010149510690482726
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 16,
+            "log_rr": 0.0621678298723788,
+            "rr": 1.064140924377646,
+            "rr_lo95": 1.0619338383898647,
+            "rr_hi95": 1.0663525974954173,
+            "se_log_rr": 0.0010592898271547884
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 17,
+            "log_rr": 0.01890364827469483,
+            "rr": 1.0190834534378779,
+            "rr_lo95": 1.0169218862225586,
+            "rr_hi95": 1.0212496152763333,
+            "se_log_rr": 0.0010833378565863307
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 18,
+            "log_rr": -0.022477607815285114,
+            "rr": 0.9777731314247737,
+            "rr_lo95": 0.9757171148854232,
+            "rr_hi95": 0.9798334803714845,
+            "se_log_rr": 0.0010739633019324877
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 19,
+            "log_rr": -0.06153795196969747,
+            "rr": 0.9403172581701381,
+            "rr_lo95": 0.9384155148744987,
+            "rr_hi95": 0.9422228554382505,
+            "se_log_rr": 0.0010329063685596445
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 20,
+            "log_rr": -0.09855703267137375,
+            "rr": 0.9061440113269086,
+            "rr_lo95": 0.9044123408859699,
+            "rr_hi95": 0.9078789973821754,
+            "se_log_rr": 0.0009759492935171892
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 21,
+            "log_rr": -0.13382645898499088,
+            "rr": 0.8747418550214129,
+            "rr_lo95": 0.8731523545740956,
+            "rr_hi95": 0.8763342490206502,
+            "se_log_rr": 0.0009279392712397975
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 22,
+            "log_rr": -0.16763783997522494,
+            "rr": 0.8456600434953202,
+            "rr_lo95": 0.8441353405069343,
+            "rr_hi95": 0.8471875004487296,
+            "se_log_rr": 0.0009207149059909413
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 23,
+            "log_rr": -0.2002827847067527,
+            "rr": 0.8184992612747768,
+            "rr_lo95": 0.8169251927494598,
+            "rr_hi95": 0.8200763627482074,
+            "se_log_rr": 0.0009821259947523382
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 24,
+            "log_rr": -0.232052902244251,
+            "rr": 0.7929041757867594,
+            "rr_lo95": 0.7911649434380275,
+            "rr_hi95": 0.7946472315217371,
+            "se_log_rr": 0.001120359950249003
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 25,
+            "log_rr": -0.26323980165239574,
+            "rr": 0.7685575738353396,
+            "rr_lo95": 0.766567324517069,
+            "rr_hi95": 0.7705529904653676,
+            "se_log_rr": 0.0013229332618696459
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 26,
+            "log_rr": -0.29413509199586435,
+            "rr": 0.7451758173548736,
+            "rr_lo95": 0.7428868297674698,
+            "rr_hi95": 0.747471857785275,
+            "se_log_rr": 0.0015696271030895938
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 0,
+            "log_rr": 0.011324956916360984,
+            "rr": 1.01138932700761,
+            "rr_lo95": 1.0094503407766213,
+            "rr_hi95": 1.013332037708691,
+            "se_log_rr": 0.000979077171373775
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 1,
+            "log_rr": 0.017552156022818066,
+            "rr": 1.0177071003213232,
+            "rr_lo95": 1.0161655572724664,
+            "rr_hi95": 1.0192509819211713,
+            "se_log_rr": 0.0007734030970017498
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 2,
+            "log_rr": 0.02391139935242592,
+            "rr": 1.0241995691254115,
+            "rr_lo95": 1.0230047870700496,
+            "rr_hi95": 1.0253957465839798,
+            "se_log_rr": 0.0005955270158272138
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 3,
+            "log_rr": 0.030534731128335102,
+            "rr": 1.0310056974181534,
+            "rr_lo95": 1.0300555450381699,
+            "rr_hi95": 1.0319567262455764,
+            "se_log_rr": 0.0004704097547381628
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 4,
+            "log_rr": 0.03755419557369616,
+            "rr": 1.0382682651013502,
+            "rr_lo95": 1.0373995953222876,
+            "rr_hi95": 1.0391376622637551,
+            "se_log_rr": 0.0004270422076609411
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 5,
+            "log_rr": 0.045101836911659726,
+            "rr": 1.0461343895797144,
+            "rr_lo95": 1.0451839389575965,
+            "rr_hi95": 1.04708570450557,
+            "se_log_rr": 0.000463749409704191
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 6,
+            "log_rr": 0.053309699365376495,
+            "rr": 1.0547562518836269,
+            "rr_lo95": 1.0536400247544915,
+            "rr_hi95": 1.0558736615447224,
+            "se_log_rr": 0.0005402245268900955
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 7,
+            "log_rr": 0.06230982715799739,
+            "rr": 1.0642920402291898,
+            "rr_lo95": 1.0630008758713896,
+            "rr_hi95": 1.0655847728880483,
+            "se_log_rr": 0.0006193386922089081
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 8,
+            "log_rr": 0.0722342645126722,
+            "rr": 1.0749071271650525,
+            "rr_lo95": 1.0734739091907572,
+            "rr_hi95": 1.0763422586593172,
+            "se_log_rr": 0.0006807300534284314
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 9,
+            "log_rr": 0.08320822224952697,
+            "rr": 1.0867680742837817,
+            "rr_lo95": 1.0852461101070199,
+            "rr_hi95": 1.0882921728841861,
+            "se_log_rr": 0.0007150160139402535
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 10,
+            "log_rr": 0.0949469070071593,
+            "rr": 1.0996004724962485,
+            "rr_lo95": 1.0980414223234887,
+            "rr_hi95": 1.1011617362808008,
+            "se_log_rr": 0.0007238976440411996
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 11,
+            "log_rr": 0.10653001894280029,
+            "rr": 1.1124113193562382,
+            "rr_lo95": 1.1108451119666598,
+            "rr_hi95": 1.1139797349794944,
+            "se_log_rr": 0.0007188424365051451
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 12,
+            "log_rr": 0.11698259098947758,
+            "rr": 1.1240998600539014,
+            "rr_lo95": 1.1225328819976284,
+            "rr_hi95": 1.1256690255028718,
+            "se_log_rr": 0.0007117128801850503
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 13,
+            "log_rr": 0.12532965608021818,
+            "rr": 1.1335220639223313,
+            "rr_lo95": 1.131943052753547,
+            "rr_hi95": 1.1351032777427994,
+            "se_log_rr": 0.0007112164895261958
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 14,
+            "log_rr": 0.13059624714804907,
+            "rr": 1.1395076089733518,
+            "rr_lo95": 1.1379003701710502,
+            "rr_hi95": 1.1411171179362363,
+            "se_log_rr": 0.0007201344166183614
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 15,
+            "log_rr": 0.1318073971259983,
+            "rr": 1.1408885596892395,
+            "rr_lo95": 1.13924768891016,
+            "rr_hi95": 1.142531793832265,
+            "se_log_rr": 0.0007343237615306098
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 16,
+            "log_rr": 0.12798813894709274,
+            "rr": 1.136539522061711,
+            "rr_lo95": 1.1348828238196453,
+            "rr_hi95": 1.1381986387464629,
+            "se_log_rr": 0.0007442511574765635
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 17,
+            "log_rr": 0.11816350554436,
+            "rr": 1.1254281100603025,
+            "rr_lo95": 1.123801742308888,
+            "rr_hi95": 1.1270568314938332,
+            "se_log_rr": 0.0007378344269686282
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 18,
+            "log_rr": 0.10144830219210103,
+            "rr": 1.1067726991905042,
+            "rr_lo95": 1.105247159947122,
+            "rr_hi95": 1.1083003440895873,
+            "se_log_rr": 0.0007037337109331465
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 19,
+            "log_rr": 0.07800093763192514,
+            "rr": 1.081123672365678,
+            "rr_lo95": 1.0797672909902083,
+            "rr_hi95": 1.0824817575994248,
+            "se_log_rr": 0.000640505621651258
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 20,
+            "log_rr": 0.04865311316499521,
+            "rr": 1.0498561063059542,
+            "rr_lo95": 1.0487095187752855,
+            "rr_hi95": 1.0510039474373027,
+            "se_log_rr": 0.0005575176580755289
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 21,
+            "log_rr": 0.014247751635133088,
+            "rr": 1.014349734615575,
+            "rr_lo95": 1.013406398959069,
+            "rr_hi95": 1.0152939483819505,
+            "se_log_rr": 0.0004747057390686696
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 22,
+            "log_rr": -0.024372224113839158,
+            "rr": 0.9759223802989287,
+            "rr_lo95": 0.9751013786010037,
+            "rr_hi95": 0.9767440732519405,
+            "se_log_rr": 0.0004293934813684828
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 23,
+            "log_rr": -0.06636389123809933,
+            "rr": 0.9357902764446138,
+            "rr_lo95": 0.9349367279187568,
+            "rr_hi95": 0.9366446042158081,
+            "se_log_rr": 0.0004655772552247777
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 24,
+            "log_rr": -0.11088432689382582,
+            "rr": 0.8950422752614461,
+            "rr_lo95": 0.8940104140339418,
+            "rr_hi95": 0.8960753274567245,
+            "se_log_rr": 0.0005885347832157153
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 25,
+            "log_rr": -0.15709060823719617,
+            "rr": 0.8546266190979824,
+            "rr_lo95": 0.8533413533217268,
+            "rr_hi95": 0.8559138206858674,
+            "se_log_rr": 0.0007678691631166914
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "exposure_value": 32.900000000000006,
+            "lag_weeks": 26,
+            "log_rr": -0.20413981242438872,
+            "rr": 0.8153483673859389,
+            "rr_lo95": 0.813789238899985,
+            "rr_hi95": 0.816910482986393,
+            "se_log_rr": 0.0009765583424168734
+          }
+        ],
+        "peak_lag_by_exposure_level": [
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "peak_lag_weeks": 14,
+            "peak_rr": 1.1464998843804262,
+            "peak_rr_lo95": 1.144851823532585,
+            "peak_rr_hi95": 1.148150317679009,
+            "local_maxima_lags": [
+              14
+            ]
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "peak_lag_weeks": 9,
+            "peak_rr": 1.3259825731974633,
+            "peak_rr_lo95": 1.3235013129044604,
+            "peak_rr_hi95": 1.328468485282332,
+            "local_maxima_lags": [
+              9
+            ]
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (32.9mm)",
+            "peak_lag_weeks": 15,
+            "peak_rr": 1.1408885596892395,
+            "peak_rr_lo95": 1.13924768891016,
+            "peak_rr_hi95": 1.142531793832265,
+            "local_maxima_lags": [
+              15
+            ]
+          }
+        ]
+      }
+    },
+    "malaria": {
+      "category": "Malaria",
+      "n_joined_full_lag_history": 12812,
+      "n_districts": 135,
+      "value_status_counts": {
+        "reported": 12070,
+        "zero": 450,
+        "not_reported": 290,
+        "rank_censored": 2
+      },
+      "date_range": [
+        "2021-07-05",
+        "2026-03-16"
+      ],
+      "design_matrix_shape": [
+        12812,
+        21
+      ],
+      "column_names": [
+        "intercept",
+        "season_sin1",
+        "season_cos1",
+        "season_sin2",
+        "season_cos2",
+        "trend_0",
+        "trend_1",
+        "trend_2",
+        "precip_cb_e0_l0",
+        "precip_cb_e0_l1",
+        "precip_cb_e0_l2",
+        "precip_cb_e1_l0",
+        "precip_cb_e1_l1",
+        "precip_cb_e1_l2",
+        "precip_cb_e2_l0",
+        "precip_cb_e2_l1",
+        "precip_cb_e2_l2",
+        "temp_cb_e0_l0",
+        "temp_cb_e0_l1",
+        "temp_cb_e1_l0",
+        "temp_cb_e1_l1"
+      ],
+      "baseline_complete_case": {
+        "note": "Fit ONLY on value_status in (reported, zero). This is a complete-case analysis over a range-truncated sample: dengue/malaria only has a row here when the value was large enough to make the source table's top-N. Estimates below are BIASED (see docs/FINDING-rank-censoring.md) and are not presented as the platform's unbiased effect size.",
+        "n_obs": 12520,
+        "n_districts": 133,
+        "pearson_dispersion": 1202.045801696823,
+        "family": "Poisson GLM, cluster-robust (sandwich) SE clustered by district (pcode) -- quasi-Poisson-equivalent, see module docstring",
+        "aic": 11000264.166007796,
+        "deviance": 10918077.97737543,
+        "coef": {
+          "intercept": 4.115003513268313,
+          "season_sin1": 1.899844822343128,
+          "season_cos1": -0.7903437592214154,
+          "season_sin2": -0.23677826469952443,
+          "season_cos2": -0.443291242666914,
+          "trend_0": 1.7416160978024577,
+          "trend_1": 1.5745286155387537,
+          "trend_2": 1.9206434182095289,
+          "precip_cb_e0_l0": -0.021323809945841685,
+          "precip_cb_e0_l1": -0.03503817527463746,
+          "precip_cb_e0_l2": 0.09123978570376273,
+          "precip_cb_e1_l0": 0.06230774875926473,
+          "precip_cb_e1_l1": -0.005719733994898505,
+          "precip_cb_e1_l2": 0.17154429306240676,
+          "precip_cb_e2_l0": -0.1012957730611121,
+          "precip_cb_e2_l1": 0.2690011946279202,
+          "precip_cb_e2_l2": -0.743186132875282,
+          "temp_cb_e0_l0": 0.25267870609499976,
+          "temp_cb_e0_l1": -0.68647001967966,
+          "temp_cb_e1_l0": 0.8906163410021557,
+          "temp_cb_e1_l1": -0.6170656226110404
+        },
+        "coef_se_cluster_robust": {
+          "intercept": 0.9867576576782273,
+          "season_sin1": 0.24219073499528337,
+          "season_cos1": 0.10926783766932029,
+          "season_sin2": 0.05031791265554118,
+          "season_cos2": 0.046984840310683104,
+          "trend_0": 0.27416128444621535,
+          "trend_1": 0.2300006296225877,
+          "trend_2": 0.28090369849978697,
+          "precip_cb_e0_l0": 0.047284518878732515,
+          "precip_cb_e0_l1": 0.04234554489447399,
+          "precip_cb_e0_l2": 0.06008094038556253,
+          "precip_cb_e1_l0": 0.057141790087896424,
+          "precip_cb_e1_l1": 0.0546091569813466,
+          "precip_cb_e1_l2": 0.07689609474769853,
+          "precip_cb_e2_l0": 0.21243821021816336,
+          "precip_cb_e2_l1": 0.2203391472999668,
+          "precip_cb_e2_l2": 0.34087044522703075,
+          "temp_cb_e0_l0": 0.1756695251922357,
+          "temp_cb_e0_l1": 0.1090681082727114,
+          "temp_cb_e1_l0": 0.15038743156707632,
+          "temp_cb_e1_l1": 0.10448502885047142
+        },
+        "negbin_robustness_check": {
+          "converged": false,
+          "aic": NaN,
+          "alpha": 0.0,
+          "note": "Negative-binomial GLM fit on the same complete-case data as a robustness check against the Poisson dispersion assumption; compare AIC to baseline_complete_case.aic (lower is better fit). A large alpha and large AIC gap both corroborate the measured Poisson pearson_dispersion far above 1."
+        },
+        "lag_response_surface_precip": [
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 0,
+            "log_rr": 0.0205599786810913,
+            "rr": 1.0207727910128435,
+            "rr_lo95": 0.9355185094804613,
+            "rr_hi95": 1.1137963389423589,
+            "se_log_rr": 0.04449710535183382
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 1,
+            "log_rr": 0.010143165703190474,
+            "rr": 1.0101947819782957,
+            "rr_lo95": 0.9398954223753849,
+            "rr_hi95": 1.0857521733184925,
+            "se_log_rr": 0.03680093285840438
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 2,
+            "log_rr": 0.00015358143282148684,
+            "rr": 1.0001535932270536,
+            "rr_lo95": 0.942436078054917,
+            "rr_hi95": 1.061405896206254,
+            "se_log_rr": 0.030326920961828267
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 3,
+            "log_rr": -0.008981545422483903,
+            "rr": 0.9910586681731364,
+            "rr_lo95": 0.9421262926659782,
+            "rr_hi95": 1.0425325048319602,
+            "se_log_rr": 0.025833877205179958
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 4,
+            "log_rr": -0.016834986155193854,
+            "rr": 0.9833059303403338,
+            "rr_lo95": 0.9380271700757694,
+            "rr_hi95": 1.0307703054745936,
+            "se_log_rr": 0.024051723609482125
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 5,
+            "log_rr": -0.022979512057776555,
+            "rr": 0.9772825060756889,
+            "rr_lo95": 0.9305315202798293,
+            "rr_hi95": 1.0263823157697733,
+            "se_log_rr": 0.025010110639747507
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 6,
+            "log_rr": -0.026987894422700186,
+            "rr": 0.9733730246954077,
+            "rr_lo95": 0.9217145061128211,
+            "rr_hi95": 1.0279268026283126,
+            "se_log_rr": 0.027822375128375227
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 7,
+            "log_rr": -0.02843290454243294,
+            "rr": 0.9719675065629768,
+            "rr_lo95": 0.9139700643939186,
+            "rr_hi95": 1.0336452698160563,
+            "se_log_rr": 0.031390079503147525
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 8,
+            "log_rr": -0.026887313709442986,
+            "rr": 0.9734709321722161,
+            "rr_lo95": 0.9090899643354947,
+            "rr_hi95": 1.0424113046687644,
+            "se_log_rr": 0.034910155778764156
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 9,
+            "log_rr": -0.021932561435444947,
+            "rr": 0.9783062083930006,
+            "rr_lo95": 0.9082883885346846,
+            "rr_hi95": 1.053721537632253,
+            "se_log_rr": 0.03788815349690413
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 10,
+            "log_rr": -0.013670180386937084,
+            "rr": 0.9864228322135772,
+            "rr_lo95": 0.9118454757647754,
+            "rr_hi95": 1.067099667403804,
+            "se_log_rr": 0.040109468033141735
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 11,
+            "log_rr": -0.0030078476203325225,
+            "rr": 0.9969966714213228,
+            "rr_lo95": 0.9189708959981575,
+            "rr_hi95": 1.081647272132098,
+            "se_log_rr": 0.041578050364928905
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 12,
+            "log_rr": 0.009077414053984524,
+            "rr": 1.0091187387226703,
+            "rr_lo95": 0.9287669665322899,
+            "rr_hi95": 1.0964221010608364,
+            "se_log_rr": 0.04233409644589695
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 13,
+            "log_rr": 0.021608581825629858,
+            "rr": 1.0218437379724021,
+            "rr_lo95": 0.9403233484658036,
+            "rr_hi95": 1.1104314558784816,
+            "se_log_rr": 0.04241839641038462
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 14,
+            "log_rr": 0.03360863288421918,
+            "rr": 1.034179783556957,
+            "rr_lo95": 0.9527150927729381,
+            "rr_hi95": 1.122610351017937,
+            "se_log_rr": 0.041861230191136384
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 15,
+            "log_rr": 0.04410054441936826,
+            "rr": 1.0450874273147006,
+            "rr_lo95": 0.9649979676982428,
+            "rr_hi95": 1.1318238662579192,
+            "se_log_rr": 0.04067848371271467
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 16,
+            "log_rr": 0.05210729362069289,
+            "rr": 1.053488769074135,
+            "rr_lo95": 0.9762025181038894,
+            "rr_hi95": 1.136893796095725,
+            "se_log_rr": 0.038873729416948055
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 17,
+            "log_rr": 0.056651857677808795,
+            "rr": 1.058287311651994,
+            "rr_lo95": 0.9853228369408602,
+            "rr_hi95": 1.1366549033622224,
+            "se_log_rr": 0.03644785507539023
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 18,
+            "log_rr": 0.056832612146417535,
+            "rr": 1.0584786191019642,
+            "rr_lo95": 0.9913442120677052,
+            "rr_hi95": 1.1301594072548875,
+            "se_log_rr": 0.03343167295703175
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 19,
+            "log_rr": 0.05262443858796759,
+            "rr": 1.054033716385377,
+            "rr_lo95": 0.9937484551294493,
+            "rr_hi95": 1.1179761533641308,
+            "se_log_rr": 0.030048778668106662
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 20,
+            "log_rr": 0.04456770630955061,
+            "rr": 1.0455757663904723,
+            "rr_lo95": 0.9920940439871159,
+            "rr_hi95": 1.1019405769935469,
+            "se_log_rr": 0.026788306170363367
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 21,
+            "log_rr": 0.03321220941401914,
+            "rr": 1.033769891669099,
+            "rr_lo95": 0.985445039081723,
+            "rr_hi95": 1.0844645277400549,
+            "se_log_rr": 0.024425578028422254
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 22,
+            "log_rr": 0.019107742004225478,
+            "rr": 1.0192914632066157,
+            "rr_lo95": 0.9725608929907075,
+            "rr_hi95": 1.0682673902001223,
+            "se_log_rr": 0.023944047221184577
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 23,
+            "log_rr": 0.002804098183022144,
+            "rr": 1.0028080333436649,
+            "rr_lo95": 0.9529407311770073,
+            "rr_hi95": 1.0552848869168503,
+            "se_log_rr": 0.026023809838977775
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 24,
+            "log_rr": -0.015148927946738444,
+            "rr": 0.9849652398287093,
+            "rr_lo95": 0.927757674629532,
+            "rr_hi95": 1.0457003484861769,
+            "se_log_rr": 0.030528458584413366
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 25,
+            "log_rr": -0.03420154228220393,
+            "rr": 0.9663767192399548,
+            "rr_lo95": 0.8991400962114539,
+            "rr_hi95": 1.0386412166734846,
+            "se_log_rr": 0.036793305490598734
+          },
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "exposure_value": 35.0,
+            "lag_weeks": 26,
+            "log_rr": -0.05380395072052191,
+            "rr": 0.9476178680922503,
+            "rr_lo95": 0.8690461039998436,
+            "rr_hi95": 1.0332934234382842,
+            "se_log_rr": 0.04416079097886015
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 0,
+            "log_rr": -0.12258565410396093,
+            "rr": 0.884630129497212,
+            "rr_lo95": 0.8049816356822314,
+            "rr_hi95": 0.9721594025570739,
+            "se_log_rr": 0.048137837008639286
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 1,
+            "log_rr": -0.09554625199188001,
+            "rr": 0.9088763233411737,
+            "rr_lo95": 0.841417738220148,
+            "rr_hi95": 0.9817432336018106,
+            "se_log_rr": 0.03934733380797322
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 2,
+            "log_rr": -0.06896658694640355,
+            "rr": 0.9333578658935902,
+            "rr_lo95": 0.8770715243460346,
+            "rr_hi95": 0.9932564011526794,
+            "se_log_rr": 0.031734769026685046
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 3,
+            "log_rr": -0.04330639603413594,
+            "rr": 0.957617934775125,
+            "rr_lo95": 0.9098031551100765,
+            "rr_hi95": 1.0079456241191256,
+            "se_log_rr": 0.026132969337755635
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 4,
+            "log_rr": -0.01902541632168163,
+            "rr": 0.9811544245894209,
+            "rr_lo95": 0.9370141281225234,
+            "rr_hi95": 1.0273740555228004,
+            "se_log_rr": 0.02348546045751361
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 5,
+            "log_rr": 0.0034166151243549547,
+            "rr": 1.0034224584066627,
+            "rr_lo95": 0.9572452601924923,
+            "rr_hi95": 1.0518272295570332,
+            "se_log_rr": 0.02403686492080141
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 6,
+            "log_rr": 0.023559961237369417,
+            "rr": 1.0238396896007913,
+            "rr_lo95": 0.971448899217654,
+            "rr_hi95": 1.0790559450384267,
+            "se_log_rr": 0.02679927176751449
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 7,
+            "log_rr": 0.04094488495075732,
+            "rr": 1.0417946853977504,
+            "rr_lo95": 0.9815004731576503,
+            "rr_hi95": 1.1057928102992054,
+            "se_log_rr": 0.030417177622672147
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 8,
+            "log_rr": 0.055111649197914184,
+            "rr": 1.0566585831731081,
+            "rr_lo95": 0.9886670303827909,
+            "rr_hi95": 1.1293259783944696,
+            "se_log_rr": 0.03393332972696839
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 9,
+            "log_rr": 0.06560642028888165,
+            "rr": 1.0678063675292127,
+            "rr_lo95": 0.9934619698824246,
+            "rr_hi95": 1.1477142287297368,
+            "se_log_rr": 0.036819345378790086
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 10,
+            "log_rr": 0.07232956713246141,
+            "rr": 1.0750095735119265,
+            "rr_lo95": 0.9960191926693625,
+            "rr_hi95": 1.1602643720600685,
+            "se_log_rr": 0.03893791784046101
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 11,
+            "log_rr": 0.07573047266553351,
+            "rr": 1.078671803437771,
+            "rr_lo95": 0.99648654171591,
+            "rr_hi95": 1.1676352974402804,
+            "se_log_rr": 0.04043373348956595
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 12,
+            "log_rr": 0.076305746838146,
+            "rr": 1.0792925139892704,
+            "rr_lo95": 0.9950652859756199,
+            "rr_hi95": 1.170649149529089,
+            "se_log_rr": 0.04145544733079005
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 13,
+            "log_rr": 0.07455199960034689,
+            "rr": 1.0774013665061275,
+            "rr_lo95": 0.992079255041674,
+            "rr_hi95": 1.1700614629831259,
+            "se_log_rr": 0.04209402055803393
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 14,
+            "log_rr": 0.0709658409021842,
+            "rr": 1.0735445539285935,
+            "rr_lo95": 0.9880115622703732,
+            "rr_hi95": 1.1664822085901432,
+            "se_log_rr": 0.04236057117455234
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 15,
+            "log_rr": 0.06604388069370602,
+            "rr": 1.0682735927238363,
+            "rr_lo95": 0.9835044578418993,
+            "rr_hi95": 1.1603490556771274,
+            "se_log_rr": 0.04218213736056245
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 16,
+            "log_rr": 0.06028272892496034,
+            "rr": 1.0621368008939425,
+            "rr_lo95": 0.9793296938036199,
+            "rr_hi95": 1.1519456531861656,
+            "se_log_rr": 0.04141308988889716
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 17,
+            "log_rr": 0.054178995545995236,
+            "rr": 1.0556735461072908,
+            "rr_lo95": 0.9763380429915487,
+            "rr_hi95": 1.1414557119335655,
+            "se_log_rr": 0.0398598941623165
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 18,
+            "log_rr": 0.04820294567557515,
+            "rr": 1.0493836015794389,
+            "rr_lo95": 0.9753311993878807,
+            "rr_hi95": 1.1290584613257044,
+            "se_log_rr": 0.037337305950073306
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 19,
+            "log_rr": 0.04251858576879353,
+            "rr": 1.0434354492434725,
+            "rr_lo95": 0.9763100016154801,
+            "rr_hi95": 1.1151760556958166,
+            "se_log_rr": 0.03392535926726018
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 20,
+            "log_rr": 0.03709233604611715,
+            "rr": 1.0377888417325778,
+            "rr_lo95": 0.9784808832524861,
+            "rr_hi95": 1.1006915908716186,
+            "se_log_rr": 0.03002365569971161
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 21,
+            "log_rr": 0.031887323624102425,
+            "rr": 1.0324011715287271,
+            "rr_lo95": 0.9804332970521175,
+            "rr_hi95": 1.0871236035930245,
+            "se_log_rr": 0.026351014697726556
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 22,
+            "log_rr": 0.02686667561930573,
+            "rr": 1.027230838717967,
+            "rr_lo95": 0.979890797434458,
+            "rr_hi95": 1.0768579506777103,
+            "se_log_rr": 0.024071847109729604
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 23,
+            "log_rr": 0.021993519148283486,
+            "rr": 1.0222371594815207,
+            "rr_lo95": 0.9742327027580187,
+            "rr_hi95": 1.0726069934488731,
+            "se_log_rr": 0.024540106371155515
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 24,
+            "log_rr": 0.01723098132759207,
+            "rr": 1.0173802910377934,
+            "rr_lo95": 0.9625106586430868,
+            "rr_hi95": 1.075377864439797,
+            "se_log_rr": 0.028286285864392715
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 25,
+            "log_rr": 0.012542189273787807,
+            "rr": 1.0126211723913325,
+            "rr_lo95": 0.9461673194583279,
+            "rr_hi95": 1.0837423970236362,
+            "se_log_rr": 0.034631655296139874
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "exposure_value": 85.0,
+            "lag_weeks": 26,
+            "log_rr": 0.007890270103427272,
+            "rr": 1.007921480316248,
+            "rr_lo95": 0.9272265304728529,
+            "rr_hi95": 1.095639174565918,
+            "se_log_rr": 0.042575328536188596
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 0,
+            "log_rr": 0.02488182021351791,
+            "rr": 1.0251939561621386,
+            "rr_lo95": 0.9394879851249209,
+            "rr_hi95": 1.1187185620171882,
+            "se_log_rr": 0.04454187194303428
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 1,
+            "log_rr": 0.013465331064017122,
+            "rr": 1.0135563969192447,
+            "rr_lo95": 0.9428914902495946,
+            "rr_hi95": 1.0895172778195124,
+            "se_log_rr": 0.03687214423360821
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 2,
+            "log_rr": 0.00249744840875879,
+            "rr": 1.0025005696308589,
+            "rr_lo95": 0.9444418487425039,
+            "rr_hi95": 1.0641283986391896,
+            "se_log_rr": 0.03043806665447662
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 3,
+            "log_rr": -0.007573221258014684,
+            "rr": 0.9924553833269312,
+            "rr_lo95": 0.9431561813798585,
+            "rr_hi95": 1.0443314769496357,
+            "se_log_rr": 0.025994983153382147
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 4,
+            "log_rr": -0.016298071442060857,
+            "rr": 0.983834023519657,
+            "rr_lo95": 0.9381559198488674,
+            "rr_hi95": 1.0317361595829464,
+            "se_log_rr": 0.024255635967431945
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 5,
+            "log_rr": -0.023228495649137315,
+            "rr": 0.9770392090572918,
+            "rr_lo95": 0.9298984568731726,
+            "rr_hi95": 1.026569738856439,
+            "se_log_rr": 0.025230300665724237
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 6,
+            "log_rr": -0.027915887385001573,
+            "rr": 0.9724701603694599,
+            "rr_lo95": 0.9204780483993902,
+            "rr_hi95": 1.027398985183262,
+            "se_log_rr": 0.028033795246540708
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 7,
+            "log_rr": -0.029911640155411263,
+            "rr": 0.9705312857535043,
+            "rr_lo95": 0.9122798204645385,
+            "rr_hi95": 1.0325022602678127,
+            "se_log_rr": 0.03158003833032351
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 8,
+            "log_rr": -0.028767147466123896,
+            "rr": 0.9716426875890963,
+            "rr_lo95": 0.9070909883029218,
+            "rr_hi95": 1.0407881067274862,
+            "se_log_rr": 0.03507416763677304
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 9,
+            "log_rr": -0.02404280963488064,
+            "rr": 0.9762439162177249,
+            "rr_lo95": 0.9061291611172784,
+            "rr_hi95": 1.0517840335002404,
+            "se_log_rr": 0.038025822206971344
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 10,
+            "log_rr": -0.015839435698435787,
+            "rr": 0.9842853484576005,
+            "rr_lo95": 0.9096647907771023,
+            "rr_hi95": 1.0650270924091336,
+            "se_log_rr": 0.04022432317248829
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 11,
+            "log_rr": -0.0050954682080142435,
+            "rr": 0.9949174916685585,
+            "rr_lo95": 0.9168748997491136,
+            "rr_hi95": 1.0796029158382607,
+            "se_log_rr": 0.041677944498283666
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 12,
+            "log_rr": 0.007178595789290788,
+            "rr": 1.007204423673702,
+            "rr_lo95": 0.9268313750302792,
+            "rr_hi95": 1.0945472697606213,
+            "se_log_rr": 0.04242970903612792
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 13,
+            "log_rr": 0.01997225924638603,
+            "rr": 1.0201730392652895,
+            "rr_lo95": 0.938595980460394,
+            "rr_hi95": 1.108840280280419,
+            "se_log_rr": 0.04252164151097313
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 14,
+            "log_rr": 0.03227502511617818,
+            "rr": 1.0328015126047512,
+            "rr_lo95": 0.9512171949114019,
+            "rr_hi95": 1.1213831816171218,
+            "se_log_rr": 0.04198361316968852
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 15,
+            "log_rr": 0.04307639635157401,
+            "rr": 1.0440176509435475,
+            "rr_lo95": 0.9637250280036251,
+            "rr_hi95": 1.130999843118719,
+            "se_log_rr": 0.04082941942457146
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 16,
+            "log_rr": 0.05136587590548024,
+            "rr": 1.0527079833179283,
+            "rr_lo95": 0.9751250856563725,
+            "rr_hi95": 1.1364635311328866,
+            "se_log_rr": 0.039058877111079575
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 17,
+            "log_rr": 0.05613296673080357,
+            "rr": 1.057738318392781,
+            "rr_lo95": 0.9843878282201497,
+            "rr_hi95": 1.1365544332453656,
+            "se_log_rr": 0.03666749588834935
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 18,
+            "log_rr": 0.056444820550818404,
+            "rr": 1.0580682295673043,
+            "rr_lo95": 0.9904788960230455,
+            "rr_hi95": 1.1302697946566265,
+            "se_log_rr": 0.033679357147434294
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 19,
+            "log_rr": 0.05227125604432248,
+            "rr": 1.0536615158075786,
+            "rr_lo95": 0.9928824203250821,
+            "rr_hi95": 1.1181611912621336,
+            "se_log_rr": 0.03031341149326093
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 20,
+            "log_rr": 0.044164457667870735,
+            "rr": 1.0451542243817356,
+            "rr_lo95": 0.9911754257751746,
+            "rr_hi95": 1.1020726748634715,
+            "se_log_rr": 0.0270552035920096
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 21,
+            "log_rr": 0.03268631597431399,
+            "rr": 1.0332263817915712,
+            "rr_lo95": 0.9844464896889623,
+            "rr_hi95": 1.0844233457192765,
+            "se_log_rr": 0.024674515884464576
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 22,
+            "log_rr": 0.018398721516503055,
+            "rr": 1.0185690208197333,
+            "rr_lo95": 0.9714751346813435,
+            "rr_hi95": 1.0679458620564468,
+            "se_log_rr": 0.024152207539942253
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 23,
+            "log_rr": 0.001863564847288765,
+            "rr": 1.0018653023634159,
+            "rr_lo95": 0.9517509699424368,
+            "rr_hi95": 1.0546183989079054,
+            "se_log_rr": 0.026181341557457282
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 24,
+            "log_rr": -0.016357263480477946,
+            "rr": 0.9837757901018351,
+            "rr_lo95": 0.9264206864861262,
+            "rr_hi95": 1.0446817728794138,
+            "se_log_rr": 0.030647744367432575
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 25,
+            "log_rr": -0.035701872913946386,
+            "rr": 0.9649279217556681,
+            "rr_lo95": 0.8976111321717873,
+            "rr_hi95": 1.037293167176896,
+            "se_log_rr": 0.03689615776759965
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "exposure_value": 33.099999999999994,
+            "lag_weeks": 26,
+            "log_rr": -0.055608372900265685,
+            "rr": 0.9459095071588495,
+            "rr_lo95": 0.867300688050484,
+            "rr_hi95": 1.0316431291490178,
+            "se_log_rr": 0.044265905646484
+          }
+        ],
+        "peak_lag_by_exposure_level": [
+          {
+            "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+            "peak_lag_weeks": 18,
+            "peak_rr": 1.0584786191019642,
+            "peak_rr_lo95": 0.9913442120677052,
+            "peak_rr_hi95": 1.1301594072548875,
+            "local_maxima_lags": [
+              0,
+              18
+            ]
+          },
+          {
+            "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+            "peak_lag_weeks": 12,
+            "peak_rr": 1.0792925139892704,
+            "peak_rr_lo95": 0.9950652859756199,
+            "peak_rr_hi95": 1.170649149529089,
+            "local_maxima_lags": [
+              12
+            ]
+          },
+          {
+            "exposure_level": "90th_pct_within_sample (33.1mm)",
+            "peak_lag_weeks": 18,
+            "peak_rr": 1.0580682295673043,
+            "peak_rr_lo95": 0.9904788960230455,
+            "peak_rr_hi95": 1.1302697946566265,
+            "local_maxima_lags": [
+              0,
+              18
+            ]
+          }
+        ]
+      },
+      "censored_likelihood": {
+        "attempted": false,
+        "note": "Not attempted: rank-censoring for this category is negligible (see value_status_counts) -- the complete-case baseline already covers effectively the whole panel, so a censored-likelihood correction would not change the estimate materially."
+      }
+    }
+  }
+}
