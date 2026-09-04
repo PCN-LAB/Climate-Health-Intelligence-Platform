@@ -1,0 +1,165 @@
+raw_string,source,province_context,frequency,matched_pcode,matched_name,match_method,match_score,needs_review,note
+Bagh,synthetic,Azad Kashmir,1,PK101,Bagh,exact,,False,synthetic-generator direct gazetteer match
+Bhimber,synthetic,Azad Kashmir,1,PK102,Bhimber,exact,,False,synthetic-generator direct gazetteer match
+Haveli,synthetic,Azad Kashmir,1,PK104,Haveli,exact,,False,synthetic-generator direct gazetteer match
+Jhelum Valley,synthetic,Azad Kashmir,1,PK103,Jhelum Valley,exact,,False,synthetic-generator direct gazetteer match
+Kotli,synthetic,Azad Kashmir,1,PK105,Kotli,exact,,False,synthetic-generator direct gazetteer match
+Mirpur,synthetic,Azad Kashmir,1,PK106,Mirpur,exact,,False,synthetic-generator direct gazetteer match
+Muzaffarabad,synthetic,Azad Kashmir,1,PK107,Muzaffarabad,exact,,False,synthetic-generator direct gazetteer match
+Neelum,synthetic,Azad Kashmir,1,PK108,Neelum,exact,,False,synthetic-generator direct gazetteer match
+Poonch,synthetic,Azad Kashmir,1,PK109,Poonch,exact,,False,synthetic-generator direct gazetteer match
+Sudhnoti,synthetic,Azad Kashmir,1,PK110,Sudhnoti,exact,,False,synthetic-generator direct gazetteer match
+Awaran,synthetic,Balochistan,1,PK201,Awaran,exact,,False,synthetic-generator direct gazetteer match
+Barkhan,synthetic,Balochistan,1,PK202,Barkhan,exact,,False,synthetic-generator direct gazetteer match
+Chagai,synthetic,Balochistan,1,PK203,Chagai,exact,,False,synthetic-generator direct gazetteer match
+Chaman,synthetic,Balochistan,1,PK235,Chaman,exact,,False,synthetic-generator direct gazetteer match
+Dera Bugti,synthetic,Balochistan,1,PK204,Dera Bugti,exact,,False,synthetic-generator direct gazetteer match
+Duki,synthetic,Balochistan,1,PK234,Duki,exact,,False,synthetic-generator direct gazetteer match
+Gwadar,synthetic,Balochistan,1,PK205,Gwadar,exact,,False,synthetic-generator direct gazetteer match
+Harnai,synthetic,Balochistan,1,PK206,Harnai,exact,,False,synthetic-generator direct gazetteer match
+Jaffarabad,synthetic,Balochistan,1,PK207,Jaffarabad,exact,,False,synthetic-generator direct gazetteer match
+Jhal Magsi,synthetic,Balochistan,1,PK208,Jhal Magsi,exact,,False,synthetic-generator direct gazetteer match
+Kachhi,synthetic,Balochistan,1,PK209,Kachhi,exact,,False,synthetic-generator direct gazetteer match
+Kalat,synthetic,Balochistan,1,PK210,Kalat,exact,,False,synthetic-generator direct gazetteer match
+Kech,synthetic,Balochistan,1,PK211,Kech,exact,,False,synthetic-generator direct gazetteer match
+Kharan,synthetic,Balochistan,1,PK212,Kharan,exact,,False,synthetic-generator direct gazetteer match
+Khuzdar,synthetic,Balochistan,1,PK213,Khuzdar,exact,,False,synthetic-generator direct gazetteer match
+Killa Abdullah,synthetic,Balochistan,1,PK214,Killa Abdullah,exact,,False,synthetic-generator direct gazetteer match
+Killa Saifullah,synthetic,Balochistan,1,PK215,Killa Saifullah,exact,,False,synthetic-generator direct gazetteer match
+Kohlu,synthetic,Balochistan,1,PK216,Kohlu,exact,,False,synthetic-generator direct gazetteer match
+Lasbela,synthetic,Balochistan,1,PK217,Lasbela,exact,,False,synthetic-generator direct gazetteer match
+Lehri,synthetic,Balochistan,1,PK218,Lehri,exact,,False,synthetic-generator direct gazetteer match
+Loralai,synthetic,Balochistan,1,PK219,Loralai,exact,,False,synthetic-generator direct gazetteer match
+Mastung,synthetic,Balochistan,1,PK220,Mastung,exact,,False,synthetic-generator direct gazetteer match
+Musakhel,synthetic,Balochistan,1,PK221,Musakhel,exact,,False,synthetic-generator direct gazetteer match
+Nasirabad,synthetic,Balochistan,1,PK222,Nasirabad,exact,,False,synthetic-generator direct gazetteer match
+Nushki,synthetic,Balochistan,1,PK223,Nushki,exact,,False,synthetic-generator direct gazetteer match
+Panjgur,synthetic,Balochistan,1,PK224,Panjgur,exact,,False,synthetic-generator direct gazetteer match
+Pishin,synthetic,Balochistan,1,PK225,Pishin,exact,,False,synthetic-generator direct gazetteer match
+Quetta,synthetic,Balochistan,1,PK226,Quetta,exact,,False,synthetic-generator direct gazetteer match
+Shaheed Sikandarabad,synthetic,Balochistan,1,PK233,Shaheed Sikandarabad,exact,,False,synthetic-generator direct gazetteer match
+Sherani,synthetic,Balochistan,1,PK227,Sherani,exact,,False,synthetic-generator direct gazetteer match
+Sibi,synthetic,Balochistan,1,PK228,Sibi,exact,,False,synthetic-generator direct gazetteer match
+Sohbatpur,synthetic,Balochistan,1,PK229,Sohbatpur,exact,,False,synthetic-generator direct gazetteer match
+Washuk,synthetic,Balochistan,1,PK230,Washuk,exact,,False,synthetic-generator direct gazetteer match
+Zhob,synthetic,Balochistan,1,PK231,Zhob,exact,,False,synthetic-generator direct gazetteer match
+Ziarat,synthetic,Balochistan,1,PK232,Ziarat,exact,,False,synthetic-generator direct gazetteer match
+Astore,synthetic,Gilgit Baltistan,1,PK301,Astore,exact,,False,synthetic-generator direct gazetteer match
+Darel,synthetic,Gilgit Baltistan,1,PK311,Darel,exact,,False,synthetic-generator direct gazetteer match
+Diamir,synthetic,Gilgit Baltistan,1,PK302,Diamir,exact,,False,synthetic-generator direct gazetteer match
+Ghanche,synthetic,Gilgit Baltistan,1,PK303,Ghanche,exact,,False,synthetic-generator direct gazetteer match
+Ghizer,synthetic,Gilgit Baltistan,1,PK304,Ghizer,exact,,False,synthetic-generator direct gazetteer match
+Gilgit,synthetic,Gilgit Baltistan,1,PK305,Gilgit,exact,,False,synthetic-generator direct gazetteer match
+Gupis-Yasin,synthetic,Gilgit Baltistan,1,PK313,Gupis-Yasin,exact,,False,synthetic-generator direct gazetteer match
+Hunza,synthetic,Gilgit Baltistan,1,PK306,Hunza,exact,,False,synthetic-generator direct gazetteer match
+Kharmang,synthetic,Gilgit Baltistan,1,PK309,Kharmang,exact,,False,synthetic-generator direct gazetteer match
+Nagar,synthetic,Gilgit Baltistan,1,PK308,Nagar,exact,,False,synthetic-generator direct gazetteer match
+Rondu,synthetic,Gilgit Baltistan,1,PK314,Rondu,exact,,False,synthetic-generator direct gazetteer match
+Shigar,synthetic,Gilgit Baltistan,1,PK310,Shigar,exact,,False,synthetic-generator direct gazetteer match
+Skardu,synthetic,Gilgit Baltistan,1,PK307,Skardu,exact,,False,synthetic-generator direct gazetteer match
+Tangir,synthetic,Gilgit Baltistan,1,PK312,Tangir,exact,,False,synthetic-generator direct gazetteer match
+Islamabad,synthetic,Islamabad,1,PK401,Islamabad,exact,,False,synthetic-generator direct gazetteer match
+Abbottabad,synthetic,Khyber Pakhtunkhwa,1,PK501,Abbottabad,exact,,False,synthetic-generator direct gazetteer match
+Bajaur,synthetic,Khyber Pakhtunkhwa,1,PK502,Bajaur,exact,,False,synthetic-generator direct gazetteer match
+Bannu,synthetic,Khyber Pakhtunkhwa,1,PK503,Bannu,exact,,False,synthetic-generator direct gazetteer match
+Batagram,synthetic,Khyber Pakhtunkhwa,1,PK504,Batagram,exact,,False,synthetic-generator direct gazetteer match
+Buner,synthetic,Khyber Pakhtunkhwa,1,PK505,Buner,exact,,False,synthetic-generator direct gazetteer match
+Charsadda,synthetic,Khyber Pakhtunkhwa,1,PK506,Charsadda,exact,,False,synthetic-generator direct gazetteer match
+Chitral Lower,synthetic,Khyber Pakhtunkhwa,1,PK507,Chitral Lower,exact,,False,synthetic-generator direct gazetteer match
+Chitral Upper,synthetic,Khyber Pakhtunkhwa,1,PK508,Chitral Upper,exact,,False,synthetic-generator direct gazetteer match
+D. I. Khan,synthetic,Khyber Pakhtunkhwa,1,PK509,D. I. Khan,exact,,False,synthetic-generator direct gazetteer match
+Hangu,synthetic,Khyber Pakhtunkhwa,1,PK510,Hangu,exact,,False,synthetic-generator direct gazetteer match
+Haripur,synthetic,Khyber Pakhtunkhwa,1,PK511,Haripur,exact,,False,synthetic-generator direct gazetteer match
+Karak,synthetic,Khyber Pakhtunkhwa,1,PK512,Karak,exact,,False,synthetic-generator direct gazetteer match
+Khyber,synthetic,Khyber Pakhtunkhwa,1,PK513,Khyber,exact,,False,synthetic-generator direct gazetteer match
+Kohat,synthetic,Khyber Pakhtunkhwa,1,PK514,Kohat,exact,,False,synthetic-generator direct gazetteer match
+Kohistan Lower,synthetic,Khyber Pakhtunkhwa,1,PK515,Kohistan Lower,exact,,False,synthetic-generator direct gazetteer match
+Kohistan Upper,synthetic,Khyber Pakhtunkhwa,1,PK516,Kohistan Upper,exact,,False,synthetic-generator direct gazetteer match
+Kolai Palas Kohistan,synthetic,Khyber Pakhtunkhwa,1,PK517,Kolai Palas Kohistan,exact,,False,synthetic-generator direct gazetteer match
+Kurram,synthetic,Khyber Pakhtunkhwa,1,PK518,Kurram,exact,,False,synthetic-generator direct gazetteer match
+Lakki Marwat,synthetic,Khyber Pakhtunkhwa,1,PK519,Lakki Marwat,exact,,False,synthetic-generator direct gazetteer match
+Lower Dir,synthetic,Khyber Pakhtunkhwa,1,PK520,Lower Dir,exact,,False,synthetic-generator direct gazetteer match
+Malakand,synthetic,Khyber Pakhtunkhwa,1,PK521,Malakand,exact,,False,synthetic-generator direct gazetteer match
+Mansehra,synthetic,Khyber Pakhtunkhwa,1,PK522,Mansehra,exact,,False,synthetic-generator direct gazetteer match
+Mardan,synthetic,Khyber Pakhtunkhwa,1,PK523,Mardan,exact,,False,synthetic-generator direct gazetteer match
+Mohmand,synthetic,Khyber Pakhtunkhwa,1,PK524,Mohmand,exact,,False,synthetic-generator direct gazetteer match
+North Waziristan,synthetic,Khyber Pakhtunkhwa,1,PK525,North Waziristan,exact,,False,synthetic-generator direct gazetteer match
+Nowshera,synthetic,Khyber Pakhtunkhwa,1,PK526,Nowshera,exact,,False,synthetic-generator direct gazetteer match
+Orakzai,synthetic,Khyber Pakhtunkhwa,1,PK527,Orakzai,exact,,False,synthetic-generator direct gazetteer match
+Peshawar,synthetic,Khyber Pakhtunkhwa,1,PK528,Peshawar,exact,,False,synthetic-generator direct gazetteer match
+Shangla,synthetic,Khyber Pakhtunkhwa,1,PK529,Shangla,exact,,False,synthetic-generator direct gazetteer match
+South Waziristan,synthetic,Khyber Pakhtunkhwa,1,PK530,South Waziristan,exact,,False,synthetic-generator direct gazetteer match
+Swabi,synthetic,Khyber Pakhtunkhwa,1,PK531,Swabi,exact,,False,synthetic-generator direct gazetteer match
+Swat,synthetic,Khyber Pakhtunkhwa,1,PK532,Swat,exact,,False,synthetic-generator direct gazetteer match
+Tank,synthetic,Khyber Pakhtunkhwa,1,PK533,Tank,exact,,False,synthetic-generator direct gazetteer match
+Tor Ghar,synthetic,Khyber Pakhtunkhwa,1,PK534,Tor Ghar,exact,,False,synthetic-generator direct gazetteer match
+Upper Dir,synthetic,Khyber Pakhtunkhwa,1,PK535,Upper Dir,exact,,False,synthetic-generator direct gazetteer match
+Attock,synthetic,Punjab,1,PK601,Attock,exact,,False,synthetic-generator direct gazetteer match
+Bahawalnagar,synthetic,Punjab,1,PK602,Bahawalnagar,exact,,False,synthetic-generator direct gazetteer match
+Bahawalpur,synthetic,Punjab,1,PK603,Bahawalpur,exact,,False,synthetic-generator direct gazetteer match
+Bhakkar,synthetic,Punjab,1,PK604,Bhakkar,exact,,False,synthetic-generator direct gazetteer match
+Chakwal,synthetic,Punjab,1,PK605,Chakwal,exact,,False,synthetic-generator direct gazetteer match
+Chiniot,synthetic,Punjab,1,PK606,Chiniot,exact,,False,synthetic-generator direct gazetteer match
+Dera Ghazi Khan,synthetic,Punjab,1,PK607,Dera Ghazi Khan,exact,,False,synthetic-generator direct gazetteer match
+Faisalabad,synthetic,Punjab,1,PK608,Faisalabad,exact,,False,synthetic-generator direct gazetteer match
+Gujranwala,synthetic,Punjab,1,PK609,Gujranwala,exact,,False,synthetic-generator direct gazetteer match
+Gujrat,synthetic,Punjab,1,PK610,Gujrat,exact,,False,synthetic-generator direct gazetteer match
+Hafizabad,synthetic,Punjab,1,PK611,Hafizabad,exact,,False,synthetic-generator direct gazetteer match
+Jhang,synthetic,Punjab,1,PK612,Jhang,exact,,False,synthetic-generator direct gazetteer match
+Jhelum,synthetic,Punjab,1,PK613,Jhelum,exact,,False,synthetic-generator direct gazetteer match
+Kasur,synthetic,Punjab,1,PK614,Kasur,exact,,False,synthetic-generator direct gazetteer match
+Khanewal,synthetic,Punjab,1,PK615,Khanewal,exact,,False,synthetic-generator direct gazetteer match
+Khushab,synthetic,Punjab,1,PK616,Khushab,exact,,False,synthetic-generator direct gazetteer match
+Lahore,synthetic,Punjab,1,PK617,Lahore,exact,,False,synthetic-generator direct gazetteer match
+Leiah,synthetic,Punjab,1,PK618,Leiah,exact,,False,synthetic-generator direct gazetteer match
+Lodhran,synthetic,Punjab,1,PK619,Lodhran,exact,,False,synthetic-generator direct gazetteer match
+Mandi Bahauddin,synthetic,Punjab,1,PK620,Mandi Bahauddin,exact,,False,synthetic-generator direct gazetteer match
+Mianwali,synthetic,Punjab,1,PK621,Mianwali,exact,,False,synthetic-generator direct gazetteer match
+Multan,synthetic,Punjab,1,PK622,Multan,exact,,False,synthetic-generator direct gazetteer match
+Muzaffargarh,synthetic,Punjab,1,PK623,Muzaffargarh,exact,,False,synthetic-generator direct gazetteer match
+Nankana Sahib,synthetic,Punjab,1,PK624,Nankana Sahib,exact,,False,synthetic-generator direct gazetteer match
+Narowal,synthetic,Punjab,1,PK625,Narowal,exact,,False,synthetic-generator direct gazetteer match
+Okara,synthetic,Punjab,1,PK626,Okara,exact,,False,synthetic-generator direct gazetteer match
+Pakpattan,synthetic,Punjab,1,PK627,Pakpattan,exact,,False,synthetic-generator direct gazetteer match
+Rahim Yar Khan,synthetic,Punjab,1,PK628,Rahim Yar Khan,exact,,False,synthetic-generator direct gazetteer match
+Rajanpur,synthetic,Punjab,1,PK629,Rajanpur,exact,,False,synthetic-generator direct gazetteer match
+Rawalpindi,synthetic,Punjab,1,PK630,Rawalpindi,exact,,False,synthetic-generator direct gazetteer match
+Sahiwal,synthetic,Punjab,1,PK631,Sahiwal,exact,,False,synthetic-generator direct gazetteer match
+Sargodha,synthetic,Punjab,1,PK632,Sargodha,exact,,False,synthetic-generator direct gazetteer match
+Sheikhupura,synthetic,Punjab,1,PK633,Sheikhupura,exact,,False,synthetic-generator direct gazetteer match
+Sialkot,synthetic,Punjab,1,PK634,Sialkot,exact,,False,synthetic-generator direct gazetteer match
+Toba Tek Singh,synthetic,Punjab,1,PK635,Toba Tek Singh,exact,,False,synthetic-generator direct gazetteer match
+Vehari,synthetic,Punjab,1,PK636,Vehari,exact,,False,synthetic-generator direct gazetteer match
+Badin,synthetic,Sindh,1,PK701,Badin,exact,,False,synthetic-generator direct gazetteer match
+Central Karachi,synthetic,Sindh,1,PK702,Central Karachi,exact,,False,synthetic-generator direct gazetteer match
+Dadu,synthetic,Sindh,1,PK703,Dadu,exact,,False,synthetic-generator direct gazetteer match
+East Karachi,synthetic,Sindh,1,PK704,East Karachi,exact,,False,synthetic-generator direct gazetteer match
+Ghotki,synthetic,Sindh,1,PK705,Ghotki,exact,,False,synthetic-generator direct gazetteer match
+Hyderabad,synthetic,Sindh,1,PK706,Hyderabad,exact,,False,synthetic-generator direct gazetteer match
+Jacobabad,synthetic,Sindh,1,PK707,Jacobabad,exact,,False,synthetic-generator direct gazetteer match
+Jamshoro,synthetic,Sindh,1,PK708,Jamshoro,exact,,False,synthetic-generator direct gazetteer match
+Kambar Shahdad Kot,synthetic,Sindh,1,PK709,Kambar Shahdad Kot,exact,,False,synthetic-generator direct gazetteer match
+Kashmore,synthetic,Sindh,1,PK710,Kashmore,exact,,False,synthetic-generator direct gazetteer match
+Khairpur,synthetic,Sindh,1,PK711,Khairpur,exact,,False,synthetic-generator direct gazetteer match
+Korangi Karachi,synthetic,Sindh,1,PK712,Korangi Karachi,exact,,False,synthetic-generator direct gazetteer match
+Larkana,synthetic,Sindh,1,PK713,Larkana,exact,,False,synthetic-generator direct gazetteer match
+Malir Karachi,synthetic,Sindh,1,PK714,Malir Karachi,exact,,False,synthetic-generator direct gazetteer match
+Matiari,synthetic,Sindh,1,PK715,Matiari,exact,,False,synthetic-generator direct gazetteer match
+Mirpur Khas,synthetic,Sindh,1,PK716,Mirpur Khas,exact,,False,synthetic-generator direct gazetteer match
+Naushahro Feroze,synthetic,Sindh,1,PK717,Naushahro Feroze,exact,,False,synthetic-generator direct gazetteer match
+Sanghar,synthetic,Sindh,1,PK718,Sanghar,exact,,False,synthetic-generator direct gazetteer match
+Shaheed Benazir Abad,synthetic,Sindh,1,PK719,Shaheed Benazir Abad,exact,,False,synthetic-generator direct gazetteer match
+Shikarpur,synthetic,Sindh,1,PK720,Shikarpur,exact,,False,synthetic-generator direct gazetteer match
+South Karachi,synthetic,Sindh,1,PK721,South Karachi,exact,,False,synthetic-generator direct gazetteer match
+Sujawal,synthetic,Sindh,1,PK722,Sujawal,exact,,False,synthetic-generator direct gazetteer match
+Sukkur,synthetic,Sindh,1,PK723,Sukkur,exact,,False,synthetic-generator direct gazetteer match
+Tando Allahyar,synthetic,Sindh,1,PK724,Tando Allahyar,exact,,False,synthetic-generator direct gazetteer match
+Tando Muhammad Khan,synthetic,Sindh,1,PK725,Tando Muhammad Khan,exact,,False,synthetic-generator direct gazetteer match
+Tharparkar,synthetic,Sindh,1,PK726,Tharparkar,exact,,False,synthetic-generator direct gazetteer match
+Thatta,synthetic,Sindh,1,PK727,Thatta,exact,,False,synthetic-generator direct gazetteer match
+Umer Kot,synthetic,Sindh,1,PK728,Umer Kot,exact,,False,synthetic-generator direct gazetteer match
+West Karachi,synthetic,Sindh,1,PK729,West Karachi,exact,,False,synthetic-generator direct gazetteer match
+Hub,synthetic,Balochistan,1,PK217A,Hub,exact,,False,synthetic-generator direct gazetteer match
+Surab,synthetic,Balochistan,1,PK213A,Surab,exact,,False,synthetic-generator direct gazetteer match
+South Waziristan Upper,synthetic,Khyber Pakhtunkhwa,1,PK530A,South Waziristan Upper,exact,,False,synthetic-generator direct gazetteer match
+South Waziristan Lower,synthetic,Khyber Pakhtunkhwa,1,PK530B,South Waziristan Lower,exact,,False,synthetic-generator direct gazetteer match

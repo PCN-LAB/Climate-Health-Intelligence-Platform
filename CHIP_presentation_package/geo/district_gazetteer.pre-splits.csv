@@ -1,0 +1,161 @@
+pcode,district_en,district_ref_name,province_en,province_pcode,country_pcode,source_of_truth,boundary_vintage,centroid_lat,centroid_lon,area_sqkm,alt_names
+PK101,Bagh,Bagh,Azad Kashmir,PK1,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),34.00345966,73.73137722,694.41686731,bagh
+PK102,Bhimber,Bhimber,Azad Kashmir,PK1,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),33.0141365,74.15025594,1212.94727304,
+PK104,Haveli,Haveli,Azad Kashmir,PK1,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),33.93504153,74.11984541,550.89304858,
+PK103,Jhelum Valley,Jhelum Valley,Azad Kashmir,PK1,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),34.18810082,73.79666936,681.76507907,
+PK105,Kotli,Kotli,Azad Kashmir,PK1,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),33.45426468,73.94688109,1599.11706562,
+PK106,Mirpur,Mirpur,Azad Kashmir,PK1,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),33.2390211,73.75892212,896.92933494,
+PK107,Muzaffarabad,Muzaffarabad,Azad Kashmir,PK1,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),34.32343504,73.57999271,1361.01280394,muzaffarabad
+PK108,Neelum,Neelum,Azad Kashmir,PK1,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),34.75691795,73.98522946,3137.46611349,
+PK109,Poonch,Poonch,Azad Kashmir,PK1,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),33.78574504,73.89679997,719.56965304,
+PK110,Sudhnoti,Sudhnoti,Azad Kashmir,PK1,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),33.70396099,73.73941615,567.86224962,
+PK201,Awaran,Awaran,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),26.42397797,65.46475023,24989.60334836,
+PK202,Barkhan,Barkhan,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),29.98450729,69.69123702,3515.44114244,
+PK203,Chagai,Chagai,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),28.87502079,63.41802386,44476.87198806,
+PK235,Chaman,Chaman,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),30.85581564,66.52685195,1635.51326522,
+PK204,Dera Bugti,Dera Bugti,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),29.05961766,69.01115142,10294.11318045,
+PK234,Duki,Duki,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),30.1811,68.95959024,4336.47095976,
+PK205,Gwadar,Gwadar,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),25.42529011,62.54754294,11574.37768473,
+PK206,Harnai,Harnai,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),30.04158602,68.08639528,3062.96832534,
+PK207,Jaffarabad,Jaffarabad,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),28.24897137,68.1026514,1701.8367009,jafarabad|jaffarabad
+PK208,Jhal Magsi,Jhal Magsi,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),28.36992006,67.54256595,3860.09133978,
+PK209,Kachhi,Kachhi,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),29.34072654,67.65868567,5363.91234407,
+PK210,Kalat,Kalat,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),29.08847412,66.76992646,10179.77029569,
+PK211,Kech,Kech,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),26.00788891,63.09183307,24419.26922155,kech|kechturbat|turbat
+PK212,Kharan,Kharan,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),28.72929692,65.4966715,8215.89960795,
+PK213,Khuzdar,Khuzdar,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),27.29381322,66.48125071,30954.90112722,
+PK214,Killa Abdullah,Killa Abdullah,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),31.11628248,67.02418538,2992.9600501,killa abdullah|killaabdullah|qila abdullah|qilla abdullah
+PK215,Killa Saifullah,Killa Saifullah,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),31.05339652,68.49933222,12403.85893109,killa saifullah|qila saifullah|qilla saifullah
+PK216,Kohlu,Kohlu,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),29.64408643,68.80719468,7728.05262553,
+PK217,Lasbela,Lasbela,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),25.77341673,66.60343932,14057.35277035,
+PK218,Lehri,Lehri,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),28.99352569,67.98600513,3285.29198826,
+PK219,Loralai,Loralai,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),30.47794165,68.88004311,3796.60264582,
+PK220,Mastung,Mastung,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),29.74562768,66.73051219,4712.72577018,
+PK221,Musakhel,Musakhel,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),30.89708389,69.95799643,5900.70124576,musa khail|musa khel
+PK222,Nasirabad,Nasirabad,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),28.62640723,68.12924434,3224.90352226,naseerabad|nasirabad
+PK223,Nushki,Nushki,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),29.44681298,65.73250908,5863.17391284,
+PK224,Panjgur,Panjgur,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),26.71466967,64.20205288,17582.38584234,
+PK225,Pishin,Pishin,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),30.703028,67.13080676,6085.87697415,
+PK226,Quetta,Quetta,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),30.14141302,67.07743419,3759.73445787,quea|quetts
+PK233,Shaheed Sikandarabad,Shaheed Sikandarabad,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),28.32719456,66.18001042,3706.43499182,
+PK227,Sherani,Sherani,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),31.68090077,69.76356767,3050.54342514,
+PK228,Sibi,Sibi,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),29.72774177,68.25082253,4965.91898088,
+PK229,Sohbatpur,Sohbatpur,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),28.54195553,68.52141184,786.87408887,sohbat pur
+PK230,Washuk,Washuk,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),27.79210581,64.30761724,39031.17202285,
+PK231,Zhob,Zhob,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),31.21179421,69.19694404,11936.64089288,
+PK232,Ziarat,Ziarat,Balochistan,PK2,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),30.38073121,68.06567543,3271.31573202,
+PK301,Astore,Astore,Gilgit Baltistan,PK3,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),35.24827674,74.88360938,5132.45856083,
+PK311,Darel,Darel,Gilgit Baltistan,PK3,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),35.69912193,73.82870134,1650.92586471,
+PK302,Diamir,Diamir,Gilgit Baltistan,PK3,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),35.37959086,74.21341466,4215.4757865,diamer
+PK303,Ghanche,Ghanche,Gilgit Baltistan,PK3,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),35.22094462,76.65998124,8673.95162396,
+PK304,Ghizer,Ghizer,Gilgit Baltistan,PK3,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),36.37672968,73.88667028,4323.53268454,
+PK305,Gilgit,Gilgit,Gilgit Baltistan,PK3,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),35.96682929,74.50875764,4016.02639844,
+PK313,Gupis-Yasin,Gupis-Yasin,Gilgit Baltistan,PK3,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),36.28469598,73.20519062,7726.10957105,
+PK306,Hunza,Hunza,Gilgit Baltistan,PK3,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),36.55148578,75.20522182,11419.07593321,
+PK309,Kharmang,Kharmang,Gilgit Baltistan,PK3,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),34.8367318,75.80374839,5971.07699293,
+PK308,Nagar,Nagar,Gilgit Baltistan,PK3,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),36.29820311,74.84205628,3022.1555788,
+PK314,Rondu,Rondu,Gilgit Baltistan,PK3,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),35.58728773,75.15829268,1881.90223269,
+PK310,Shigar,Shigar,Gilgit Baltistan,PK3,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),35.73634155,75.92160108,8513.354885,
+PK307,Skardu,Skardu,Gilgit Baltistan,PK3,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),35.25698268,75.52140039,2118.9510952,
+PK312,Tangir,Tangir,Gilgit Baltistan,PK3,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),35.74509055,73.31614423,1102.33582396,
+PK401,Islamabad,Islamabad,Islamabad,PK4,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),33.65087509,72.95796258,901.53277708,ict|islamabad
+PK501,Abbottabad,Abbottabad,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),34.09458,73.29114082,1639.51651569,abbott abad
+PK502,Bajaur,Bajaur,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),34.74578541,71.48571789,1366.31035562,bajaur|fata
+PK503,Bannu,Bannu,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),32.98501673,70.65532028,2027.75039382,
+PK504,Batagram,Batagram,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),34.76181944,73.13743152,1485.17921251,battagram
+PK505,Buner,Buner,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),34.43074675,72.55625697,1774.04750615,
+PK506,Charsadda,Charsadda,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),34.24785874,71.6993962,999.13569191,
+PK507,Chitral Lower,Chitral Lower,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),35.84739867,71.82643755,6077.26981283,chitral lower|lower chitral
+PK508,Chitral Upper,Chitral Upper,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),36.32803282,72.26885597,8615.41708009,chitral upper|upper chitral
+PK509,D. I. Khan,D. I. Khan,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),31.84997228,70.62503697,9028.55237085,d i khan|dera ismail khan|di khan|sd di khan
+PK510,Hangu,Hangu,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),33.41216501,70.80415868,1372.01617391,
+PK511,Haripur,Haripur,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),34.047845,72.87563655,1953.89967495,
+PK512,Karak,Karak,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),33.10125923,71.11055422,2648.38621723,
+PK513,Khyber,Khyber,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),34.03999341,71.20540631,2747.42682026,khyber
+PK514,Kohat,Kohat,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),33.4122454,71.48822723,3438.4986077,
+PK515,Kohistan Lower,Kohistan Lower,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),35.14968862,72.92296094,823.48391275,
+PK516,Kohistan Upper,Kohistan Upper,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),35.42281309,73.22132139,5484.72716458,
+PK517,Kolai Palas Kohistan,Kolai Palas Kohistan,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),35.06743769,73.17507477,1229.71554569,
+PK518,Kurram,Kurram,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),33.68964227,70.38436706,3398.38065188,kurram
+PK519,Lakki Marwat,Lakki Marwat,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),32.57034302,70.87971831,3339.82422522,sd lakki
+PK520,Lower Dir,Lower Dir,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),34.84093998,71.82022236,1604.74402536,dir lower|lower dir
+PK521,Malakand,Malakand,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),34.51663484,71.82362875,905.69548855,
+PK522,Mansehra,Mansehra,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),34.69573444,73.51194286,4032.01335155,
+PK523,Mardan,Mardan,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),34.30337073,72.08078636,1636.40851631,
+PK524,Mohmand,Mohmand,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),34.44608498,71.36649295,2261.95277866,mohmand
+PK525,North Waziristan,North Waziristan,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),32.95705063,69.94281704,4929.68007597,north waziristan|nwa
+PK526,Nowshera,Nowshera,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),33.91709153,72.00280899,1725.7120937,
+PK527,Orakzai,Orakzai,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),33.69490257,70.87820005,1369.8914274,orakzai
+PK528,Peshawar,Peshawar,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),33.94172579,71.60001124,1539.07126618,
+PK529,Shangla,Shangla,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),34.84665636,72.78985421,1384.20588591,
+PK530,South Waziristan,South Waziristan,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),32.29148104,69.67752489,6224.4073654,south waziristan
+PK531,Swabi,Swabi,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),34.14118681,72.47676184,1480.46280927,
+PK532,Swat,Swat,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),35.2330758,72.5118498,5348.32937554,
+PK533,Tank,Tank,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),32.31868422,70.37376025,2818.77858181,
+PK534,Tor Ghar,Tor Ghar,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),34.55859259,72.87595298,454.38119883,tor garh|tor ghar|torgarh|torghar
+PK535,Upper Dir,Upper Dir,Khyber Pakhtunkhwa,PK5,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),35.3105344,72.0481809,3731.82160953,dir upper|upper dir
+PK601,Attock,Attock,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),33.50337417,72.42512196,6910.04970309,
+PK602,Bahawalnagar,Bahawalnagar,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),29.57719716,72.9974034,8576.76320851,b nagar
+PK603,Bahawalpur,Bahawalpur,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),28.8304431,71.7666501,23966.10591837,
+PK604,Bhakkar,Bhakkar,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),31.68112012,71.33790158,8473.12635262,bakkhar
+PK605,Chakwal,Chakwal,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),32.87374483,72.53323807,6487.50656477,
+PK606,Chiniot,Chiniot,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),31.66979543,72.79243,2602.01927523,
+PK607,Dera Ghazi Khan,Dera Ghazi Khan,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),30.48032384,70.4100883,11765.67844416,d g khan|dg khan|dgkhan
+PK608,Faisalabad,Faisalabad,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),31.2310601,73.19763368,5947.43182328,faisala
+PK609,Gujranwala,Gujranwala,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),32.18838648,74.05372074,3619.8328547,gujran
+PK610,Gujrat,Gujrat,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),32.71804504,74.03785233,3168.33130693,
+PK611,Hafizabad,Hafizabad,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),32.05113548,73.54302764,2277.34435767,hafiz abad|hafizab
+PK612,Jhang,Jhang,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),31.17189682,72.14166654,6345.11565918,
+PK613,Jhelum,Jhelum,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),32.83624202,73.37282857,3568.79814408,jehlum|jehlurn
+PK614,Kasur,Kasur,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),31.0029126,74.1400032,3986.66516315,
+PK615,Khanewal,Khanewal,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),30.31571881,72.06509673,4355.7504777,khane
+PK616,Khushab,Khushab,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),32.1248951,72.05275251,6599.60051073,
+PK617,Lahore,Lahore,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),31.48633616,74.40526669,1729.89310218,
+PK618,Leiah,Leiah,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),30.9972231,71.28401856,6412.72136053,laiyah|layyah
+PK619,Lodhran,Lodhran,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),29.67121717,71.7445945,2666.34033024,
+PK620,Mandi Bahauddin,Mandi Bahauddin,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),32.43475928,73.4708256,2741.66629547,m b din|m bdin|mandi bahuddin|mandibahauddin|mandibahud|mandibahudain|mandibahudin|mb din|mbdin|mbndin
+PK621,Mianwali,Mianwali,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),32.7042949,71.51477443,5960.29596894,
+PK622,Multan,Multan,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),29.92585886,71.36563106,3648.24511683,
+PK623,Muzaffargarh,Muzaffargarh,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),29.89244746,71.01275141,7688.07184639,m garh|muzaff argarh
+PK624,Nankana Sahib,Nankana Sahib,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),31.43215984,73.84967683,2194.61281403,nanka|nankan|nn sahib
+PK625,Narowal,Narowal,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),32.2057745,75.04336592,2376.3135068,
+PK626,Okara,Okara,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),30.69713738,73.73344494,4437.23687817,
+PK627,Pakpattan,Pakpattan,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),30.28861575,73.30698475,2884.28424266,pak patten|pakpat|pakpatt|pakpatt an
+PK628,Rahim Yar Khan,Rahim Yar Khan,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),28.4853645,70.46052284,12848.72205835,r y khan|rahimy|rahimya r khan|rahimyar|rahimyar khan|ry khan|rykhan
+PK629,Rajanpur,Rajanpur,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),29.14549239,70.15288343,12584.64545198,rajan pur
+PK630,Rawalpindi,Rawalpindi,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),33.54128533,73.43812736,5225.9680358,rawalp|rawalpi|rawalpi ndi
+PK631,Sahiwal,Sahiwal,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),30.55010773,72.89607312,3228.72015582,
+PK632,Sargodha,Sargodha,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),32.06882987,72.78931955,5845.8606836,sargod
+PK633,Sheikhupura,Sheikhupura,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),31.71404137,73.98537396,3628.42999999,sheikh|sheikhu|sheikhupura
+PK634,Sialkot,Sialkot,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),32.44214906,74.56827469,3068.19637917,
+PK635,Toba Tek Singh,Toba Tek Singh,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),30.92855181,72.53689753,3081.52595378,t t singh|tt singh|ttsingh
+PK636,Vehari,Vehari,Punjab,PK6,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),29.9828381,72.31882109,4499.55699378,vihari
+PK701,Badin,Badin,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),24.75188819,68.80112619,6574.99399534,
+PK702,Central Karachi,Central Karachi,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),24.94788264,67.06042308,65.14430682,karachi central
+PK703,Dadu,Dadu,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),26.76755163,67.50524221,8017.50979333,
+PK704,East Karachi,East Karachi,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),24.93169635,67.16310677,202.92209824,k east|kar east|karachi east
+PK705,Ghotki,Ghotki,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),27.86581219,69.68379543,6366.9015852,
+PK706,Hyderabad,Hyderabad,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),25.3549688,68.44437083,1018.90994912,hyder abad
+PK707,Jacobabad,Jacobabad,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),28.17641888,68.51427896,2691.19918092,
+PK708,Jamshoro,Jamshoro,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),25.78587411,67.8521514,11230.86677138,
+PK709,Kambar Shahdad Kot,Kambar Shahdad Kot,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),27.64661333,67.68315593,5597.19296558,kam ber|kambar|kamber|qambar|qambar shahdadkot|qamber|shahdadkot
+PK710,Kashmore,Kashmore,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),28.23644396,69.16735286,2614.88804631,
+PK711,Khairpur,Khairpur,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),26.95958378,68.94114084,16005.55620437,khairpur miers|khairpur mir|khairpur mirs
+PK712,Korangi Karachi,Korangi Karachi,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),24.83296763,67.14577966,104.292021,karachi korangi
+PK713,Larkana,Larkana,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),27.53083887,68.20205345,1921.04093378,lar kana
+PK714,Malir Karachi,Malir Karachi,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),25.20658479,67.15990752,2726.86074484,k malir|kar malir|karachi malir
+PK715,Matiari,Matiari,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),25.77083578,68.42166918,1457.94118511,maari
+PK716,Mirpur Khas,Mirpur Khas,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),25.30700511,69.15966851,3463.16192375,mirpurkhas
+PK717,Naushahro Feroze,Naushahro Feroze,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),26.88836032,68.09807679,3036.86300686,n feroze|naushehro feroze|nowshero feroze
+PK718,Sanghar,Sanghar,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),25.97916664,69.29124101,10158.32230876,
+PK719,Shaheed Benazir Abad,Shaheed Benazir Abad,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),26.30942815,68.28446911,4582.23727887,benazirabad|nawabshah|shaheed benazirabad
+PK720,Shikarpur,Shikarpur,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),27.92214297,68.57210016,2551.82858965,shikar pur
+PK721,South Karachi,South Karachi,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),24.89329951,66.84196952,507.62533692,karachi south
+PK722,Sujawal,Sujawal,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),24.38807462,68.15959914,8687.46909659,
+PK723,Sukkur,Sukkur,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),27.5452996,69.06538781,5178.71431705,
+PK724,Tando Allahyar,Tando Allahyar,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),25.48053282,68.75265076,1544.21552184,
+PK725,Tando Muhammad Khan,Tando Muhammad Khan,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),25.02470227,68.46005036,1676.88704183,tando muhammad khan|tm khan
+PK726,Tharparkar,Tharparkar,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),24.94313761,70.24100586,19682.93368476,thar parkar|tharpar kar
+PK727,Thatta,Thatta,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),24.69419785,67.70902408,7630.46055566,thaa
+PK728,Umer Kot,Umer Kot,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),25.33269304,69.81135762,5489.58552876,umerkot
+PK729,West Karachi,West Karachi,Sindh,PK7,PK,OCHA HDX COD-AB Pakistan v01 (cod-ab-pak),COD-AB v01 (valid_on 2022-09-09),24.98689727,67.00838153,241.76628397,kar west|karachi west
