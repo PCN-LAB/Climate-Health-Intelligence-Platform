@@ -1,0 +1,135 @@
+source,district_raw,province_context,frequency
+KPK,Nowshera,Khyber Pakhtunkhwa,15
+KPK,Hangu,Khyber Pakhtunkhwa,15
+KPK,Bannu,Khyber Pakhtunkhwa,15
+KPK,Dir Lower,Khyber Pakhtunkhwa,15
+KPK,D.I. Khan,Khyber Pakhtunkhwa,15
+KPK,Lakki Marwat,Khyber Pakhtunkhwa,15
+KPK,Tank,Khyber Pakhtunkhwa,15
+KPK,Karak,Khyber Pakhtunkhwa,15
+KPK,Kohat,Khyber Pakhtunkhwa,15
+KPK,Malakand,Khyber Pakhtunkhwa,15
+KPK,Buner,Khyber Pakhtunkhwa,15
+KPK,Charsadda,Khyber Pakhtunkhwa,15
+KPK,Swabi,Khyber Pakhtunkhwa,15
+KPK,Mardan,Khyber Pakhtunkhwa,15
+KPK,Battagram,Khyber Pakhtunkhwa,15
+KPK,Abbottabad,Khyber Pakhtunkhwa,15
+KPK,Dir Upper,Khyber Pakhtunkhwa,15
+KPK,Chitral,Khyber Pakhtunkhwa,15
+KPK,Haripur,Khyber Pakhtunkhwa,15
+KPK,Kohistan,Khyber Pakhtunkhwa,15
+KPK,Peshawar,Khyber Pakhtunkhwa,15
+KPK,Mansehra,Khyber Pakhtunkhwa,15
+KPK,Toor Ghar,Khyber Pakhtunkhwa,15
+KPK,Shangla,Khyber Pakhtunkhwa,11
+KPK,Swat,Khyber Pakhtunkhwa,11
+KPK,346-Swat,Khyber Pakhtunkhwa,4
+KPK,hangla,Khyber Pakhtunkhwa,4
+KPK,PAGE 23 DISTRICT HEALTH INFORMATION SYSTEM - ANNUAL REPORT 2017,Khyber Pakhtunkhwa,3
+WHO,Lahore,Punjab,404
+WHO,Mardan,Khyber Pakhtunkhwa,272
+WHO,Quetta,Balochistan,162
+WHO,Multan,Punjab,118
+WHO,Rawalpindi,Punjab,110
+WHO,Karachi,Sindh,98
+WHO,Lasbela,Balochistan,88
+WHO,Khyber Agency,FATA,88
+WHO,Bhakkar,Punjab,84
+WHO,Haripur,Khyber Pakhtunkhwa,72
+WHO,Peshawar,Khyber Pakhtunkhwa,68
+WHO,Nasirabad,Balochistan,64
+WHO,Swabi,Khyber Pakhtunkhwa,60
+WHO,Las Bela,Balochistan,60
+WHO,Swat,Khyber Pakhtunkhwa,52
+WHO,Hyderabad,Sindh,48
+WHO,Battagram,Khyber Pakhtunkhwa,48
+WHO,Killa Saifullah,Balochistan,40
+WHO,Rahim Yar Khan,Punjab,36
+WHO,Mianwali,Punjab,36
+WHO,Mohmand Agency,FATA,32
+WHO,D I Khan,KPK,30
+WHO,Haripur,KPK,30
+WHO,Peshawar,KPK,30
+WHO,D G Khan,Punjab,30
+WHO,Poonch,AJK,28
+WHO,Tando Muhammad Khan,Sindh,28
+WHO,Chagai,Balochistan,28
+WHO,Bagh,AJK,24
+WHO,Jaffarabad,Balochistan,24
+WHO,Kech,Balochistan,24
+WHO,Lower Dir,Khyber Pakhtunkhwa,24
+WHO,D. G. Khan,Punjab,20
+WHO,Matiari,Sindh,20
+WHO,Rajanpur,Punjab,20
+WHO,Gwadar,Balochistan,20
+WHO,D. I. Khan,Khyber Pakhtunkhwa,20
+WHO,Kalat,Balochistan,20
+WHO,Chakwal,Punjab,20
+WHO,Pishin,Balochistan,18
+WHO,Dadu,Sindh,16
+WHO,Khairpur,Sindh,16
+WHO,Umer Kot,Sindh,16
+WHO,Shangla,Khyber Pakhtunkhwa,16
+WHO,Shikarpur,Sindh,16
+WHO,Thatta,Sindh,16
+WHO,Muzaffargarh,Punjab,12
+WHO,Jacobabad,Sindh,12
+WHO,Ghotki,Sindh,12
+WHO,Sibi,Balochistan,12
+WHO,Harnai,Balochistan,12
+WHO,Tharparkar,Sindh,12
+WHO,Bahawalpur,Punjab,12
+WHO,Thar-parkar,Sindh,12
+WHO,Khuzdar,Balochistan,12
+WHO,Kasur,Punjab,12
+WHO,Dir Lower,Khyber Pakhtunkhwa,8
+WHO,Upper Dir,Khyber Pakhtunkhwa,8
+WHO,Sudhnoti,AJK,8
+WHO,Badin,Sindh,8
+WHO,Mirpur Khas,Sindh,8
+WHO,Sanghar,Sindh,8
+WHO,Umerkot,Sindh,8
+WHO,Jhelum,Punjab,8
+WHO,Awaran,Balochistan,8
+WHO,Bahawal-nagar,Punjab,8
+WHO,Bannu,Khyber Pakhtunkhwa,8
+WHO,Abbottabad,Khyber Pakhtunkhwa,8
+WHO,Loralai,Balochistan,8
+WHO,Sheikhupura,Punjab,8
+WHO,Qambar Shahdadkot,Sindh,4
+WHO,Sukkur,Sindh,4
+WHO,Shaheed Benazir Abad,Sindh,4
+WHO,Naushahro feroze,Sindh,4
+WHO,Kharan,Balochistan,4
+WHO,Kohat,Khyber Pakhtunkhwa,4
+WHO,TM Khan,Sindh,4
+WHO,BANNU,Khyber Pakhtunkhwa,4
+WHO,Momand Agency,FATA,4
+WHO,Zhob,Balochistan,4
+WHO,Mardan,KhyberPakhtunk-hwa,4
+WHO,Swabi,KhyberPakhtunk-hwa,4
+WHO,Mardan,Khyber Pakhtunk- hwa,4
+WHO,Killa Saiful-lah,Balochistan,4
+WHO,Larkana,Sindh,4
+WHO,Mardan,KP,4
+WHO,Washuk,Balochistan,4
+WHO,Haveli,AJK,4
+WHO,Mardan,KPK,4
+WHO,Mirpur khas,Sindh,4
+WHO,Jamshoro,Sindh,4
+WHO,Panjgur,Balochistan,4
+WHO,DG Khan,Punjab,4
+WHO,Bajaur Agency,FATA,4
+WHO,Khuzdar,Balochis-tan,4
+WHO,Mardan,Khyber Pakhtunk-hwa,4
+WHO,Bagh,AJ&K,4
+WHO,Okara,Punjab,4
+WHO,Hafizabad,Punjab,4
+WHO,Nankana Sahib,Punjab,4
+WHO,Khanewal,Punjab,4
+WHO,Battagram,KhyberPakhtunkhwa,4
+WHO,Peshawar,,1
+WHO,Mbdin,,1
+WHO,N-Waziristan,,1
+WHO,Gaddap,,1

@@ -1,0 +1,293 @@
+source,category_raw,frequency
+KPK,Hepatitis C | %age,51
+KPK,Malaria (P. Falciparum) | Slides examined,27
+KPK,Malaria (P. Falciparum) | Slides P. Falciparum +ve,27
+KPK,Malaria (P. Falciparum) | %age,27
+KPK,Malaria | Slides examined,26
+KPK,Malaria | Slides MP +ve,26
+KPK,Malaria | %age,26
+KPK,Hepatitis B | Patients screened,26
+KPK,Hepatitis B | Hepatitis B +ve,26
+KPK,Hepatitis B | %age,26
+KPK,Hepatitis C | Patients Screened,26
+KPK,Hepatitis C | Hepatitis C +ve,26
+KPK,Malaria | Percentage,25
+KPK,Hepatitis B | Percentage,25
+WHO,Wild Polio | P1,1458
+WHO,Wild Polio | P3,1458
+WHO,Wild Polio | P1+P3,1458
+WHO,Malaria | SPR,679
+WHO,Malaria | FR,679
+WHO,Malaria | P. Vivax,360
+WHO,Malaria | P. Falciparum,360
+WHO,Malaria | Mixed,360
+WHO,Malaria | # tested,360
+WHO,Measles | <5M,324
+WHO,Measles | >5M,324
+WHO,Measles | <5F,324
+WHO,Measles | >5F,324
+WHO,Measles | (Week 1 - 52) # of Alerts,297
+WHO,Measles | (Week 1 - 52) # of Outbreaks,297
+WHO,Measles | (Week 1 - 52) # of Cases,297
+WHO,Measles | (Week 1 - 52) # of Deaths,297
+WHO,Suspected,224
+WHO,Lab confirmed,224
+WHO,CCHF | Suspected,210
+WHO,CCHF | Lab confirmed,210
+WHO,Polio | P1,162
+WHO,Polio | P3,162
+WHO,Polio | P1+P3,162
+WHO,Dengue | # of Cases,132
+WHO,CCHF | Deaths,126
+WHO,Leishmaniasis | <5M,112
+WHO,Leishmaniasis | >5M,112
+WHO,Leishmaniasis | <5F,112
+WHO,Leishmaniasis | >5F,112
+WHO,Deaths,112
+WHO,Deaths [col 1],112
+WHO,Deaths [col 2],112
+WHO,CCHF | Deaths [col 1],84
+WHO,CCHF | Deaths [col 2],84
+WHO,CCHF | <5M,52
+WHO,CCHF | >5M,52
+WHO,CCHF | <5F,52
+WHO,CCHF | >5F,52
+WHO,CCHF | 2012 Suspected,48
+WHO,CCHF | 2012 Lab confirmed,48
+WHO,CCHF | 2012 Deaths,48
+WHO,CCHF | 2013 Suspected,48
+WHO,CCHF | 2013 Lab confirmed,48
+WHO,CCHF | 2013 Deaths,48
+WHO,AWD | <5M,47
+WHO,AWD | >5M,47
+WHO,AWD | <5F,47
+WHO,AWD | >5F,47
+WHO,DF | <5M,38
+WHO,DF | >5M,38
+WHO,DF | <5F,38
+WHO,DF | >5F,38
+WHO,Wild Polio | Year 2013 P1,36
+WHO,Wild Polio | Year 2013 P3,36
+WHO,Wild Polio | Year 2013 P1+P3,36
+WHO,Wild Polio | Year 2014 (till 18 Oct) P1,18
+WHO,Wild Polio | Year 2014 (till 18 Oct) P3,18
+WHO,Wild Polio | Year 2014 (till 18 Oct) P1+P3,18
+WHO,Diphtheria | <5M,17
+WHO,Diphtheria | >5M,17
+WHO,Diphtheria | <5F,17
+WHO,Diphtheria | >5F,17
+WHO,Dengue fever | <5M,16
+WHO,Dengue fever | >5M,16
+WHO,Dengue fever | <5F,16
+WHO,Dengue fever | >5F,16
+WHO,H1N1 | <5M,14
+WHO,H1N1 | >5M,14
+WHO,H1N1 | <5F,14
+WHO,H1N1 | >5F,14
+WHO,Pertussis | <5M,10
+WHO,Pertussis | >5M,10
+WHO,Pertussis | <5F,10
+WHO,Pertussis | >5F,10
+WHO,Measles | (Week 1) # of Alerts,9
+WHO,Measles | (Week 1) # of Outbreaks,9
+WHO,Measles | (Week 1) # of Cases,9
+WHO,Measles | (Week 1) # of Deaths,9
+WHO,Measles | (Up till week 2) # of Alerts,9
+WHO,Measles | (Up till week 2) # of Outbreaks,9
+WHO,Measles | (Up till week 2) # of Cases,9
+WHO,Measles | (Up till week 2) # of Deaths,9
+WHO,Measles | (Up till week 3) # of Alerts,9
+WHO,Measles | (Up till week 3) # of Outbreaks,9
+WHO,Measles | (Up till week 3) # of Cases,9
+WHO,Measles | (Up till week 3) # of Deaths,9
+WHO,Measles | (Up till week 4) # of Alerts,9
+WHO,Measles | (Up till week 4) # of Outbreaks,9
+WHO,Measles | (Up till week 4) # of Cases,9
+WHO,Measles | (Up till week 4) # of Deaths,9
+WHO,Measles | (Up till week 5) # of Alerts,9
+WHO,Measles | (Up till week 5) # of Outbreaks,9
+WHO,Measles | (Up till week 5) # of Cases,9
+WHO,Measles | (Up till week 5) # of Deaths,9
+WHO,Measles | (Up till week 6) # of Alerts,9
+WHO,Measles | (Up till week 6) # of Outbreaks,9
+WHO,Measles | (Up till week 6) # of Cases,9
+WHO,Measles | (Up till week 6) # of Deaths,9
+WHO,Measles | (Up till week 7) # of Alerts,9
+WHO,Measles | (Up till week 7) # of Outbreaks,9
+WHO,Measles | (Up till week 7) # of Cases,9
+WHO,Measles | (Up till week 7) # of Deaths,9
+WHO,Measles | (Up till week 8) # of Alerts,9
+WHO,Measles | (Up till week 8) # of Outbreaks,9
+WHO,Measles | (Up till week 8) # of Cases,9
+WHO,Measles | (Up till week 8) # of Deaths,9
+WHO,Measles | (Up till week 9) # of Alerts,9
+WHO,Measles | (Up till week 9) # of Outbreaks,9
+WHO,Measles | (Up till week 9) # of Cases,9
+WHO,Measles | (Up till week 9) # of Deaths,9
+WHO,Measles | (Up till week 10) # of Alerts,9
+WHO,Measles | (Up till week 10) # of Outbreaks,9
+WHO,Measles | (Up till week 10) # of Cases,9
+WHO,Measles | (Up till week 10) # of Deaths,9
+WHO,Measles | (Up till week 11) # of Alerts,9
+WHO,Measles | (Up till week 11) # of Outbreaks,9
+WHO,Measles | (Up till week 11) # of Cases,9
+WHO,Measles | (Up till week 11) # of Deaths,9
+WHO,Measles | (Up till week 12) # of Alerts,9
+WHO,Measles | (Up till week 12) # of Outbreaks,9
+WHO,Measles | (Up till week 12) # of Cases,9
+WHO,Measles | (Up till week 12) # of Deaths,9
+WHO,Measles | (Up till week 13) # of Alerts,9
+WHO,Measles | (Up till week 13) # of Outbreaks,9
+WHO,Measles | (Up till week 13) # of Cases,9
+WHO,Measles | (Up till week 13) # of Deaths,9
+WHO,Measles | (Up till week 14) # of Alerts,9
+WHO,Measles | (Up till week 14) # of Outbreaks,9
+WHO,Measles | (Up till week 14) # of Cases,9
+WHO,Measles | (Up till week 14) # of Deaths,9
+WHO,Measles | (Up till week 15) # of Alerts,9
+WHO,Measles | (Up till week 15) # of Outbreaks,9
+WHO,Measles | (Up till week 15) # of Cases,9
+WHO,Measles | (Up till week 15) # of Deaths,9
+WHO,Measles | (Up till week 16) # of Alerts,9
+WHO,Measles | (Up till week 16) # of Outbreaks,9
+WHO,Measles | (Up till week 16) # of Cases,9
+WHO,Measles | (Up till week 16) # of Deaths,9
+WHO,Measles | (Up till week 17) # of Alerts,9
+WHO,Measles | (Up till week 17) # of Outbreaks,9
+WHO,Measles | (Up till week 17) # of Cases,9
+WHO,Measles | (Up till week 17) # of Deaths,9
+WHO,Measles | (Up till week 18) # of Alerts,9
+WHO,Measles | (Up till week 18) # of Outbreaks,9
+WHO,Measles | (Up till week 18) # of Cases,9
+WHO,Measles | (Up till week 18) # of Deaths,9
+WHO,Measles | (Up till week 19) # of Alerts,9
+WHO,Measles | (Up till week 19) # of Outbreaks,9
+WHO,Measles | (Up till week 19) # of Cases,9
+WHO,Measles | (Up till week 19) # of Deaths,9
+WHO,Measles | (Up till week 20) # of Alerts,9
+WHO,Measles | (Up till week 20) # of Outbreaks,9
+WHO,Measles | (Up till week 20) # of Cases,9
+WHO,Measles | (Up till week 20) # of Deaths,9
+WHO,Measles | (Up till week 22) # of Alerts,9
+WHO,Measles | (Up till week 22) # of Outbreaks,9
+WHO,Measles | (Up till week 22) # of Cases,9
+WHO,Measles | (Up till week 22) # of Deaths,9
+WHO,Measles | (Up till week 23) # of Alerts,9
+WHO,Measles | (Up till week 23) # of Outbreaks,9
+WHO,Measles | (Up till week 23) # of Cases,9
+WHO,Measles | (Up till week 23) # of Deaths,9
+WHO,Measles | (Up till week 24) # of Alerts,9
+WHO,Measles | (Up till week 24) # of Outbreaks,9
+WHO,Measles | (Up till week 24) # of Cases,9
+WHO,Measles | (Up till week 24) # of Deaths,9
+WHO,Measles | (Up till week 25) # of Alerts,9
+WHO,Measles | (Up till week 25) # of Outbreaks,9
+WHO,Measles | (Up till week 25) # of Cases,9
+WHO,Measles | (Up till week 25) # of Deaths,9
+WHO,Measles | (Up till week 26) # of Alerts,9
+WHO,Measles | (Up till week 26) # of Outbreaks,9
+WHO,Measles | (Up till week 26) # of Cases,9
+WHO,Measles | (Up till week 26) # of Deaths,9
+WHO,Measles | (Up till week 27) # of Alerts,9
+WHO,Measles | (Up till week 27) # of Outbreaks,9
+WHO,Measles | (Up till week 27) # of Cases,9
+WHO,Measles | (Up till week 27) # of Deaths,9
+WHO,Measles | (Up till week 28) # of Alerts,9
+WHO,Measles | (Up till week 28) # of Outbreaks,9
+WHO,Measles | (Up till week 28) # of Cases,9
+WHO,Measles | (Up till week 28) # of Deaths,9
+WHO,Measles | (Up till week 29) # of Alerts,9
+WHO,Measles | (Up till week 29) # of Outbreaks,9
+WHO,Measles | (Up till week 29) # of Cases,9
+WHO,Measles | (Up till week 29) # of Deaths,9
+WHO,Measles | (Up till week 30) # of Alerts,9
+WHO,Measles | (Up till week 30) # of Outbreaks,9
+WHO,Measles | (Up till week 30) # of Cases,9
+WHO,Measles | (Up till week 30) # of Deaths,9
+WHO,Measles | (Up till week 31) # of Alerts,9
+WHO,Measles | (Up till week 31) # of Outbreaks,9
+WHO,Measles | (Up till week 31) # of Cases,9
+WHO,Measles | (Up till week 31) # of Deaths,9
+WHO,Measles | (Up till week 32) # of Alerts,9
+WHO,Measles | (Up till week 32) # of Outbreaks,9
+WHO,Measles | (Up till week 32) # of Cases,9
+WHO,Measles | (Up till week 32) # of Deaths,9
+WHO,Measles | (Up till week 33) # of Alerts,9
+WHO,Measles | (Up till week 33) # of Outbreaks,9
+WHO,Measles | (Up till week 33) # of Cases,9
+WHO,Measles | (Up till week 33) # of Deaths,9
+WHO,Measles | (Up till week 35) # of Alerts,9
+WHO,Measles | (Up till week 35) # of Outbreaks,9
+WHO,Measles | (Up till week 35) # of Cases,9
+WHO,Measles | (Up till week 35) # of Deaths,9
+WHO,Wild Polio | Year 2014 (till 1 Nov) P1,9
+WHO,Wild Polio | Year 2014 (till 1 Nov) P3,9
+WHO,Wild Polio | Year 2014 (till 1 Nov) P1+P3,9
+WHO,Wild Polio | Year 2014 (till 8 Nov) P1,9
+WHO,Wild Polio | Year 2014 (till 8 Nov) P3,9
+WHO,Wild Polio | Year 2014 (till 8 Nov) P1+P3,9
+WHO,Leishmani-asis | <5M,8
+WHO,Leishmani-asis | >5M,8
+WHO,Leishmani-asis | <5F,8
+WHO,Leishmani-asis | >5F,8
+WHO,AJS | <5M,8
+WHO,AJS | >5M,8
+WHO,AJS | <5F,8
+WHO,AJS | >5F,8
+WHO,Leishma-niasis | <5M,6
+WHO,Leishma-niasis | >5M,6
+WHO,Leishma-niasis | <5F,6
+WHO,Leishma-niasis | >5F,6
+WHO,Typhoid | <5M,6
+WHO,Typhoid | >5M,6
+WHO,Typhoid | <5F,6
+WHO,Typhoid | >5F,6
+WHO,Dengue Fever | <5M,6
+WHO,Dengue Fever | >5M,6
+WHO,Dengue Fever | <5F,6
+WHO,Dengue Fever | >5F,6
+WHO,DHF | <5M,5
+WHO,DHF | >5M,5
+WHO,DHF | <5F,5
+WHO,DHF | >5F,5
+WHO,Malaria | <5M,4
+WHO,Malaria | >5M,4
+WHO,Malaria | <5F,4
+WHO,Malaria | >5F,4
+WHO,Date,4
+WHO,BD | <5M,3
+WHO,BD | >5M,3
+WHO,BD | <5F,3
+WHO,BD | >5F,3
+WHO,AD | <5M,3
+WHO,AD | >5M,3
+WHO,AD | <5F,3
+WHO,AD | >5F,3
+WHO,Acute diarrhoea | <5M,2
+WHO,Acute diarrhoea | >5M,2
+WHO,Acute diarrhoea | <5F,2
+WHO,Acute diarrhoea | >5F,2
+WHO,MERS-COV | <5M,1
+WHO,MERS-COV | >5M,1
+WHO,MERS-COV | <5F,1
+WHO,MERS-COV | >5F,1
+WHO,Bloody diarrhoea | <5M,1
+WHO,Bloody diarrhoea | >5M,1
+WHO,Bloody diarrhoea | <5F,1
+WHO,Bloody diarrhoea | >5F,1
+WHO,SARI | <5M,1
+WHO,SARI | >5M,1
+WHO,SARI | <5F,1
+WHO,SARI | >5F,1
+WHO,Naegleria Meningitis | <5M,1
+WHO,Naegleria Meningitis | >5M,1
+WHO,Naegleria Meningitis | <5F,1
+WHO,Naegleria Meningitis | >5F,1
+WHO,Acute Diarrhoea | <5M,1
+WHO,Acute Diarrhoea | >5M,1
+WHO,Acute Diarrhoea | <5F,1
+WHO,Acute Diarrhoea | >5F,1
+WHO,Bloody Diarrhoea | <5M,1
+WHO,Bloody Diarrhoea | >5M,1
+WHO,Bloody Diarrhoea | <5F,1
+WHO,Bloody Diarrhoea | >5F,1
