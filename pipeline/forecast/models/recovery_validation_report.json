@@ -1,0 +1,66 @@
+[
+  {
+    "disease": "dengue",
+    "n_censored_validated": 45615,
+    "mean_true_value_censored_cells": 10.818305382001535,
+    "censored_aware_model": {
+      "pearson_r": 0.663061686170745,
+      "spearman_r": 0.6953673530214984,
+      "rmse": 10.838796101222727
+    },
+    "naive_treat_as_zero": {
+      "pearson_r": null,
+      "spearman_r": null,
+      "rmse": 15.437206130453372
+    },
+    "rmse_improvement_pct": 29.787838488204446
+  },
+  {
+    "disease": "malaria",
+    "n_censored_validated": 19656,
+    "mean_true_value_censored_cells": 31.1011396011396,
+    "censored_aware_model": {
+      "pearson_r": 0.48073993777692037,
+      "spearman_r": 0.5611720637579366,
+      "rmse": 40.8212470389351
+    },
+    "naive_treat_as_zero": {
+      "pearson_r": null,
+      "spearman_r": null,
+      "rmse": 36.5328142927221
+    },
+    "rmse_improvement_pct": -11.738577575358928
+  },
+  {
+    "disease": "cholera",
+    "n_censored_validated": 46080,
+    "mean_true_value_censored_cells": 8.298958333333333,
+    "censored_aware_model": {
+      "pearson_r": 0.30324068490279243,
+      "spearman_r": 0.3119366708778615,
+      "rmse": 9.194605041843895
+    },
+    "naive_treat_as_zero": {
+      "pearson_r": null,
+      "spearman_r": null,
+      "rmse": 10.339965529573965
+    },
+    "rmse_improvement_pct": 11.077024236242902
+  },
+  {
+    "disease": "ari",
+    "n_censored_validated": 29656,
+    "mean_true_value_censored_cells": 31.266725114647965,
+    "censored_aware_model": {
+      "pearson_r": 0.5205905775396257,
+      "spearman_r": 0.5633180901601795,
+      "rmse": 29.154810352173502
+    },
+    "naive_treat_as_zero": {
+      "pearson_r": null,
+      "spearman_r": null,
+      "rmse": 36.56194325568292
+    },
+    "rmse_improvement_pct": 20.25913352501609
+  }
+]

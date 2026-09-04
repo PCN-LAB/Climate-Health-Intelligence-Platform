@@ -1,0 +1,40 @@
+{
+  "disease": "malaria",
+  "category_raw": "Malaria",
+  "fit_timestamp_utc": "2026-09-04T11:00:16.349743+00:00",
+  "data_vintage": {
+    "disease_panel": "gold_disease_panel_synthetic_distorted.parquet",
+    "climate_panel": "gold_climate_panel_synthetic.parquet",
+    "mode": "synthetic (distorted)"
+  },
+  "feature_config": {
+    "lag_windows_weeks": {
+      "precip": 12,
+      "temp": 12
+    },
+    "spline_df": {
+      "precip": 5,
+      "temp": 5
+    },
+    "seasonal_harmonics": 2,
+    "district_effect_proxy": "province fixed effect (7 levels) \u2014 see features.py docstring for why not full per-district (164) effects",
+    "ridge_lambda": 2.0
+  },
+  "coverage_at_fit_time": {
+    "n_rows": 46084,
+    "n_reported_or_zero": 24662,
+    "n_rank_censored": 19656,
+    "n_not_reported": 1766,
+    "reported_frac": 0.535153198507074,
+    "rank_censored_frac": 0.426525475219165
+  },
+  "l2_fit": {
+    "success": true,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "nll": 142435.8212677023,
+    "n_obs_rows": 24662,
+    "n_censored_rows": 19656,
+    "n_dropped_not_reported": 1766
+  },
+  "l2_alpha": 0.43245635497165696
+}
