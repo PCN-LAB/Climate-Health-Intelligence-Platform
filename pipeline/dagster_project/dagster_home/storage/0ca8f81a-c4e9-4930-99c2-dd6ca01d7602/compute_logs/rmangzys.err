@@ -1,0 +1,6 @@
+2026-09-04 15:34:40 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 228741 - LOGS_CAPTURED - Capturing logs for process (pid: 228741).
+2026-09-04 15:34:40 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 228741 - bronze_climate_cache - STEP_START - Started execution of step "bronze_climate_cache".
+2026-09-04 15:34:40 +0500 - dagster - INFO - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - bronze_climate_cache - [bronze:climate_era5_cache] 161 cached district files (+0 new since last watermark)
+2026-09-04 15:34:40 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 228741 - bronze_climate_cache - STEP_OUTPUT - Yielded output "result" of type "Any". (Type check passed).
+2026-09-04 15:34:40 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 228741 - bronze_climate_cache - ASSET_MATERIALIZATION - Materialized value bronze_climate_cache.
+2026-09-04 15:34:40 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 228741 - bronze_climate_cache - STEP_SUCCESS - Finished execution of step "bronze_climate_cache" in 221ms.

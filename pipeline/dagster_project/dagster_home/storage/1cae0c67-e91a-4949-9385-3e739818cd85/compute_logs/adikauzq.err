@@ -1,0 +1,17 @@
+2026-09-04 15:33:27 +0500 - dagster - DEBUG - __ASSET_JOB - 1cae0c67-e91a-4949-9385-3e739818cd85 - 228215 - LOGS_CAPTURED - Capturing logs for process (pid: 228215).
+2026-09-04 15:33:27 +0500 - dagster - DEBUG - __ASSET_JOB - 1cae0c67-e91a-4949-9385-3e739818cd85 - 228215 - gold_climate_panel - STEP_START - Started execution of step "gold_climate_panel".
+2026-09-04 15:34:23 +0500 - dagster - INFO - __ASSET_JOB - 1cae0c67-e91a-4949-9385-3e739818cd85 - gold_climate_panel - [build_climate_panel.py] exit=0 duration=56.2s
+2026-09-04 15:34:23 +0500 - dagster - DEBUG - __ASSET_JOB - 1cae0c67-e91a-4949-9385-3e739818cd85 - gold_climate_panel - Loading cached daily data...
+326080 daily rows across 160 districts.
+Aggregating to epiweek...
+46720 district-epiweek rows.
+Gap check OK: every district has a fully consecutive weekly series.
+Computing lag / rolling features...
+Wrote /home/usaid/Desktop/CHIP_full/pipeline/gold/gold_climate_panel.csv and /home/usaid/Desktop/CHIP_full/pipeline/gold/gold_climate_panel.parquet (46720 rows, 160 districts).
+
+2026-09-04 15:34:23 +0500 - dagster - INFO - __ASSET_JOB - 1cae0c67-e91a-4949-9385-3e739818cd85 - gold_climate_panel - gold_climate_panel rows=46720
+2026-09-04 15:34:23 +0500 - dagster - DEBUG - __ASSET_JOB - 1cae0c67-e91a-4949-9385-3e739818cd85 - 228215 - gold_climate_panel - STEP_OUTPUT - Yielded output "result" of type "Any". (Type check passed).
+2026-09-04 15:34:23 +0500 - dagster - DEBUG - __ASSET_JOB - 1cae0c67-e91a-4949-9385-3e739818cd85 - gold_climate_panel - Writing file at: /home/usaid/Desktop/CHIP_full/pipeline/dagster_project/dagster_home/storage/gold_climate_panel using PickledObjectFilesystemIOManager...
+2026-09-04 15:34:23 +0500 - dagster - DEBUG - __ASSET_JOB - 1cae0c67-e91a-4949-9385-3e739818cd85 - 228215 - gold_climate_panel - ASSET_MATERIALIZATION - Materialized value gold_climate_panel.
+2026-09-04 15:34:23 +0500 - dagster - DEBUG - __ASSET_JOB - 1cae0c67-e91a-4949-9385-3e739818cd85 - 228215 - gold_climate_panel - HANDLED_OUTPUT - Handled output "result" using IO manager "io_manager"
+2026-09-04 15:34:23 +0500 - dagster - DEBUG - __ASSET_JOB - 1cae0c67-e91a-4949-9385-3e739818cd85 - 228215 - gold_climate_panel - STEP_SUCCESS - Finished execution of step "gold_climate_panel" in 56.45s.
