@@ -1,0 +1,15 @@
+{
+  "n_messages": 20000,
+  "kill_after_approx": 8000,
+  "kill_ts": 1788520102.1005244,
+  "restart_launch_ts": 1788520102.1037445,
+  "recovery_time_to_first_message_s": 7.126144886016846,
+  "recovery_time_to_full_drain_s": 41.29910373687744,
+  "total_messages_consumed_across_all_runs": 20000,
+  "unique_messages_consumed": 20000,
+  "missing_count": 0,
+  "missing_sample": [],
+  "duplicate_count": 0,
+  "no_data_loss": true,
+  "no_duplication": true
+}
