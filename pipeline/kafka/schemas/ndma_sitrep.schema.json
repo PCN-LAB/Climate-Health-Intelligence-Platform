@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "chip://schemas/ndma_sitrep.v1",
+  "title": "ndma_sitrep.v1",
+  "description": "NDMA/PDMA situation-report event, representative stand-in shape.",
+  "type": "object",
+  "required": ["schema_version", "message_id", "produced_at", "district", "date", "event_type", "severity"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "message_id": {"type": "string"},
+    "produced_at": {"type": "string", "format": "date-time"},
+    "district": {"type": "string"},
+    "date": {"type": "string", "format": "date"},
+    "event_type": {"type": "string", "enum": ["flood", "heatwave", "displacement", "disease_outbreak", "other"]},
+    "severity": {"type": "string", "enum": ["low", "medium", "high", "critical"]},
+    "affected_population": {"type": ["integer", "null"], "minimum": 0}
+  }
+}

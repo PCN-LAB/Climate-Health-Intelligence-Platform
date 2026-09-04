@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "chip://schemas/hospital_feed.v1",
+  "title": "hospital_feed.v1",
+  "description": "PLACEHOLDER schema for the anticipated hospital integration -- no real connection exists yet. Shape is a reasonable guess (facility-level disease counts) and per docs/DECISION-ingestion-and-forecast-architecture.md Sec1.5 is an explicitly open question whether real hospital data arrives at facility-level/daily grain or aggregates cleanly to district x epiweek. Do not treat this as final.",
+  "type": "object",
+  "required": ["schema_version", "message_id", "produced_at", "facility_id", "district", "timestamp", "disease_category", "count"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "message_id": {"type": "string"},
+    "produced_at": {"type": "string", "format": "date-time"},
+    "facility_id": {"type": "string"},
+    "district": {"type": "string"},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "disease_category": {"type": "string"},
+    "count": {"type": "integer", "minimum": 0}
+  }
+}
