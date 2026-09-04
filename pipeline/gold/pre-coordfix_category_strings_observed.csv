@@ -1,0 +1,508 @@
+source,category_raw,frequency
+AJK,Acute Diarrhea (Non-Cholera) (New Cases),2
+AJK,Influenza-Like Illness (New Cases),2
+AJK,Pneumonia/ALRI (Acute Lower Respiratory Infections) under 5 years (New Cases),2
+AJK,Tuberculosis (New Cases),2
+AJK,Animal / Dog Bite (New Cases),2
+AJK,Severe Acute Respiratory Infection (New Cases),2
+AJK,Bloody Diarrhea (New Cases),2
+AJK,"Viral Hepatitis (B, C & D) (New Cases)",2
+AJK,Typhoid Fever (New Cases),2
+AJK,Acute Viral Hepatitis (A & E) (New Susp. Cases),2
+AJK,Measles (New Cases),2
+AJK,Acute Watery Diarrhea (Suspected Cholera) (New Cases),2
+AJK,Chickenpox/ Varicella (New cases),2
+AJK,Mumps (New Cases),2
+AJK,Acute Flaccid Paralysis (New Cases),2
+AJK,Meningitis (New Cases),2
+AJK,Acute Diarrhea (Non-Cholera),1
+AJK,Influenza-Like Illness,1
+AJK,Pneumonia/ALRI (Acute Lower Respiratory Infections) under 5 years,1
+AJK,Severe Acute Respiratory Infection,1
+AJK,Acute Viral Hepatitis (A & E),1
+AJK,Animal / Dog Bite,1
+AJK,Tuberculosis,1
+AJK,"Viral Hepatitis (B, C & D)",1
+AJK,Typhoid Fever,1
+AJK,Bloody Diarrhea,1
+AJK,Measles,1
+AJK,Malaria,1
+AJK,Meningitis,1
+AJK,Acute Watery Diarrhea (Suspected Cholera),1
+AJK,Chickenpox/ Varicella,1
+AJK,Mumps,1
+AJK,Acute Flaccid Paralysis,1
+AJK,Diphtheria (Probable),1
+AJK,Dengue Fever (New Cases),1
+AJK,HIV/AIDS (New Cases),1
+DHIS,TOTAL,3083
+DHIS,OPD-Drug Dependence,622
+DHIS,OPD-Acute Conjunctivitis,585
+DHIS,OPD-Susp Meningitis,584
+DHIS,OPD-Worm Infestations,548
+DHIS,OPD-Susp diphtheria,511
+DHIS,OPD-Acute respiratory infections (ARI),511
+DHIS,OPD-Susp Viral Hemorrhagic Fever (CCHF),510
+DHIS,OPD-Acu Watery Diarrhea/Susp Cholera,476
+DHIS,OPD-Susp pertussis,474
+DHIS,OPD-Asthma,474
+DHIS,OPD-Susp Malaria,474
+DHIS,OPD-Dog bite,474
+DHIS,OPD-Susp Measles,473
+DHIS,OPD-Burns,438
+DHIS,OPD-Lung Cancer,438
+DHIS,OPD-Breast cancer,437
+DHIS,OPD-Cataract,437
+DHIS,OPD-Otitis Media,406
+DHIS,OPD-Goiter,401
+DHIS,OPD-Injuries,401
+DHIS,OPD-Peptic Ulcer Dis,401
+DHIS,OPD-Prostate cancer,401
+DHIS,OPD-Susp dengue fever,400
+DHIS,OPD-Chronic Liver Dis,400
+DHIS,OPD-Dental Caries,400
+DHIS,OPD-Fever (other causes),400
+DHIS,OPD-Urinary Tract Infection UTI,400
+DHIS,OPD-Pneumonia,400
+DHIS,OPD-Scabies,400
+DHIS,OPD-Snake bite,365
+DHIS,OPD-Glaucoma,364
+DHIS,OPD-Hypertension,364
+DHIS,OPD-Ischemic Heart Dis,364
+DHIS,OPD Depression,333
+DHIS,OPD Dermatitis,333
+DHIS,OPD Diabetes Mellitus,333
+DHIS,OPD Epilepsy,333
+DHIS,OPD-Bloody Diarrhea/Dysentery,331
+DHIS,OPD-Chronic Obstructive Pulmonary Dis,327
+DHIS,OPD-Fractures,327
+DHIS,OPD-Depression,326
+DHIS,OPD-Dermatitis,326
+DHIS,OPD-Epilepsy,326
+DHIS,OPD Fractures,296
+DHIS,OPD Trachoma,296
+DHIS,OPD-Sexually Transmitted Infections,295
+DHIS,OPD-Trachoma,290
+DHIS,OPD-Susp Neonatal Tetanus,289
+DHIS,OPD-Diabetes Mellitus,289
+DHIS,OPD Chronic Obstructive Pulmonary Dis,259
+DHIS,OPD Scabies,259
+DHIS,OPD Silicosis,259
+DHIS,OPD-Silicosis,258
+DHIS,OPD-Susp Hepatitis B,222
+DHIS,OPD-Susp Hepatitis C,222
+DHIS,OPD-Susp Hepatitis D,222
+DHIS,OPD Glaucoma,222
+DHIS,OPD Hypertension,222
+DHIS,OPD Ischemic Heart Dis,222
+DHIS,OPD Pneumonia,222
+DHIS,OPD Sexually Transmitted Infections,222
+DHIS,OPD Chronic Liver Dis,222
+DHIS,OPD Dental Caries,222
+DHIS,OPD Fever (other causes),222
+DHIS,OPD-Susp E Hepatitis,217
+DHIS,OPD-Chicken Pox,185
+DHIS,OPD-Cough >2 Wks (TB Susp),185
+DHIS,OPD-Seasonal Influenza ILI,185
+DHIS,OPD-Susp Acute Flaccid Paralysis AFP,185
+DHIS,OPD-Susp Corona Virus,185
+DHIS,OPD-Susp Hepatitis E,185
+DHIS,OPD Chikungunya,185
+DHIS,OPD Dog bite,185
+DHIS,OPD Snake bite,185
+DHIS,OPD Susp dengue fever,185
+DHIS,OPD Cataract,185
+DHIS,OPD Goiter,185
+DHIS,OPD Injuries,185
+DHIS,OPD Peptic Ulcer Dis,185
+DHIS,OPD Prostate cancer,185
+DHIS,OPD-Susp Enteric / Typhoid Fever,184
+DHIS,OPD-Susp HIV/ AIDS,184
+DHIS,OPD-Susp B Hepatitis,180
+DHIS,OPD-Susp C Hepatitis,180
+DHIS,OPD-Susp D Hepatitis,180
+DHIS,OPD-Susp Hepatitis A,148
+DHIS,OPD Cutaneous Leishmaniasis,148
+DHIS,OPD Susp Malaria,148
+DHIS,OPD Urinary Tract Infection UTI,148
+DHIS,OPD Burns,148
+DHIS,OPD Lung Cancer,148
+DHIS,OPD Otitis Media,148
+DHIS,OPD Susp Measles,148
+DHIS,OPD Diarrhea/Gastroenteritis,148
+DHIS,OPD-Diarrhea/Gastroenteritis,147
+DHIS,OPD-Cutaneous Leishmaniasis,147
+DHIS,OPD Diarrhea/Gastr oenteritis,143
+DHIS,OPD-Bloody Diarrhea/Dyse ntery,143
+DHIS,OPD-Chikungunya,111
+DHIS,OPD Chicken Pox,111
+DHIS,OPD Cough >2 Wks (TB Susp),111
+DHIS,OPD Seasonal Influenza ILI,111
+DHIS,OPD Susp Acute Flaccid Paralysis AFP,111
+DHIS,OPD Susp Corona Virus,111
+DHIS,OPD Susp Enteric / Typhoid Fever,111
+DHIS,OPD Susp HIV/ AIDS,111
+DHIS,OPD Susp Hepatitis A,111
+DHIS,OPD Susp diphtheria,111
+DHIS,OPD Susp Hepatitis B,111
+DHIS,OPD Susp Hepatitis C,111
+DHIS,OPD Susp Hepatitis E,111
+DHIS,OPD Asthma,111
+DHIS,OPD Breast cancer,111
+DHIS,OPD-Susp Viral Hemorrhagi c Fever (CCHF),74
+DHIS,OPD Diarrhea/Gast roenteritis,74
+DHIS,OPD-Acu Watery Diarrhea/Sus p Cholera,74
+DHIS,OPD-Bloody Diarrhea/Dys entery,74
+DHIS,OPD-Susp A Hepatitis,74
+DHIS,OPD Susp Hepatitis D,74
+DHIS,OPD Susp Neonatal Tetanus,74
+DHIS,OPD Susp pertussis,74
+DHIS,OPD Acute respiratory infections (ARI),74
+DHIS,OPD-Diarrhea/Gastro enteritis,73
+DHIS,OPD-Acu Watery Diarrhea/Susp,72
+DHIS,OPD-Emergency Patient,72
+DHIS,Seasonal Influenza ILI,67
+DHIS,AFP,67
+DHIS,Susp HIV/ AIDS,67
+DHIS,Susp Measles,67
+DHIS,Susp Meningitis,67
+DHIS,Susp Neonatal Tetanus,67
+DHIS,Susp Viral Hemorrhagic Fever (CCHF),67
+DHIS,Susp dengue fever,67
+DHIS,Susp diphtheria,67
+DHIS,Susp pertussis,67
+DHIS,Chicken Pox,67
+DHIS,OPD Emergency Patient Attended,37
+DHIS,OPD Urinary Tract Infection,37
+DHIS,UTI OPD-Worm Infestations,37
+DHIS,OPD-Cutaneous Leishmania sis,37
+DHIS,OPD-ChronicObstructivePulmonaryDis,37
+DHIS,OPD-DentalCaries,37
+DHIS,OPD-DiabetesMellitus,37
+DHIS,OPD-DrugDependence,37
+DHIS,OPD-Fever(othercauses),37
+DHIS,OPD-Bloody Diarrhea/Dyse,37
+DHIS,ntery,37
+DHIS,OPD-Breast cancer [col 1],37
+DHIS,OPD-Breast cancer [col 2],37
+DHIS,OPD-Susp / Enteric Typhoid Fever,37
+DHIS,OPD-Bloody Diarrhea/Dysen tery,37
+DHIS,OPD-Acute Conjunctiviti s,37
+DHIS,OPD-Susp HIV/AIDS,37
+DHIS,OPD-Diarrhea/Gastr oenteritis,37
+DHIS,OPD-Monkey Pox (Suspected),37
+DHIS,OPD-Monkey Pox (Probable),37
+DHIS,OPD-Monkey Pox (Confirmed),37
+DHIS,OPD-Chronic Obstructive Pulmonary,36
+DHIS,OPD-Acu Watery Diarrhea/ Susp Cholera,36
+DHIS,OPD-Acute Respiratory Infections (AURI),36
+DHIS,OPD-Acute Viral Hepatitis,36
+DHIS,OPD-Chicken Pox (Varicella),36
+DHIS,OPD-Cough >2 Wks (Presumptive TB),36
+DHIS,OPD-Diarrhea/Gastr.,36
+DHIS,OPD-Seasonal Influenza,36
+DHIS,OPD-Susp Acu Flaccid Paralysis AFP,36
+DHIS,OPD-Susp Mumps,36
+DHIS,OPD-Suspected Hepatitis,36
+DHIS,SuspEnteric / Typhoid Fever,32
+DHIS,OPD-Otitis Media [col 1],32
+DHIS,OPD-Otitis Media [col 2],32
+DHIS,OPD-Sexually Transmitted,32
+DHIS,Infections OPD-Silicosis,32
+DHIS,Suspected Measles,31
+DHIS,Suspected Nenonatal Tetanus,31
+DHIS,Acute Flaccid Paralysis,31
+DHIS,Suspected HIV/AIDS (PHC+SHC),31
+DHIS,Suspected Dengue Fever,31
+DHIS,Suspected Infulenza H1N1,31
+DHIS,Suspected Viral Hemorrhagic Fever,31
+DHIS,Chicken-Pox,31
+DHIS,Susp Enteric / Typhoid Fever,24
+DHIS,Suspected Diptheria,22
+DHIS,Suspected Pertusis,22
+DHIS,Suspected Meningits,18
+DHIS,Susp Enteric / Typhoid,11
+DHIS,C-Sections (%),1
+DHIS,NORMAL DELIVERIES+VF DELIVERIES (%),1
+DHIS,Suspected Meningitis,1
+NIH,ILI,15140
+NIH,Malaria,14824
+NIH,Typhoid,14733
+NIH,B. Diarrhea,13662
+NIH,ALRI < 5 years,12204
+NIH,SARI,11863
+NIH,Dog Bite,11704
+NIH,AD (Non- Cholera),9436
+NIH,TB,9059
+NIH,CL,6218
+NIH,"VH (B, C & D)",5601
+NIH,Measles,3345
+NIH,ALRI <5 Years,2762
+NIH,AVH (A & E),2713
+NIH,AWD (S. Cholera),2607
+NIH,AD (non- cholera),2432
+NIH,AVH (A&E),2391
+NIH,AWD (S.Cholera),2147
+NIH,Dengue,1380
+NIH,AD (Non-Cholera),1342
+NIH,B.Diarrhea,1321
+NIH,AD Non- Cholera),1318
+NIH,Animal / Dog Bite,641
+NIH,Pertussis,517
+NIH,Mumps,485
+NIH,Gonorrhea,338
+NIH,Malari a,320
+NIH,Chickenpox/ Varicella,273
+NIH,AVH(A&E),266
+NIH,AD Non-Cholera),204
+NIH,HIV/AIDS,201
+NIH,Meningitis,195
+NIH,AD (Non- Choler a),184
+NIH,AFP,181
+NIH,Typ hoid,176
+NIH,Brucellosis,159
+NIH,Syphilis,157
+NIH,NT,152
+NIH,ALRI < 5 Years,140
+NIH,"VH(B,C&D)",139
+NIH,Diphtheria (Probable),133
+NIH,Chikungunya,131
+NIH,Leprosy,126
+NIH,Typh oid,114
+NIH,"VH (B,C & D)",102
+NIH,VL,101
+NIH,Rubella (CRS),93
+NIH,SARI [col 1],76
+NIH,SARI [col 2],76
+NIH,Typhoi d,76
+NIH,AWD (S.Chol era),74
+NIH,ARI,73
+NIH,Presumptive TB,73
+NIH,AD (Non- Chole ra),71
+NIH,S. Cholera,70
+NIH,B. Diarrhea [col 1],68
+NIH,B. Diarrhea [col 2],68
+NIH,Rabies / Dog bite,59
+NIH,CCHF,53
+NIH,Anthrax,45
+NIH,B. Diarr hea,41
+NIH,Chickenpox,40
+NIH,B. Diarrhe a,39
+NIH,Typhoid [col 1],39
+NIH,Typhoid [col 2],39
+NIH,Den gue,38
+NIH,Dengu e,38
+NIH,B. Diar rhea,38
+NIH,Dog Bite [col 1],38
+NIH,Dog Bite [col 2],38
+NIH,Brucell osis,37
+NIH,Mump s,37
+NIH,AD (non- chole ra),37
+NIH,Diarrhea/Gastroenteritis,37
+NIH,Diarrhea/ Gastroenteritis,36
+NIH,Hepatitis C,36
+NIH,AWD/S. Cholera,36
+NIH,Typhoid Fever,36
+NIH,Pneumonia,36
+NIH,"VH (B, C&D)",34
+NIH,Measels,34
+NIH,Malar ia,33
+NIH,Sari,32
+NIH,AD (Non- Cholera) [col 1],31
+NIH,AD (Non- Cholera) [col 2],31
+NIH,Mala ria,31
+NIH,AD (Non- Cholera ),31
+NIH,AVH(A&E ),31
+NIH,(Non- Cholera),30
+NIH,5 years,30
+NIH,COVID-19,28
+NIH,Diphtheria,22
+NIH,AVH,15
+NIH,AD (non-cholera),15
+NIH,Rubella,13
+NIH,Rabies/Dog bite,7
+NIH,Rabies/ Dog bite,7
+NIH,Rabies,5
+NIH,B. diarrhea,5
+NIH,DF,4
+NIH,Non-Cholera,4
+NIH,Chickenpox/Varicella,2
+NIH,Dengue fever,2
+NIH,AD (Non Cholera),2
+NIH,AWD,2
+NIH,Bloody Diarrhea,2
+NIH,S.Cholera,1
+NIH,AD(Non-Cholera),1
+NIH,ALRI <5 years,1
+NIH,NNT,1
+NIH,Rabies /Dog bite,1
+NIH,ALRI<5years,1
+NIH,CRS,1
+NIH,MeningiƟs,1
+NIH,Pertusis,1
+NIH,Chickenpox/ Vericella,1
+NIH,VH (B & C)),1
+PITB-DSS,ACUTE FLACCID PARALYSIS | Total No. of Males,259
+PITB-DSS,ACUTE FLACCID PARALYSIS | Total No. of Females,259
+PITB-DSS,DOG BITE | Total No. of Males,222
+PITB-DSS,DOG BITE | Total No. of Females,222
+PITB-DSS,HIV/AIDS | Total No. of Males,185
+PITB-DSS,HIV/AIDS | Total No. of Females,185
+PITB-DSS,DIPHTHERIA | Total No. of Males,185
+PITB-DSS,DIPHTHERIA | Total No. of Females,185
+PITB-DSS,SEXUALLY TRANSMITTED INFECTIONS | Total No. of Males,185
+PITB-DSS,SEXUALLY TRANSMITTED INFECTIONS | Total No. of Females,185
+PITB-DSS,TUBERCULOSIS (SUSPECTED) | Total No. of Males,148
+PITB-DSS,TUBERCULOSIS (SUSPECTED) | Total No. of Females,148
+PITB-DSS,PNEUMONIA | Total No. of Males,148
+PITB-DSS,PNEUMONIA | Total No. of Females,148
+PITB-DSS,MENINGITIS | Total No. of Males,148
+PITB-DSS,MENINGITIS | Total No. of Females,148
+PITB-DSS,NEONATAL TETANUS | Total No. of Males,148
+PITB-DSS,NEONATAL TETANUS | Total No. of Females,148
+PITB-DSS,DIARRHEA (ACUTE) | Total No. of Males,148
+PITB-DSS,DIARRHEA (ACUTE) | Total No. of Females,148
+PITB-DSS,NEONATAL TETANUS (SUSPECTED) | Total No. of Males,148
+PITB-DSS,NEONATAL TETANUS (SUSPECTED) | Total No. of Females,148
+PITB-DSS,SCABIES | Total No. of Males,111
+PITB-DSS,SCABIES | Total No. of Females,111
+PITB-DSS,PYREXIA OF UNKNOWN ORIGIN | Total No. of Males,111
+PITB-DSS,PYREXIA OF UNKNOWN ORIGIN | Total No. of Females,111
+PITB-DSS,ACUTE VIRAL HEPATITIS | Total No. of Males,111
+PITB-DSS,ACUTE VIRAL HEPATITIS | Total No. of Females,111
+PITB-DSS,MEASLES (SUSPECTED) | Total No. of Males,111
+PITB-DSS,MEASLES (SUSPECTED) | Total No. of Females,111
+PITB-DSS,SCABIES (SUSPECTED) | Total No. of Males,111
+PITB-DSS,SCABIES (SUSPECTED) | Total No. of Females,111
+PITB-DSS,BLOODY DIARRHEA / DYSENTERY | Total No. of Males,111
+PITB-DSS,BLOODY DIARRHEA / DYSENTERY | Total No. of Females,111
+PITB-DSS,PERTUSSIS (SUSPECTED) | Total No. of Males,111
+PITB-DSS,PERTUSSIS (SUSPECTED) | Total No. of Females,111
+PITB-DSS,MALARIA (SUSPECTED) | Total No. of Males,111
+PITB-DSS,MALARIA (SUSPECTED) | Total No. of Females,111
+PITB-DSS,MENINGITIS (SUSPECTED) | Total No. of Males,111
+PITB-DSS,MENINGITIS (SUSPECTED) | Total No. of Females,111
+PITB-DSS,CUTANEOUS LEISHMANIASIS (SUSPECTED) | Total No. of Males,111
+PITB-DSS,CUTANEOUS LEISHMANIASIS (SUSPECTED) | Total No. of Females,111
+PITB-DSS,BLOODY DIARRHEA/ DYSENTERY (SUSPECTED) | Total No. of Males,111
+PITB-DSS,BLOODY DIARRHEA/ DYSENTERY (SUSPECTED) | Total No. of Females,111
+PITB-DSS,PERTUSSIS | Total No. of Males,76
+PITB-DSS,PERTUSSIS | Total No. of Females,76
+PITB-DSS,CUTANEOUS LEISHMANIASIS | Total No. of Males,74
+PITB-DSS,CUTANEOUS LEISHMANIASIS | Total No. of Females,74
+PITB-DSS,Measles | Total No. of Males,74
+PITB-DSS,Measles | Total No. of Females,74
+PITB-DSS,MALARIA | Total No. of Males,74
+PITB-DSS,MALARIA | Total No. of Females,74
+PITB-DSS,ON SNAKE BITE | Total No. of Males,74
+PITB-DSS,ON SNAKE BITE | Total No. of Females,74
+PITB-DSS,TUBERCULOSIS | Total No. of Males,74
+PITB-DSS,TUBERCULOSIS | Total No. of Females,74
+PITB-DSS,ACUTE (UPPER) RESPIRATORY INFECTIONS | Total No. of Males,74
+PITB-DSS,ACUTE (UPPER) RESPIRATORY INFECTIONS | Total No. of Females,74
+PITB-DSS,SNAKE BITE | Total No. of Males,74
+PITB-DSS,SNAKE BITE | Total No. of Females,74
+PITB-DSS,ENTERIC/TYPHOID FEVER | Total No. of Males,74
+PITB-DSS,ENTERIC/TYPHOID FEVER | Total No. of Females,74
+PITB-DSS,CRIMEAN-CONGO HAEMORRHAGIC FEVER | Total No. of Males,74
+PITB-DSS,CRIMEAN-CONGO HAEMORRHAGIC FEVER | Total No. of Females,74
+PITB-DSS,SNAKE BITE (SUSPECTED) | Total No. of Males,74
+PITB-DSS,SNAKE BITE (SUSPECTED) | Total No. of Females,74
+PITB-DSS,ACUTE WATERY DIARRHEA / CHOLERA | Total No. of Males,74
+PITB-DSS,ACUTE WATERY DIARRHEA / CHOLERA | Total No. of Females,74
+PITB-DSS,ACUTE VIRAL HEPATITIS (SUSPECTED) | Total No. of Males,74
+PITB-DSS,ACUTE VIRAL HEPATITIS (SUSPECTED) | Total No. of Females,74
+PITB-DSS,PNEUMONIA (Suspected) | Total No. of Males,74
+PITB-DSS,PNEUMONIA (Suspected) | Total No. of Females,74
+PITB-DSS,ACUTE WATERY DIARRHEA/ CHOLERA (SUSPECTED) | Total No. of Males,74
+PITB-DSS,ACUTE WATERY DIARRHEA/ CHOLERA (SUSPECTED) | Total No. of Females,74
+PITB-DSS,CRIMEAN CONGO HAEMORRHAGIC FEVER | Total No. of Males,74
+PITB-DSS,CRIMEAN CONGO HAEMORRHAGIC FEVER | Total No. of Females,74
+PITB-DSS,DIPHTHERIA (SUSPECTED) | Total No. of Males,73
+PITB-DSS,DIPHTHERIA (SUSPECTED) | Total No. of Females,73
+PITB-DSS,"SEXUALLY TRANSMITTED INFECTIONS (WEEK 1 TO WEEK 13, 2015) | Total No. of Males",37
+PITB-DSS,"SEXUALLY TRANSMITTED INFECTIONS (WEEK 1 TO WEEK 13, 2015) | Total No. of Females",37
+PITB-DSS,ACUTE FLACCID PARALYSIS | No. of Cases,37
+PITB-DSS,DIARRHOEA (ACUTE) | Total No. of Males,37
+PITB-DSS,DIARRHOEA (ACUTE) | Total No. of Females,37
+PITB-DSS,"ACUTE VIRAL HEPATITIS (WEEK 1 TO WEEK 23, 2015) | Total No. of Males",37
+PITB-DSS,"ACUTE VIRAL HEPATITIS (WEEK 1 TO WEEK 23, 2015) | Total No. of Females",37
+PITB-DSS,on Dog Bite | Total No. of Males,37
+PITB-DSS,on Dog Bite | Total No. of Females,37
+PITB-DSS,MALARIA | No. of Cases,37
+PITB-DSS,VIRAL HEMORRHAGIC FEVER | Total No. of Males,37
+PITB-DSS,VIRAL HEMORRHAGIC FEVER | Total No. of Females,37
+PITB-DSS,ACUTE WATERY DIARRHEA/ CHOLERA | Total No. of Males,37
+PITB-DSS,ACUTE WATERY DIARRHEA/ CHOLERA | Total No. of Females,37
+PITB-DSS,SCABIES (SUSPECTED) | Total Cases,37
+PITB-DSS,ACUTE WATERY DIARRHEA | Total No. of Males,37
+PITB-DSS,ACUTE WATERY DIARRHEA | Total No. of Females,37
+PITB-DSS,Cutaneous Leishmaniasis (Suspected) | Total No. of Males,37
+PITB-DSS,Cutaneous Leishmaniasis (Suspected) | Total No. of Females,37
+PITB-DSS,Acute Viral Hepatitis A&E (Suspected) | Total No. of Males,37
+PITB-DSS,Acute Viral Hepatitis A&E (Suspected) | Total No. of Females,37
+PITB-DSS,Diphtheria | Total No. of Males,37
+PITB-DSS,Diphtheria | Total No. of Females,37
+PITB-DSS,Malaria (Suspected) | Total No. of Males,37
+PITB-DSS,Malaria (Suspected) | Total No. of Females,37
+PITB-DSS,STIs (SUSPECTED) | Total No. of Males,37
+PITB-DSS,STIs (SUSPECTED) | Total No. of Females,37
+PITB-DSS,ENTERIC / TYPHOID FEVER | Total No. of Males,37
+PITB-DSS,ENTERIC / TYPHOID FEVER | Total No. of Females,37
+PITB-DSS,Scabies<sub>(Suspected)</sub> | Total No. of Males,37
+PITB-DSS,Scabies<sub>(Suspected)</sub> | Total No. of Females,37
+PITB-DSS,INFLUENZA | Total No. of Males,37
+PITB-DSS,INFLUENZA | Total No. of Females,37
+PITB-DSS,HIV/ AIDS (SUSPECTED) | Total No. of Males,37
+PITB-DSS,HIV/ AIDS (SUSPECTED) | Total No. of Females,37
+PITB-DSS,PYREXIA OF UNKNOWN ORIGIN (SUSPECTED) | Total No. of Males,37
+PITB-DSS,PYREXIA OF UNKNOWN ORIGIN (SUSPECTED) | Total No. of Females,37
+PITB-DSS,CHICKEN POX | Total No. of Males,37
+PITB-DSS,CHICKEN POX | Total No. of Females,37
+PITB-DSS,ENTERIC/ TYPHOID FEVER | Total No. of Males,37
+PITB-DSS,ENTERIC/ TYPHOID FEVER | Total No. of Females,37
+PITB-DSS,BLOODY DIARRHEA/ DYSENTERY | Total No. of Males,37
+PITB-DSS,BLOODY DIARRHEA/ DYSENTERY | Total No. of Females,37
+PITB-DSS,ACUTE WATERY DIARRHEA/ CHOLERA (Suspected) | Total No. of Males,37
+PITB-DSS,ACUTE WATERY DIARRHEA/ CHOLERA (Suspected) | Total No. of Females,37
+PITB-DSS,PULMONARY TUBERCULOSIS | Total No. of Males,37
+PITB-DSS,PULMONARY TUBERCULOSIS | Total No. of Females,37
+PITB-DSS,HIV/AIDS (SUSPECTED) | Total No. of Males,37
+PITB-DSS,HIV/AIDS (SUSPECTED) | Total No. of Females,37
+PITB-DSS,CHICKEN POX (SUSPECTED) | Total No. of Males,37
+PITB-DSS,CHICKEN POX (SUSPECTED) | Total No. of Females,37
+PITB-DSS,MEASLES | Total No. of Males,37
+PITB-DSS,MEASLES | Total No. of Females,37
+PITB-DSS,ON HIV/AIDS (SUSPECTED) | Total No. of Males,37
+PITB-DSS,ON HIV/AIDS (SUSPECTED) | Total No. of Females,37
+PITB-DSS,ON SEXUALLY TRANSMITTED INFECTIONS (SUSPECTED) | Total No. of Males,37
+PITB-DSS,ON SEXUALLY TRANSMITTED INFECTIONS (SUSPECTED) | Total No. of Females,37
+PITB-DSS,ON PYREXIA OF UNKNOWN ORIGIN | Total No. of Males,37
+PITB-DSS,ON PYREXIA OF UNKNOWN ORIGIN | Total No. of Females,37
+PITB-DSS,ON CHICKEN POX | Total No. of Males,37
+PITB-DSS,ON CHICKEN POX | Total No. of Females,37
+PITB-DSS,ENTERIC/ TYPHOID FEVER (SUSPECTED) | Total No. of Males,37
+PITB-DSS,ENTERIC/ TYPHOID FEVER (SUSPECTED) | Total No. of Females,37
+PITB-DSS,"PNEUMONIA (SUSPECTED) (Week 1 To 24, 2018) | Total No. of Males",37
+PITB-DSS,"PNEUMONIA (SUSPECTED) (Week 1 To 24, 2018) | Total No. of Females",37
+PITB-DSS,INFLUENZA (SUSPECTED) | Total No. of Males,37
+PITB-DSS,INFLUENZA (SUSPECTED) | Total No. of Females,37
+PITB-DSS,ARI | Week 11,15
+PITB-DSS,ARI | Week 9,10
+PITB-DSS,ARI | Week 10,10
+PITB-DSS,ARI | Week 12,10
+PITB-DSS,ARI | Week 13,5
+PITB-DSS,ARI | Week 1,5
+PITB-DSS,ARI | Week 2,5
+PITB-DSS,ARI | Week 3,5
+PITB-DSS,ARI | Week 7,5
+PITB-DSS,ARI | Week 8,5
+Punjab Health Week,Malaria Positive [col 1],37
+Punjab Health Week,Malaria Positive [col 2],37
+Punjab Health Week,Total,37
+Punjab Health Week,Malaria HW1 (%),36
+Punjab Health Week,Malaria HW2 (%),36
+Punjab Health Week,Hepatitis B HW1 (%),36
+Punjab Health Week,Hepatitis B HW2 (%),36
+Punjab Health Week,Hepatitis C HW1 (%),36
+Punjab Health Week,Hepatitis C HW2 (%),36
