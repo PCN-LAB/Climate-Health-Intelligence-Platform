@@ -1,0 +1,40 @@
+{
+  "disease": "dengue",
+  "category_raw": "Dengue",
+  "fit_timestamp_utc": "2026-09-04T10:59:36.106134+00:00",
+  "data_vintage": {
+    "disease_panel": "gold_disease_panel_synthetic_distorted.parquet",
+    "climate_panel": "gold_climate_panel_synthetic.parquet",
+    "mode": "synthetic (distorted)"
+  },
+  "feature_config": {
+    "lag_windows_weeks": {
+      "precip": 12,
+      "temp": 12
+    },
+    "spline_df": {
+      "precip": 5,
+      "temp": 5
+    },
+    "seasonal_harmonics": 2,
+    "district_effect_proxy": "province fixed effect (7 levels) \u2014 see features.py docstring for why not full per-district (164) effects",
+    "ridge_lambda": 2.0
+  },
+  "coverage_at_fit_time": {
+    "n_rows": 46084,
+    "n_reported_or_zero": 447,
+    "n_rank_censored": 45615,
+    "n_not_reported": 22,
+    "reported_frac": 0.009699678847322282,
+    "rank_censored_frac": 0.9898229320371495
+  },
+  "l2_fit": {
+    "success": true,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "nll": 3299.7806435898024,
+    "n_obs_rows": 447,
+    "n_censored_rows": 45615,
+    "n_dropped_not_reported": 22
+  },
+  "l2_alpha": 2.0308900340907194
+}

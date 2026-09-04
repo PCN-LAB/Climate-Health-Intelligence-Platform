@@ -1,0 +1,40 @@
+{
+  "disease": "cholera",
+  "category_raw": "AWD",
+  "fit_timestamp_utc": "2026-09-04T11:00:53.830064+00:00",
+  "data_vintage": {
+    "disease_panel": "gold_disease_panel_synthetic_distorted.parquet",
+    "climate_panel": "gold_climate_panel_synthetic.parquet",
+    "mode": "synthetic (distorted)"
+  },
+  "feature_config": {
+    "lag_windows_weeks": {
+      "precip": 4,
+      "temp": 4
+    },
+    "spline_df": {
+      "precip": 3,
+      "temp": 3
+    },
+    "seasonal_harmonics": 2,
+    "district_effect_proxy": "province fixed effect (7 levels) \u2014 see features.py docstring for why not full per-district (164) effects",
+    "ridge_lambda": 2.0
+  },
+  "coverage_at_fit_time": {
+    "n_rows": 46084,
+    "n_reported_or_zero": 3,
+    "n_rank_censored": 46080,
+    "n_not_reported": 1,
+    "reported_frac": 6.509851575384082e-05,
+    "rank_censored_frac": 0.9999132019789949
+  },
+  "l2_fit": {
+    "success": true,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "nll": 28.029285467738113,
+    "n_obs_rows": 3,
+    "n_censored_rows": 46080,
+    "n_dropped_not_reported": 1
+  },
+  "l2_alpha": 0.7206610385062188
+}
