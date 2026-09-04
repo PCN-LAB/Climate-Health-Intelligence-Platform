@@ -1,0 +1,22 @@
+2026-09-04 15:34:46 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 229077 - LOGS_CAPTURED - Capturing logs for process (pid: 229077).
+2026-09-04 15:34:46 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 229077 - gold_disease_and_vector_panel - STEP_START - Started execution of step "gold_disease_and_vector_panel".
+2026-09-04 15:35:34 +0500 - dagster - INFO - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - gold_disease_and_vector_panel - [extract_gold_panel.py] exit=0 duration=47.7s
+2026-09-04 15:35:34 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - gold_disease_and_vector_panel - Discovered 536 candidate .md files across 7 sources.
+axis cross-check: 21 event(s) -> axis_corrections_log.csv
+    orientation corrected transposed->district_rows: 13
+    orientation corrected district_rows->transposed: 8
+spanning-cell zero-case gate: 48 lone spanning-cell row(s) detected -> spanning_cell_log.csv  (zero_fill=46, kept_unparsed=2)
+
+Done. disease_df rows=247547  vector_df rows=31296
+Outputs written to /home/usaid/Desktop/CHIP_full/pipeline/gold
+
+2026-09-04 15:35:34 +0500 - dagster - INFO - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - gold_disease_and_vector_panel - gold_disease_panel rows=247547  gold_vector_panel rows=31296
+2026-09-04 15:35:34 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 229077 - gold_disease_and_vector_panel - STEP_OUTPUT - Yielded output "gold_disease_panel" of type "Any". (Type check passed).
+2026-09-04 15:35:34 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - gold_disease_and_vector_panel - Writing file at: /home/usaid/Desktop/CHIP_full/pipeline/dagster_project/dagster_home/storage/gold_disease_panel using PickledObjectFilesystemIOManager...
+2026-09-04 15:35:34 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 229077 - gold_disease_and_vector_panel - ASSET_MATERIALIZATION - Materialized value gold_disease_panel.
+2026-09-04 15:35:34 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 229077 - gold_disease_and_vector_panel - HANDLED_OUTPUT - Handled output "gold_disease_panel" using IO manager "io_manager"
+2026-09-04 15:35:34 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 229077 - gold_disease_and_vector_panel - STEP_OUTPUT - Yielded output "gold_vector_panel" of type "Any". (Type check passed).
+2026-09-04 15:35:34 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - gold_disease_and_vector_panel - Writing file at: /home/usaid/Desktop/CHIP_full/pipeline/dagster_project/dagster_home/storage/gold_vector_panel using PickledObjectFilesystemIOManager...
+2026-09-04 15:35:34 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 229077 - gold_disease_and_vector_panel - ASSET_MATERIALIZATION - Materialized value gold_vector_panel.
+2026-09-04 15:35:34 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 229077 - gold_disease_and_vector_panel - HANDLED_OUTPUT - Handled output "gold_vector_panel" using IO manager "io_manager"
+2026-09-04 15:35:34 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 229077 - gold_disease_and_vector_panel - STEP_SUCCESS - Finished execution of step "gold_disease_and_vector_panel" in 48.07s.

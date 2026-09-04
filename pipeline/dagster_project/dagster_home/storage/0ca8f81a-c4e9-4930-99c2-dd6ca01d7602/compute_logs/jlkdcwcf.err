@@ -1,0 +1,12 @@
+2026-09-04 15:34:40 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 228740 - LOGS_CAPTURED - Capturing logs for process (pid: 228740).
+2026-09-04 15:34:40 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 228740 - bronze_bulletin_sources - STEP_START - Started execution of step "bronze_bulletin_sources".
+2026-09-04 15:34:40 +0500 - dagster - INFO - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - bronze_bulletin_sources - [bronze:NIH] 174 files on disk (+0 new, ~0 modified since last watermark)
+2026-09-04 15:34:40 +0500 - dagster - INFO - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - bronze_bulletin_sources - [bronze:DHIS] 111 files on disk (+0 new, ~0 modified since last watermark)
+2026-09-04 15:34:40 +0500 - dagster - INFO - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - bronze_bulletin_sources - [bronze:WHO] 94 files on disk (+0 new, ~0 modified since last watermark)
+2026-09-04 15:34:40 +0500 - dagster - INFO - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - bronze_bulletin_sources - [bronze:PITB-DSS] 169 files on disk (+0 new, ~0 modified since last watermark)
+2026-09-04 15:34:40 +0500 - dagster - INFO - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - bronze_bulletin_sources - [bronze:AJK] 3 files on disk (+0 new, ~0 modified since last watermark)
+2026-09-04 15:34:40 +0500 - dagster - INFO - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - bronze_bulletin_sources - [bronze:KPK] 1 files on disk (+0 new, ~0 modified since last watermark)
+2026-09-04 15:34:40 +0500 - dagster - INFO - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - bronze_bulletin_sources - [bronze:Punjab Health Week] 2 files on disk (+0 new, ~0 modified since last watermark)
+2026-09-04 15:34:40 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 228740 - bronze_bulletin_sources - STEP_OUTPUT - Yielded output "result" of type "Any". (Type check passed).
+2026-09-04 15:34:40 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 228740 - bronze_bulletin_sources - ASSET_MATERIALIZATION - Materialized value bronze_bulletin_sources.
+2026-09-04 15:34:40 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 228740 - bronze_bulletin_sources - STEP_SUCCESS - Finished execution of step "bronze_bulletin_sources" in 718ms.

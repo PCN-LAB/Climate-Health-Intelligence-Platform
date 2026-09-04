@@ -1,0 +1,17 @@
+2026-09-04 15:34:47 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 229078 - LOGS_CAPTURED - Capturing logs for process (pid: 229078).
+2026-09-04 15:34:47 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 229078 - gold_disease_panel_who_kpk - STEP_START - Started execution of step "gold_disease_panel_who_kpk".
+2026-09-04 15:35:05 +0500 - dagster - INFO - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - gold_disease_panel_who_kpk - [extract_who_kpk.py] exit=0 duration=18.3s
+2026-09-04 15:35:05 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - gold_disease_panel_who_kpk - WHO: 94 files, 1836 tables seen, 14920 rows so far
+KPK: 1 files, 154 tables seen, 390 rows added
+
+Final rows: 11832 (collapsed 3478 duplicate-key rows via aggregation across 3294 keys)
+District strings observed (WHO+KPK): 111; already in crosswalk: 111; new: 0
+
+Done. Outputs written to /home/usaid/Desktop/CHIP_full/pipeline/gold
+
+2026-09-04 15:35:05 +0500 - dagster - INFO - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - gold_disease_panel_who_kpk - gold_disease_panel_who_kpk rows=11832
+2026-09-04 15:35:05 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 229078 - gold_disease_panel_who_kpk - STEP_OUTPUT - Yielded output "result" of type "Any". (Type check passed).
+2026-09-04 15:35:05 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - gold_disease_panel_who_kpk - Writing file at: /home/usaid/Desktop/CHIP_full/pipeline/dagster_project/dagster_home/storage/gold_disease_panel_who_kpk using PickledObjectFilesystemIOManager...
+2026-09-04 15:35:05 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 229078 - gold_disease_panel_who_kpk - ASSET_MATERIALIZATION - Materialized value gold_disease_panel_who_kpk.
+2026-09-04 15:35:05 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 229078 - gold_disease_panel_who_kpk - HANDLED_OUTPUT - Handled output "result" using IO manager "io_manager"
+2026-09-04 15:35:05 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 229078 - gold_disease_panel_who_kpk - STEP_SUCCESS - Finished execution of step "gold_disease_panel_who_kpk" in 18.56s.

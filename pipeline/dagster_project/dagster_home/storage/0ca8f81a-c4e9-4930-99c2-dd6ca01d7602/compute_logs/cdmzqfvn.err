@@ -1,0 +1,6 @@
+2026-09-04 15:34:43 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 228986 - LOGS_CAPTURED - Capturing logs for process (pid: 228986).
+2026-09-04 15:34:43 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 228986 - silver_normalized_bulletins - STEP_START - Started execution of step "silver_normalized_bulletins".
+2026-09-04 15:34:44 +0500 - dagster - INFO - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - silver_normalized_bulletins - [silver:bulletins] checked 554 bronze files, 0 suspect (empty or no <table> markup)
+2026-09-04 15:34:44 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 228986 - silver_normalized_bulletins - STEP_OUTPUT - Yielded output "result" of type "Any". (Type check passed).
+2026-09-04 15:34:44 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 228986 - silver_normalized_bulletins - ASSET_MATERIALIZATION - Materialized value silver_normalized_bulletins.
+2026-09-04 15:34:44 +0500 - dagster - DEBUG - __ASSET_JOB - 0ca8f81a-c4e9-4930-99c2-dd6ca01d7602 - 228986 - silver_normalized_bulletins - STEP_SUCCESS - Finished execution of step "silver_normalized_bulletins" in 472ms.
