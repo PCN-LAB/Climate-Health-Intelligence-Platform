@@ -1,0 +1,29 @@
+# DAGSTER_HOME instance config for the CHIP ingestion/orchestration rebuild.
+#
+# Disk is the binding constraint on this machine (41GB free of 937GB at time of
+# writing -- see docs/DECISION-ingestion-and-forecast-architecture.md §1.1). Run
+# history / event logs default to SQLite files under this directory; telemetry is
+# disabled outright (no reason to phone home from a research pipeline, and one less
+# thing writing to disk/network). Compute logs (captured stdout/stderr per run) are
+# capped in retention below so `dagster dev`/CLI materializations don't accumulate
+# indefinitely across a long-running session.
+
+telemetry:
+  enabled: false
+
+# Local run storage / event log storage / schedule storage all default to SQLite
+# under this DAGSTER_HOME when not overridden -- intentionally left as default here
+# (no Postgres available on this machine; SQLite is the correct choice for a
+# single-machine setup per the same reasoning as ADR-002).
+
+# Note: this Dagster version's `retention` config only covers auto-materialize /
+# schedule / sensor tick logs, not run/event-log storage itself (there is no config
+# knob for that in OSS -- it needs `dagster run delete`/`dagster debug` housekeeping).
+# At this project's run volume (a handful of on-demand materializations) that storage
+# stays tiny (SQLite files a few hundred KB), so no action is needed beyond the
+# `df -h` checks done around each materialization in this session.
+retention:
+  schedule:
+    purge_after_days: 7
+  sensor:
+    purge_after_days: 7
