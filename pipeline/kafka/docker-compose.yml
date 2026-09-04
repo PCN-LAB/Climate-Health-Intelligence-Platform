@@ -1,0 +1,68 @@
+# CHIP ingestion backbone — single-broker Kafka (KRaft mode, no Zookeeper).
+#
+# Per docs/DECISION-ingestion-and-forecast-architecture.md §1.2 and
+# docs/architecture_v1/architecture/adr/002-kafka-spark-scope.md: this is a single
+# cheap service (~4GB RAM / 2vCPU), NOT a cluster. Real measured volume across all
+# non-news sources is ~200-1,500 messages/day — this box exists to (a) satisfy the
+# contracted Kafka deliverable, (b) give every future live source (hospital feeds,
+# live NIH feed) one uniform onboarding pattern, and (c) be benchmarked so the
+# headroom above real volume is demonstrated, not assumed.
+#
+# Disk is the binding constraint on this machine (~40GB free of 937GB at build time).
+# Retention below is bounded explicitly (time AND size) on every topic — see
+# ./init-topics.sh — so this can run indefinitely without silently filling the disk.
+#
+# Usage:
+#   sg docker -c "docker compose -f pipeline/kafka/docker-compose.yml up -d"
+#   sg docker -c "docker compose -f pipeline/kafka/docker-compose.yml exec kafka bash /scripts/init-topics.sh"
+#   sg docker -c "docker compose -f pipeline/kafka/docker-compose.yml down"        # stop, keep data volume
+#   sg docker -c "docker compose -f pipeline/kafka/docker-compose.yml down -v"     # stop, wipe data volume
+
+services:
+  kafka:
+    image: apache/kafka:3.8.0
+    container_name: chip-kafka
+    hostname: chip-kafka
+    ports:
+      - "9092:9092"
+      - "29092:29092"
+    # ADR-002 sizing: single broker, ~4GB RAM / 2vCPU, not a cluster.
+    mem_limit: 4g
+    cpus: 2.0
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "CONTROLLER:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT,PLAINTEXT:PLAINTEXT"
+      KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://chip-kafka:9092,PLAINTEXT_HOST://localhost:29092"
+      KAFKA_CONTROLLER_QUORUM_VOTERS: "1@chip-kafka:29093"
+      KAFKA_LISTENERS: "CONTROLLER://chip-kafka:29093,PLAINTEXT://0.0.0.0:9092,PLAINTEXT_HOST://0.0.0.0:29092"
+      KAFKA_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
+      KAFKA_INTER_BROKER_LISTENER_NAME: "PLAINTEXT"
+      KAFKA_LOG_DIRS: "/var/lib/kafka/data"
+      KAFKA_HEAP_OPTS: "-Xmx1200m -Xms1200m"
+      # Cluster-wide defaults (belt-and-suspenders; per-topic overrides applied by
+      # init-topics.sh are what actually governs the 4 CHIP topics). Bounded, never
+      # unbounded, given the disk constraint.
+      KAFKA_LOG_RETENTION_HOURS: "72"
+      KAFKA_LOG_RETENTION_BYTES: "536870912"          # 512MB per partition, cluster default
+      KAFKA_LOG_SEGMENT_BYTES: "67108864"              # 64MB segments so retention can actually reclaim
+      KAFKA_LOG_RETENTION_CHECK_INTERVAL_MS: "300000"  # check every 5 min
+      KAFKA_NUM_PARTITIONS: "1"
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"          # topics are created explicitly, see init-topics.sh
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+      - ./init-topics.sh:/scripts/init-topics.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  # Named (not bind-mounted) so `docker compose down -v` gives a clean, disk-conscious
+  # way to reclaim space between benchmark runs.
+  kafka-data:
