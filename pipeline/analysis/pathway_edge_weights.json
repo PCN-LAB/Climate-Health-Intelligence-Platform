@@ -1,0 +1,129 @@
+{
+  "_provenance": {
+    "generated_by": "pipeline/analysis/compute_pathway_edge_weights.py",
+    "computed_at_utc": "2026-09-17T12:06:17.026713+00:00",
+    "git_commit": null,
+    "note": "Regenerate by re-running the generating script whenever pipeline/gold/gold_climate_panel.parquet or gold_disease_panel.parquet change. Never hand-edit the numeric fields below."
+  },
+  "edges": {
+    "precipitation": {
+      "predictor": "precipitation",
+      "lag_weeks": 2,
+      "method": "interval-censored (Tobit-style) MLE on log1p(dengue count), cluster bootstrap (by district) for SE/CI/p",
+      "script": "pipeline/analysis/censored_correlation.py",
+      "params": {
+        "n_boot": 300,
+        "seed": 42
+      },
+      "n_exact": 1023,
+      "n_censored": 10905,
+      "n_districts": 99,
+      "old_hardcoded_rho": 0.208,
+      "naive_spearman_rho_exact_only": 0.1466,
+      "beta1_standardized": 0.0373,
+      "ci95": [
+        -0.0054,
+        0.0848
+      ],
+      "p_bootstrap": null,
+      "p_bootstrap_value": 0.07333,
+      "significant_at_0.05": false,
+      "boot_n": 300
+    },
+    "temperature": {
+      "predictor": "temperature",
+      "lag_weeks": 4,
+      "method": "interval-censored (Tobit-style) MLE on log1p(dengue count), cluster bootstrap (by district) for SE/CI/p",
+      "script": "pipeline/analysis/censored_correlation.py",
+      "params": {
+        "n_boot": 300,
+        "seed": 42
+      },
+      "n_exact": 1023,
+      "n_censored": 10905,
+      "n_districts": 99,
+      "old_hardcoded_rho": 0.253,
+      "naive_spearman_rho_exact_only": 0.1248,
+      "beta1_standardized": 0.1339,
+      "ci95": [
+        0.0744,
+        0.2028
+      ],
+      "p_bootstrap": "< 0.00333",
+      "p_bootstrap_value": 0.0,
+      "significant_at_0.05": true,
+      "boot_n": 300
+    }
+  },
+  "dlnm_corroborating_context": {
+    "note": "DLNM (pipeline/analysis/dlnm.py) fits a full 0-26 week lag-response surface, deseasonalized and detrended, instead of testing a single fixed lag -- included here as corroborating context, not as this edge's weight (a whole RR(lag) curve isn't a single comparable number). It finds the precipitation effect on dengue peaks well past this edge's 2-week lag, consistent with docs/GROUNDING-AUDIT.md \u00a75's finding that a 4-week feature window is too short to see the literature-reported effect.",
+    "baseline_complete_case_peak_lag_by_exposure_level": [
+      {
+        "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+        "peak_lag_weeks": 15,
+        "peak_rr": 1.1635087372396162,
+        "peak_rr_lo95": 0.9166605834637891,
+        "peak_rr_hi95": 1.4768307987210445,
+        "local_maxima_lags": [
+          15
+        ]
+      },
+      {
+        "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+        "peak_lag_weeks": 9,
+        "peak_rr": 1.311745121691576,
+        "peak_rr_lo95": 1.0573459644095289,
+        "peak_rr_hi95": 1.6273531296282506,
+        "local_maxima_lags": [
+          9
+        ]
+      },
+      {
+        "exposure_level": "90th_pct_within_sample (32.9mm)",
+        "peak_lag_weeks": 16,
+        "peak_rr": 1.16029942677746,
+        "peak_rr_lo95": 0.9091475957935635,
+        "peak_rr_hi95": 1.480831897932885,
+        "local_maxima_lags": [
+          0,
+          16
+        ]
+      }
+    ],
+    "censored_likelihood_converged": true,
+    "censored_likelihood_peak_lag_by_exposure_level": [
+      {
+        "exposure_level": "moderate_rain (35mm, cf. 20-50mm bimodal arm)",
+        "peak_lag_weeks": 14,
+        "peak_rr": 1.1464998843804262,
+        "peak_rr_lo95": 1.144851823532585,
+        "peak_rr_hi95": 1.148150317679009,
+        "local_maxima_lags": [
+          14
+        ]
+      },
+      {
+        "exposure_level": "heavy_rain (85mm, cf. >70mm bimodal arm)",
+        "peak_lag_weeks": 9,
+        "peak_rr": 1.3259825731974633,
+        "peak_rr_lo95": 1.3235013129044604,
+        "peak_rr_hi95": 1.328468485282332,
+        "local_maxima_lags": [
+          9
+        ]
+      },
+      {
+        "exposure_level": "90th_pct_within_sample (32.9mm)",
+        "peak_lag_weeks": 15,
+        "peak_rr": 1.1408885596892395,
+        "peak_rr_lo95": 1.13924768891016,
+        "peak_rr_hi95": 1.142531793832265,
+        "local_maxima_lags": [
+          15
+        ]
+      }
+    ],
+    "source_script": "pipeline/analysis/dlnm.py",
+    "source_file": "pipeline/analysis/dlnm_results.json"
+  }
+}
