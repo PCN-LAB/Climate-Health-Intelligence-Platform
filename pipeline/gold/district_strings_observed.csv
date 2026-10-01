@@ -1,0 +1,495 @@
+source,district_raw,province_context,frequency
+AJK,Muzaffarabad,AJK,34
+AJK,Jhelum Valley,AJK,34
+AJK,Neelum,AJK,34
+AJK,Poonch,AJK,34
+AJK,Bagh,AJK,34
+AJK,Sudhnoti,AJK,34
+AJK,Haveli,AJK,34
+AJK,Kotli,AJK,34
+AJK,Mirpur,AJK,34
+AJK,Bhimber,AJK,34
+AJK,Cases,AJK,18
+DHIS,D.G Khan,Punjab,92
+DHIS,Jhelum,Punjab,92
+DHIS,Kasur,Punjab,92
+DHIS,Layyah,Punjab,92
+DHIS,Muzaffargarh,Punjab,92
+DHIS,Okara,Punjab,92
+DHIS,Pakpattan,Punjab,92
+DHIS,Rahimyar Khan,Punjab,92
+DHIS,Rajanpur,Punjab,92
+DHIS,Rawalpindi,Punjab,92
+DHIS,Attock,Punjab,91
+DHIS,Bahawalnagar,Punjab,91
+DHIS,Bahawalpur,Punjab,91
+DHIS,Bhakkar,Punjab,91
+DHIS,Chakwal,Punjab,91
+DHIS,Chiniot,Punjab,91
+DHIS,Faisalabad,Punjab,91
+DHIS,Gujranwala,Punjab,91
+DHIS,Gujrat,Punjab,91
+DHIS,Hafizabad,Punjab,91
+DHIS,Jhang,Punjab,91
+DHIS,Khanewal,Punjab,91
+DHIS,Khushab,Punjab,91
+DHIS,Lodhran,Punjab,91
+DHIS,Mandi Bahauddin,Punjab,91
+DHIS,Mianwali,Punjab,91
+DHIS,Multan,Punjab,91
+DHIS,Nankana Sahib,Punjab,91
+DHIS,Sargodha,Punjab,91
+DHIS,Toba Tek Singh,Punjab,91
+DHIS,Vehari,Punjab,91
+DHIS,Narowal,Punjab,85
+DHIS,Sahiwal,Punjab,85
+DHIS,Sheikhupura,Punjab,85
+DHIS,Sialkot,Punjab,85
+DHIS,Lahore,Punjab,84
+DHIS,RAWALPINDI,Punjab,15
+DHIS,RAHIMYAR KHAN,Punjab,15
+DHIS,PAKPATTAN,Punjab,15
+DHIS,OKARA,Punjab,15
+DHIS,MUZAFFARGARH,Punjab,15
+DHIS,KASUR,Punjab,15
+DHIS,DG KHAN,Punjab,15
+DHIS,BAHAWLNAGAR,Punjab,13
+DHIS,BHAKKAR,Punjab,13
+DHIS,JEHLUM,Punjab,13
+DHIS,LAYYAH,Punjab,13
+DHIS,RAJANPUR,Punjab,13
+DHIS,ATTOCK,Punjab,11
+DHIS,MIANWALI,Punjab,11
+DHIS,JHELUM,Punjab,2
+DHIS,BAHAWALNAGAR,Punjab,2
+DHIS,1 Attock,Punjab,1
+DHIS,2 Bahawalnagar,Punjab,1
+DHIS,3 Bahawalpur,Punjab,1
+DHIS,4 Bhakkar,Punjab,1
+DHIS,5 Chakwal,Punjab,1
+DHIS,6 Chiniot,Punjab,1
+DHIS,7 D.G Khan,Punjab,1
+DHIS,8 Faisalabad,Punjab,1
+DHIS,9 Gujranwala,Punjab,1
+DHIS,10 Gujrat,Punjab,1
+DHIS,11 Hafizabad,Punjab,1
+DHIS,12 Jhang,Punjab,1
+DHIS,13 Jhelum,Punjab,1
+DHIS,14 Kasur,Punjab,1
+DHIS,15 Khanewal,Punjab,1
+DHIS,16 Khushab,Punjab,1
+DHIS,17 Lahore,Punjab,1
+DHIS,18 Layyah,Punjab,1
+DHIS,19 Lodhran,Punjab,1
+DHIS,20 Mandi Bahauddin,Punjab,1
+DHIS,21 Mianwali,Punjab,1
+DHIS,22 Multan,Punjab,1
+DHIS,23 Muzaffargarh,Punjab,1
+DHIS,24 Nankana Sahib,Punjab,1
+DHIS,25 Narowal,Punjab,1
+DHIS,26 Okara,Punjab,1
+DHIS,27 Pakpattan,Punjab,1
+DHIS,28 Rahimyar Khan,Punjab,1
+DHIS,29 Rajanpur,Punjab,1
+DHIS,30 Rawalpindi,Punjab,1
+DHIS,31 Sahiwal,Punjab,1
+DHIS,32 Sargodha,Punjab,1
+DHIS,33 Sheikhupura,Punjab,1
+DHIS,34 Sialkot,Punjab,1
+DHIS,35 Toba Tek Singh,Punjab,1
+DHIS,36 Vehari,Punjab,1
+DHIS,Bahawalnaga r,Punjab,1
+DHIS,Bakkhar,Punjab,1
+NIH,Kohat,KP,578
+NIH,Quetta,Balochistan,557
+NIH,Ghotki,Sindh,551
+NIH,Lasbella,Balochistan,547
+NIH,Charsadda,KP,538
+NIH,Khuzdar,Balochistan,522
+NIH,Pishin,Balochistan,521
+NIH,Lakki Marwat,KP,505
+NIH,Haripur,KP,478
+NIH,Malakand,KP,459
+NIH,Thatta,Sindh,446
+NIH,Swabi,KP,445
+NIH,Shikarpur,Sindh,436
+NIH,Gwadar,Balochistan,427
+NIH,Hyderabad,Sindh,420
+NIH,Swat,KP,405
+NIH,Sibi,Balochistan,402
+NIH,Killa Abdullah,Balochistan,386
+NIH,Tharparkar,Sindh,382
+NIH,Abbottabad,KP,376
+NIH,Zhob,Balochistan,366
+NIH,Larkana,Sindh,333
+NIH,Kech (Turbat),Balochistan,316
+NIH,Karachi East,Sindh,308
+NIH,Karachi Malir,Sindh,308
+NIH,Khyber,KP,290
+NIH,Mardan,KP,289
+NIH,Naseerabad,Balochistan,275
+NIH,Kamber,Sindh,261
+NIH,Umerkot,Sindh,257
+NIH,Mansehra,KP,246
+NIH,Kar-East,Sindh,230
+NIH,Kar-Malir,Sindh,230
+NIH,Naushero Feroze,Sindh,186
+NIH,Jaffarabad,Balochistan,175
+NIH,Thar-parkar,Sindh,154
+NIH,Bannu,KP,148
+NIH,Buner,KP,148
+NIH,Chitral Lower,KP,148
+NIH,D.I. Khan,KP,148
+NIH,Dir Lower,KP,148
+NIH,Dir Upper,KP,148
+NIH,Karak,KP,148
+NIH,Kohistan Lower,KP,148
+NIH,Kohistan Upper,KP,148
+NIH,Badin,Sindh,147
+NIH,Dadu,Sindh,147
+NIH,Jacobabad,Sindh,147
+NIH,Jamshoro,Sindh,147
+NIH,Karachi Central,Sindh,147
+NIH,Karachi Korangi,Sindh,147
+NIH,Karachi South,Sindh,147
+NIH,Karachi West,Sindh,147
+NIH,Kashmore,Sindh,147
+NIH,Khairpur,Sindh,147
+NIH,Mirpurkhas,Sindh,147
+NIH,Sanghar,Sindh,147
+NIH,Shaheed Benazirabad,Sindh,147
+NIH,Sujawal,Sindh,147
+NIH,Sukkur,Sindh,147
+NIH,Tando Allahyar,Sindh,147
+NIH,Jhal Magsi,Balochistan,147
+NIH,Kohlu,Balochistan,147
+NIH,Chitral Upper,KP,147
+NIH,Kolai Palas,KP,147
+NIH,Nowshera,KP,147
+NIH,Peshawar,KP,147
+NIH,Shangla,KP,147
+NIH,Tando Muhammad Khan,Sindh,146
+NIH,Loralai,Balochistan,146
+NIH,Tank,KP,146
+NIH,Tor Ghar,KP,146
+NIH,Karachi Keamari,Sindh,145
+NIH,L & C Kurram,KP,145
+NIH,Matiari,Sindh,143
+NIH,Kalat,Balochistan,143
+NIH,Sohbat pur,Balochistan,143
+NIH,Hangu,KP,143
+NIH,Kharan,Balochistan,143
+NIH,Naushahro Feroze,Sindh,141
+NIH,Chagai,Balochistan,140
+NIH,Bajaur,KP,140
+NIH,Abbott-abad,KP,140
+NIH,Upper Kurram,KP,136
+NIH,Mastung,Balochistan,134
+NIH,Mohmand,KP,133
+NIH,Hub,Balochistan,132
+NIH,Panjgur,Balochistan,132
+NIH,Usta Muhammad,Balochistan,132
+NIH,Dera Bugti,Balochistan,132
+NIH,Killa Saifullah,Balochistan,131
+NIH,Battagram,KP,131
+NIH,Hyder-abad,Sindh,131
+NIH,Washuk,Balochistan,130
+NIH,Barkhan,Balochistan,129
+NIH,Surab,Balochistan,126
+NIH,Harnai,Balochistan,125
+NIH,Sherani,Balochistan,124
+NIH,Shikar-pur,Sindh,120
+NIH,N. Feroze,Sindh,118
+NIH,Orakzai,KP,116
+NIH,Nushki,Balochistan,116
+NIH,Kachhi (Bolan),Balochistan,104
+NIH,Umer-kot,Sindh,99
+NIH,Kam-ber,Sindh,99
+NIH,Lar-kana,Sindh,99
+NIH,Duki,Balochistan,98
+NIH,Ziarat,Balochistan,98
+NIH,Chaman,Balochistan,97
+NIH,North Waziristan,KP,91
+NIH,SD Tank,KP,87
+NIH,Awaran,Balochistan,80
+NIH,SWA,KP,71
+NIH,South Waziristan (Lower),KP,67
+NIH,KechTurbat,Balochistan,67
+NIH,MusaKhel,Balochistan,58
+NIH,Kech Turbat,Balochistan,54
+NIH,SD Peshawar,KP,53
+NIH,KillaAbdullah,Balochistan,49
+NIH,SWU,KP,48
+NIH,Kar-West,Sindh,40
+NIH,Hunza,GB,24
+NIH,Nagar,GB,24
+NIH,Abbotta-bad,KP,22
+NIH,N-Feroze,Sindh,21
+NIH,Hydera-bad,Sindh,21
+NIH,Kech(Turbat),Balochistan,20
+NIH,Lakki-Marwat,KP,20
+NIH,Kar. East,Sindh,19
+NIH,Kar. Malir,Sindh,19
+NIH,Tharpar-kar,Sindh,19
+NIH,Musakhel,Balochistan,19
+NIH,SURAB,Balochistan,19
+NIH,Kech /Turbat,Balochistan,18
+NIH,Qamber,Sindh,18
+NIH,Lasbela,Balochistan,18
+NIH,Kech,Balochistan,18
+NIH,SD DI Khan,KP,18
+NIH,Sibbi,Balochistan,17
+NIH,Thar parkar,Sindh,16
+NIH,Kech / Turbat,Balochistan,15
+NIH,K. East,Sindh,15
+NIH,K. Malir,Sindh,15
+NIH,South Waziristan (Upper),KP,15
+NIH,Laki Marwat,KP,14
+NIH,NWA,KP,9
+NIH,Musa Khel,Balochistan,8
+NIH,Musa Khail,Balochistan,7
+NIH,Sindh Labs,Sindh,5
+NIH,MaƟari,Sindh,4
+NIH,ThaƩa,Sindh,4
+NIH,uetta,Balochistan,3
+NIH,Dera BugƟ,Balochistan,2
+NIH,QueƩa,Balochistan,2
+NIH,Karachi Kemari,Sindh,2
+NIH,Hangue,KP,2
+NIH,SD Bannu,KP,2
+NIH,SD Lakki,KP,2
+NIH,Attock,Punjab,2
+NIH,Bahawalnagar,Punjab,2
+NIH,Bahawalpur,Punjab,2
+NIH,Bhakkar,Punjab,2
+NIH,Chakwal,Punjab,2
+NIH,Chiniot,Punjab,2
+NIH,D.G Khan,Punjab,2
+NIH,Faisalabad,Punjab,2
+NIH,Gujranwala,Punjab,2
+NIH,Gujrat,Punjab,2
+NIH,Hafizabad,Punjab,2
+NIH,Jhang,Punjab,2
+NIH,Jhelum,Punjab,2
+NIH,Kasur,Punjab,2
+NIH,Khanewal,Punjab,2
+NIH,Khushab,Punjab,2
+NIH,Lahore,Punjab,2
+NIH,Layyah,Punjab,2
+NIH,Lodhran,Punjab,2
+NIH,Mandi Bahauddin,Punjab,2
+NIH,Mianwali,Punjab,2
+NIH,Multan,Punjab,2
+NIH,Muzaffargarh,Punjab,2
+NIH,Nankana Sahib,Punjab,2
+NIH,Narowal,Punjab,2
+NIH,Okara,Punjab,2
+NIH,Pakpattan,Punjab,2
+NIH,Rahimyar Khan,Punjab,2
+NIH,Rajanpur,Punjab,2
+NIH,Rawalpindi,Punjab,2
+NIH,Sahiwal,Punjab,2
+NIH,Sargodha,Punjab,2
+NIH,Sheikhupura,Punjab,2
+NIH,Sialkot,Punjab,2
+NIH,Toba Tek Singh,Punjab,2
+NIH,Vehari,Punjab,2
+NIH,Barkhan,Baluchistan,1
+NIH,Chagai,Baluchistan,1
+NIH,Dera Bugti,Baluchistan,1
+NIH,Gwadar,Baluchistan,1
+NIH,Harnai,Baluchistan,1
+NIH,Hub,Baluchistan,1
+NIH,Jaffarabad,Baluchistan,1
+NIH,Jhal Magsi,Baluchistan,1
+NIH,Kachhi (Bolan),Baluchistan,1
+NIH,Kalat,Baluchistan,1
+NIH,Kech (Turbat),Baluchistan,1
+NIH,Kharan,Baluchistan,1
+NIH,Khuzdar,Baluchistan,1
+NIH,Killa Abdullah,Baluchistan,1
+NIH,Killa Saifullah,Baluchistan,1
+NIH,Kohlu,Baluchistan,1
+NIH,Lasbella,Baluchistan,1
+NIH,Loralai,Baluchistan,1
+NIH,Mastung,Baluchistan,1
+NIH,MusaKhel,Baluchistan,1
+NIH,Naseerabad,Baluchistan,1
+NIH,Nushki,Baluchistan,1
+NIH,Panjgur,Baluchistan,1
+NIH,Pishin,Baluchistan,1
+NIH,Quetta,Baluchistan,1
+NIH,Sibi,Baluchistan,1
+NIH,Sohbat pur,Baluchistan,1
+NIH,Surab,Baluchistan,1
+NIH,Usta Muhammad,Baluchistan,1
+NIH,Washuk,Baluchistan,1
+NIH,Zhob,Baluchistan,1
+NIH,Ziarat,Baluchistan,1
+NIH,SD Kohat,KP,1
+NIH,AbboƩabad,KP,1
+NIH,BaƩagram,KP,1
+NIH,SW (L),KP,1
+NIH,SW(U),KP,1
+NIH,Abbottaba,KP,1
+NIH,Badin,,1
+NIH,Dadu,,1
+NIH,Ghotki,,1
+NIH,Hyderabad,,1
+NIH,Jacobabad,,1
+NIH,Jamshoro,,1
+NIH,Kamber,,1
+NIH,Karachi Central,,1
+NIH,Karachi East,,1
+NIH,Karachi Keamari,,1
+NIH,Karachi Korangi,,1
+NIH,Karachi Malir,,1
+NIH,Karachi South,,1
+NIH,Karachi West,,1
+NIH,Kashmore,,1
+NIH,Khairpur,,1
+NIH,Larkana,,1
+NIH,Matiari,,1
+NIH,Mirpurkhas,,1
+NIH,Naushero Feroze,,1
+NIH,Sanghar,,1
+NIH,Shaheed Benazirabad,,1
+NIH,Shikarpur,,1
+NIH,Sujawal,,1
+NIH,Sukkur,,1
+NIH,Tando Allahyar,,1
+NIH,Tando Muhammad Khan,,1
+NIH,Tharparkar,,1
+NIH,Thatta,,1
+NIH,Umerkot,,1
+NIH,Quetts,Balochistan,1
+NIH,Karan,Balochistan,1
+NIH,Sindh Private TCH,Sindh,1
+PITB-DSS,Lahore,Punjab,159
+PITB-DSS,Multan,Punjab,158
+PITB-DSS,Rawalpindi,Punjab,157
+PITB-DSS,Faisalabad,Punjab,157
+PITB-DSS,Sialkot,Punjab,156
+PITB-DSS,Gujranwala,Punjab,155
+PITB-DSS,Sargodha,Punjab,154
+PITB-DSS,Bahawalnagar,Punjab,154
+PITB-DSS,Gujrat,Punjab,153
+PITB-DSS,Muzaffargarh,Punjab,153
+PITB-DSS,Pakpattan,Punjab,153
+PITB-DSS,Sahiwal,Punjab,153
+PITB-DSS,Vehari,Punjab,153
+PITB-DSS,Chiniot,Punjab,153
+PITB-DSS,Kasur,Punjab,153
+PITB-DSS,Khushab,Punjab,153
+PITB-DSS,Nankana Sahib,Punjab,153
+PITB-DSS,Rajanpur,Punjab,153
+PITB-DSS,Toba Tek Singh,Punjab,153
+PITB-DSS,Attock,Punjab,153
+PITB-DSS,Bahawalpur,Punjab,153
+PITB-DSS,Chakwal,Punjab,153
+PITB-DSS,Hafizabad,Punjab,153
+PITB-DSS,Jhang,Punjab,153
+PITB-DSS,Khanewal,Punjab,153
+PITB-DSS,Layyah,Punjab,153
+PITB-DSS,Lodhran,Punjab,153
+PITB-DSS,Mianwali,Punjab,153
+PITB-DSS,Narowal,Punjab,153
+PITB-DSS,Okara,Punjab,153
+PITB-DSS,Sheikhupura,Punjab,153
+PITB-DSS,Outside Punjab,Punjab,152
+PITB-DSS,Rahim Yar Khan,Punjab,152
+PITB-DSS,Jhelum,Punjab,148
+PITB-DSS,Mandi Bahauddin,Punjab,125
+PITB-DSS,Bhakkar,Punjab,121
+PITB-DSS,Dera Ghazi Khan,Punjab,120
+PITB-DSS,ATTOCK,Punjab,108
+PITB-DSS,BAHAWALNAGAR,Punjab,108
+PITB-DSS,FAISALABAD,Punjab,108
+PITB-DSS,GUJRANWALA,Punjab,108
+PITB-DSS,GUJRAT,Punjab,108
+PITB-DSS,HAFIZABAD,Punjab,108
+PITB-DSS,KASUR,Punjab,108
+PITB-DSS,KHANEWAL,Punjab,108
+PITB-DSS,LAHORE,Punjab,108
+PITB-DSS,LODHRAN,Punjab,108
+PITB-DSS,MULTAN,Punjab,108
+PITB-DSS,NANKANA SAHIB,Punjab,108
+PITB-DSS,NAROWAL,Punjab,108
+PITB-DSS,OKARA,Punjab,108
+PITB-DSS,PAKPATTAN,Punjab,108
+PITB-DSS,RAHIMYAR KHAN,Punjab,108
+PITB-DSS,RAWALPINDI,Punjab,108
+PITB-DSS,SARGODHA,Punjab,108
+PITB-DSS,SHEIKHUPURA,Punjab,108
+PITB-DSS,SIALKOT,Punjab,108
+PITB-DSS,T.T.SINGH,Punjab,108
+PITB-DSS,VEHARI,Punjab,108
+PITB-DSS,BHAKKAR,Punjab,107
+PITB-DSS,BAHAWALPUR,Punjab,107
+PITB-DSS,JHANG,Punjab,105
+PITB-DSS,RAJANPUR,Punjab,104
+PITB-DSS,SAHIWAL,Punjab,104
+PITB-DSS,CHINIOT,Punjab,102
+PITB-DSS,D.G.KHAN,Punjab,102
+PITB-DSS,KHUSHAB,Punjab,102
+PITB-DSS,MIANWALI,Punjab,102
+PITB-DSS,CHAKWAL,Punjab,99
+PITB-DSS,LAYYAH,Punjab,97
+PITB-DSS,MUZAFFARGARH,Punjab,86
+PITB-DSS,JHELUM,Punjab,70
+PITB-DSS,MANDI BAHAUDDIN,Punjab,69
+PITB-DSS,JEHLUM,Punjab,38
+PITB-DSS,MANDI BAHUDDIN,Punjab,33
+PITB-DSS,DG Khan,Punjab,32
+PITB-DSS,Bhakar,Punjab,31
+PITB-DSS,Mandi...,Punjab,11
+PITB-DSS,Mandibahudain,Punjab,9
+PITB-DSS,Jehlum,Punjab,4
+PITB-DSS,Mandibahudin,Punjab,4
+PITB-DSS,Mandibahud...,Punjab,1
+PITB-DSS,Rahim Yar...,Punjab,1
+PITB-DSS,Outside...,Punjab,1
+PITB-DSS,Jehlurn,Punjab,1
+PITB-DSS,Deraghazi Khan,Punjab,1
+PITB-DSS,Mandibahauddin,Punjab,1
+PITB-DSS,Mandi Bahuddin,Punjab,1
+PITB-DSS,Bhakkhar,Punjab,1
+PITB-DSS,MBndin,Punjab,1
+PITB-DSS,MANDIBAHAUDDIN,Punjab,1
+Punjab Health Week,Attock,,4
+Punjab Health Week,Bahawalnagar,,4
+Punjab Health Week,Bahawalpur,,4
+Punjab Health Week,Bhakkar,,4
+Punjab Health Week,Chakwal,,4
+Punjab Health Week,Chiniot,,4
+Punjab Health Week,Dera Ghazi Khan,,4
+Punjab Health Week,Faisalabad,,4
+Punjab Health Week,Gujranwala,,4
+Punjab Health Week,Gujrat,,4
+Punjab Health Week,Hafizabad,,4
+Punjab Health Week,Jhang,,4
+Punjab Health Week,Jhelum,,4
+Punjab Health Week,Kasur,,4
+Punjab Health Week,Khanewal,,4
+Punjab Health Week,Khushab,,4
+Punjab Health Week,Lahore,,4
+Punjab Health Week,Layyah,,4
+Punjab Health Week,Lodhran,,4
+Punjab Health Week,Mianwali,,4
+Punjab Health Week,Multan,,4
+Punjab Health Week,Muzaffargarh,,4
+Punjab Health Week,Nankana Sahib,,4
+Punjab Health Week,Narowal,,4
+Punjab Health Week,Okara,,4
+Punjab Health Week,Pakpattan,,4
+Punjab Health Week,Rahim Yar Khan,,4
+Punjab Health Week,Rajanpur,,4
+Punjab Health Week,Rawalpindi,,4
+Punjab Health Week,Sahiwal,,4
+Punjab Health Week,Sargodha,,4
+Punjab Health Week,Sheikhupura,,4
+Punjab Health Week,Sialkot,,4
+Punjab Health Week,T.T Singh,,4
+Punjab Health Week,Vehari,,4
+Punjab Health Week,Mandi Bahuddin,,2
+Punjab Health Week,Mandi Bahauddin,,2
