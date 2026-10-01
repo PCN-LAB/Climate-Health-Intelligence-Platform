@@ -1,0 +1,49 @@
+source_file,table_no,cell_text,normalized,matched_district,action_taken
+DSS-Bulletin-Week-12.md,5,Attock,attock,True,zero_fill
+DSS-Bulletin-Week-12.md,5,Bahawalnagar,bahawalnagar,True,zero_fill
+DSS-Bulletin-Week-12.md,5,Bahawalpur,bahawalpur,True,zero_fill
+DSS-Bulletin-Week-12.md,5,Bhakar,bhakar,True,zero_fill
+DSS-Bulletin-Week-12.md,5,Chakwal,chakwal,True,zero_fill
+DSS-Bulletin-Week-12.md,5,Gujranwala,gujranwala,True,zero_fill
+DSS-Bulletin-Week-12.md,5,Hafizabad,hafizabad,True,zero_fill
+DSS-Bulletin-Week-12.md,5,Jhang,jhang,True,zero_fill
+DSS-Bulletin-Week-12.md,5,Khanewal,khanewal,True,zero_fill
+DSS-Bulletin-Week-12.md,5,Layyah,layyah,True,zero_fill
+DSS-Bulletin-Week-12.md,5,Lodhran,lodhran,True,zero_fill
+DSS-Bulletin-Week-12.md,5,Mianwali,mianwali,True,zero_fill
+DSS-Bulletin-Week-12.md,5,Multan,multan,True,zero_fill
+DSS-Bulletin-Week-12.md,5,Narowal,narowal,True,zero_fill
+DSS-Bulletin-Week-12.md,5,Okara,okara,True,zero_fill
+DSS-Bulletin-Week-12.md,5,Outside...,outside..,False,kept_unparsed
+DSS-Bulletin-Week-12.md,5,Sargodha,sargodha,True,zero_fill
+DSS-Bulletin-Week-12.md,5,Sheikhupura,sheikhupura,True,zero_fill
+DSS-Bulletin-Week-31.md,5,Sheikhupura,sheikhupura,True,zero_fill
+DSS-Bulletin-Week-31.md,5,Chakwal,chakwal,True,zero_fill
+DSS-Bulletin-Week-31.md,5,Hafizabad,hafizabad,True,zero_fill
+DSS-Bulletin-Week-31.md,5,Jhelum,jhelum,True,zero_fill
+DSS-Bulletin-Week-31.md,5,Kasur,kasur,True,zero_fill
+DSS-Bulletin-Week-31.md,5,Mandi Bahauddin,mandi bahauddin,True,zero_fill
+DSS-Bulletin-Week-31.md,5,Mianwali,mianwali,True,zero_fill
+DSS-Bulletin-Week-31.md,5,Nankana Sahib,nankana sahib,True,zero_fill
+DSS-Bulletin-Week-31.md,5,Narowal,narowal,True,zero_fill
+DSS-Bulletin-Week-31.md,5,Okara,okara,True,zero_fill
+DSS-Bulletin-Week-31.md,5,Pakpattan,pakpattan,True,zero_fill
+DSS-Bulletin-Week-31.md,5,Rajanpur,rajanpur,True,zero_fill
+DSS-Bulletin-Week-31.md,5,Sahiwal,sahiwal,True,zero_fill
+DSS-Bulletin-Week-31.md,5,Sargodha,sargodha,True,zero_fill
+DSS-Bulletin-Week-31.md,5,Toba Tek Singh,toba tek singh,True,zero_fill
+DSS-Bulletin-Week-35.md,6,Bhakar,bhakar,True,zero_fill
+DSS-Bulletin-Week-35.md,6,DG Khan,dg khan,True,zero_fill
+DSS-Bulletin-Week-35.md,6,Gujrat,gujrat,True,zero_fill
+DSS-Bulletin-Week-35.md,6,Hafizabad,hafizabad,True,zero_fill
+DSS-Bulletin-Week-35.md,6,Khushab,khushab,True,zero_fill
+DSS-Bulletin-Week-35.md,6,Lodhran,lodhran,True,zero_fill
+DSS-Bulletin-Week-35.md,6,Mandi Bahauddin,mandi bahauddin,True,zero_fill
+DSS-Bulletin-Week-35.md,6,Mianwali,mianwali,True,zero_fill
+DSS-Bulletin-Week-35.md,6,Narowal,narowal,True,zero_fill
+DSS-Bulletin-Week-35.md,6,Outside Punjab,outside punjab,False,kept_unparsed
+DSS-Bulletin-Week-35.md,6,Rahim Yar Khan,rahim yar khan,True,zero_fill
+DSS-Bulletin-Week-35.md,6,Rajanpur,rajanpur,True,zero_fill
+DSS-Bulletin-Week-35.md,6,Sahiwal,sahiwal,True,zero_fill
+DSS-Bulletin-Week-35.md,6,Sheikhupura,sheikhupura,True,zero_fill
+DSS-Bulletin-Week-35.md,6,Vehari,vehari,True,zero_fill
