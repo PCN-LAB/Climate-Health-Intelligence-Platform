@@ -1,0 +1,53 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Node and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Secrets and local settings
+.env
+.env.*
+*.key
+
+# Logs
+*.log
+nohup.out
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+
+# Embedded RDF stores (rebuilt by the build scripts)
+*oxigraph_store/
+*_store/
+pipeline/kg/out_synthetic/
+
+# Single files over 50 MB (too large for git)
+/Data_sources_2/climate_sample/ec.oper.an.sfc.128_167_2t.regn1280sc.20250101.grb
+/Data_sources_2/climate_sample/ec.oper.an.sfc.128_168_2d.regn1280sc.20250101.grb
+/Data_sources_2/climate_sample/ec.oper.an.sfc.128_235_skt.regn1280sc.20250101.grb
+/Data_sources_2/news/geonews.db
+/Data_sources_2/pphi/PPHI Annual Report 2019-2020.pdf
+/Data_sources_2/pphi/PPHI Sindh_Annual Report 2024.pdf
+/pipeline/gold/gold_disease_panel.csv
+/pipeline/gold/gold_disease_panel_typed.csv
+/pipeline/gold/pre-axisfix_gold_disease_panel.csv
+/pipeline/gold/pre-coordfix_gold_disease_panel.csv
+/pipeline/gold/pre-coordfix_gold_disease_panel_typed.csv
+/pipeline/kg/out/chip-kg-abox-slice.nt
+/pipeline/kg/out/chip-kg-full.nt
+/pipeline/kg/out/chip-kg.nt
+/pipeline/kg/out_v1/chip-kg-abox-slice.nt
+/pipeline/kg/out_v1/chip-kg-full.nt
+/pipeline/kg/out_v1/chip-kg.nt
+/pipeline/kg/out_v2/chip-kg-abox-slice.nt
+/pipeline/kg/out_v2/chip-kg-full.nt
+/pipeline/kg/out_v2/chip-kg.nt
